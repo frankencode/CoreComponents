@@ -77,16 +77,12 @@ String Base64::decode(const Bytes &text)
 
 long Base64::encodedSize(const Bytes &data, Padding padding)
 {
-    long m = 0;
-    if (padding == Padding::Mime) {
-        const long n = data.count();
-        m = 4 * ((n + 2) / 3);
-    }
-    else {
-        const long n = 8 * data.count();
-        m = (4 * n + 2) / 3;
-    }
-    return m;
+    const long n = data.count();
+
+    return
+        (padding == Padding::Mime || padding == Padding::Auto) ?
+        4 * ((n + 2) / 3) :
+        (4 * n + 2) / 3;
 }
 
 long Base64::decodedSize(const Bytes &text)

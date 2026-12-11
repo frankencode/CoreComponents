@@ -48,7 +48,7 @@ public:
       */
     static String decode(const Bytes &text);
 
-    /** Return the encoded size of \a data when using the giving padding mode
+    /** Return the encoded size of \a data when using the given padding mode
       */
     static long encodedSize(const Bytes &data, Padding padding = Padding::Mime);
 
