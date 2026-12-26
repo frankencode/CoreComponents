@@ -73,7 +73,7 @@ int main(int argc, char *argv[])
             }
         );
         durations[k] = dt;
-        fout() << n << "\trandom lookups to std::set<int> cost\t" << dt << " us\n";
+        fout() << n << "\trandom insertions to std::set<int> cost\t" << dt << " us\n";
     }
 
     printArray("x", counts);

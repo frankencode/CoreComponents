@@ -6,5 +6,10 @@
     "cSpell.words": [
         "Mertens",
         "SPILLBACK"
-    ]
+    ],
+
+    "editor.tabSize": 4,
+    "editor.insertSpaces": true,
+    "editor.detectIndentation": false,
+    "files.trimTrailingWhitespace": true,
 }
