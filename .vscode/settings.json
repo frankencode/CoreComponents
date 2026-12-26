@@ -1,12 +1,10 @@
 {
-    "spellright.language": [
-        "en_US"
-    ],
-    "spellright.documentTypes": [
-        "markdown",
-        "latex",
-        "plaintext",
-        "cpp"
-    ],
-    "editor.inlayHints.enabled": "off"
+    "files.associations": {
+        "**/include/**/*": "cpp"
+    },
+    "editor.inlayHints.enabled": "off",
+    "cSpell.words": [
+        "Mertens",
+        "SPILLBACK"
+    ]
 }

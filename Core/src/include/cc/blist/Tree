@@ -12,8 +12,6 @@
 #include <cc/blist/config>
 #include <cc/blist/SlotMap>
 #include <type_traits>
-#include <limits>
-#include <utility>
 #include <functional>
 #include <bit>
 #include <cassert>
@@ -30,7 +28,7 @@ namespace cc::blist {
   * This class provides only part of the tree logic which is independent of the item type.
   *
   * Keeping the logic in this class out of item type dependent template instantiations
-  * reduces shared object size by a significiant amount.
+  * reduces shared object size by a significant amount.
   *
   * \see blist::Vector
   */
