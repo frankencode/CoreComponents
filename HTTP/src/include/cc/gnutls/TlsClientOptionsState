@@ -1,0 +1,157 @@
+/*
+ * Copyright (C) 2021-2026 Frank Mertens.
+ *
+ * Distribution and use is allowed under the terms of the Apache License version 2.0
+ * (see CoreComponents/LICENSE-Apache-2.0).
+ *
+ */
+
+#pragma once
+
+#include <cc/TlsClientOptions>
+#include <cc/gnutls/common>
+#include <gnutls/gnutls.h>
+
+namespace cc {
+
+/** \internal
+  * \brief GnuTLS client credentials and connection parameters
+  */
+struct TlsClientOptions::State: public Object::State
+{
+    ~State()
+    {
+        if (priority_) gnutls_priority_deinit(priority_);
+        if (credentials_) gnutls_certificate_free_credentials(credentials_);
+        if (pskCredentials_) gnutls_psk_free_client_credentials(pskCredentials_);
+    }
+
+    void setCredentials(const String &certPath, const String &keyPath)
+    {
+        certPath_ = certPath;
+        keyPath_ = keyPath;
+        hasOwnCredentials_ = true;
+        gnutls::call(
+            gnutls_certificate_set_x509_key_file(
+                allocateCredentials(), certPath.chars(), keyPath.chars(), GNUTLS_X509_FMT_PEM
+            )
+        );
+    }
+
+    void setTrustFilePath(const String &filePath)
+    {
+        trustFilePath_ = filePath;
+        hasTrust_ = true;
+        defaultTrust_ = false;
+        gnutls::call(
+            gnutls_certificate_set_x509_trust_file(
+                allocateCredentials(), filePath.chars(), GNUTLS_X509_FMT_PEM
+            )
+        );
+    }
+
+    void setSystemTrust()
+    {
+        if (trustFilePath_ != "") trustFilePath_ = "";
+        hasTrust_ = true;
+        defaultTrust_ = false;
+        gnutls::call(gnutls_certificate_set_x509_system_trust(allocateCredentials()));
+    }
+
+    void setCiphers(const List<Variant> &ciphers)
+    {
+        ciphers_ = gnutls::readCiphers(ciphers);
+        if (priority_) {
+            gnutls_priority_deinit(priority_);
+            priority_ = nullptr;
+        }
+        if (ciphers_ != "") {
+            gnutls::call(gnutls_priority_init(&priority_, ciphers_.chars(), nullptr));
+        }
+    }
+
+    void setPsk(const Bytes &key, const Bytes &identifier)
+    {
+        pskKey_ = key;
+        pskIdentifier_ = identifier;
+        hasPsk_ = true;
+
+        if (!pskCredentials_) {
+            gnutls::call(gnutls_psk_allocate_client_credentials(&pskCredentials_));
+        }
+
+        gnutls_datum_t keyDatum {
+            const_cast<unsigned char *>(key.items()),
+            static_cast<unsigned>(key.count())
+        };
+        gnutls_datum_t identifierDatum {
+            const_cast<unsigned char *>(identifier.items()),
+            static_cast<unsigned>(identifier.count())
+        };
+
+        /* GnuTLS rejects a null identifier datum with GNUTLS_E_INVALID_REQUEST,
+           so an empty identifier has to point at an empty string.
+        */
+        if (identifierDatum.data == nullptr) {
+            static const char empty[] = "";
+            identifierDatum.data = const_cast<unsigned char *>(reinterpret_cast<const unsigned char *>(empty));
+        }
+
+        gnutls::call(
+            gnutls_psk_set_client_credentials2(
+                pskCredentials_, &identifierDatum, &keyDatum, GNUTLS_PSK_KEY_RAW
+            )
+        );
+    }
+
+    /** \brief Attach the client credentials and the priority string to \a session
+      * \param session %GnuTLS session
+      * \exception TlsError
+      */
+    void establish(gnutls_session_t session)
+    {
+        if (defaultTrust_) setSystemTrust();
+        if (hasOwnCredentials_ || hasTrust_) {
+            gnutls::call(
+                gnutls_credentials_set(session, GNUTLS_CRD_CERTIFICATE, allocateCredentials())
+            );
+        }
+
+        if (hasPsk_) {
+            gnutls::call(
+                gnutls_credentials_set(session, GNUTLS_CRD_PSK, pskCredentials_)
+            );
+        }
+
+        if (priority_) gnutls::call(gnutls_priority_set(session, priority_));
+        else gnutls::call(gnutls_set_default_priority(session));
+    }
+
+    /** \brief Allocate the X.509 credential object on first use
+      */
+    gnutls_certificate_credentials_t allocateCredentials()
+    {
+        if (!credentials_) {
+            gnutls::call(gnutls_certificate_allocate_credentials(&credentials_));
+        }
+        return credentials_;
+    }
+
+    String serverName_;
+    String certPath_;
+    String keyPath_;
+    String trustFilePath_;
+    String ciphers_;
+    Bytes pskKey_;
+    Bytes pskIdentifier_;
+    bool hasPsk_ { false };
+    bool hasOwnCredentials_ { false };
+    bool hasTrust_ { false };
+    bool defaultTrust_ { true };
+
+    gnutls_certificate_credentials_t credentials_ { nullptr };
+    gnutls_psk_client_credentials_t pskCredentials_ { nullptr };
+    gnutls_priority_t priority_ { nullptr };
+};
+
+} // namespace cc

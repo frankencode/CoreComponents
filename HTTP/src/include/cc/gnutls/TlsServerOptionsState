@@ -1,0 +1,83 @@
+/*
+ * Copyright (C) 2021-2026 Frank Mertens.
+ *
+ * Distribution and use is allowed under the terms of the Apache License version 2.0
+ * (see CoreComponents/LICENSE-Apache-2.0).
+ *
+ */
+
+#pragma once
+
+#include <cc/TlsServerOptions>
+#include <cc/MetaObject>
+#include <cc/gnutls/common>
+#include <gnutls/gnutls.h>
+
+namespace cc {
+
+/** \internal
+  * \brief GnuTLS server credentials and connection parameters
+  */
+struct TlsServerOptions::State: public Object::State
+{
+    State(const MetaObject &config):
+        sessionResumptionKeyRefresh_{config("session-resumption-key-refresh").to<double>()}
+    {
+        String certPath = config("certificate").to<String>();
+        String keyPath = config("private-key").to<String>();
+
+        if (certPath != "" && keyPath != "")
+        {
+            hasCredentials_ = true;
+
+            gnutls::call(gnutls_certificate_allocate_credentials(&credentials_));
+
+            gnutls::call(
+                gnutls_certificate_set_x509_key_file(
+                    credentials_, certPath.chars(), keyPath.chars(), GNUTLS_X509_FMT_PEM
+                )
+            );
+        }
+
+        ciphers_ = gnutls::readCiphers(config("ciphers").to<List<Variant>>());
+        if (ciphers_ != "") {
+            gnutls::call(gnutls_priority_init(&priority_, ciphers_.chars(), nullptr));
+        }
+    }
+
+    ~State()
+    {
+        if (priority_) gnutls_priority_deinit(priority_);
+        if (credentials_) gnutls_certificate_free_credentials(credentials_);
+    }
+
+    /** \brief Attach the server credentials and the priority string to \a session
+      * \param session %GnuTLS session
+      * \param peerAddress %Peer address used for error reporting
+      * \exception TlsError
+      */
+    void establish(gnutls_session_t session, const SocketAddress &peerAddress) const
+    {
+        if (hasCredentials_) {
+            gnutls::call(
+                gnutls_credentials_set(session, GNUTLS_CRD_CERTIFICATE, credentials_),
+                peerAddress
+            );
+        }
+        if (priority_) {
+            gnutls::call(
+                gnutls_priority_set(session, priority_),
+                peerAddress
+            );
+        }
+    }
+
+    bool hasCredentials_ { false };
+    String ciphers_;
+    double sessionResumptionKeyRefresh_ { 0 };
+
+    gnutls_certificate_credentials_t credentials_ { nullptr };
+    gnutls_priority_t priority_ { nullptr };
+};
+
+} // namespace cc

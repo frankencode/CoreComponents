@@ -1,0 +1,6 @@
+Library {
+    name: CoreComponentsHttp
+    use: [ Core, System, Syntax, Crypto ]
+    depends: [ mbedtls >= 4.1, mbedcrypto, mbedx509 ]
+    source: [ *.cc, mbedtls/*.cc ]
+}

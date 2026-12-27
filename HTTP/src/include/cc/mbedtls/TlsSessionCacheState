@@ -1,0 +1,141 @@
+/*
+ * Copyright (C) 2021-2026 Frank Mertens.
+ *
+ * Distribution and use is allowed under the terms of the Apache License version 2.0
+ * (see CoreComponents/LICENSE-Apache-2.0).
+ *
+ */
+
+#include <cc/TlsSessionCache>
+#include <cc/mbedtls/common>
+#include <cc/TlsError>
+#include <cc/ReadWriteLock>
+#include <cc/WriteGuard>
+#include <cc/ReadGuard>
+#include <cc/Semaphore>
+#include <cc/Thread>
+#include <cc/System>
+#include <mbedtls/ssl_ticket.h>
+
+namespace cc {
+
+/** \brief Number of bytes in a session ticket key (AES-256)
+  */
+constexpr long ticketKeyBytes = 32;
+
+/** \brief Number of bytes in a session ticket key name
+  */
+constexpr long ticketKeyNameBytes = MBEDTLS_SSL_TICKET_KEY_NAME_BYTES;
+
+/** \brief Maximum TLS 1.3 session ticket lifetime, in seconds
+  *
+  * Mbed TLS fails the connection when it would send a ticket with a lifetime
+  * of seven days or more, so the refresh interval is clamped to one second
+  * below that.
+  */
+constexpr uint32_t maxTicketLifetime = 604800 - 1;
+
+/** \brief Clamp a session ticket lifetime to the value Mbed TLS accepts
+  */
+static uint32_t clampTicketLifetime(double lifetime)
+{
+    if (lifetime <= 0) return maxTicketLifetime;
+    if (lifetime > static_cast<double>(maxTicketLifetime)) return maxTicketLifetime;
+    return static_cast<uint32_t>(lifetime);
+}
+
+struct TlsSessionCache::State final: public Object::State
+{
+    explicit State(double refreshInterval):
+        refreshInterval_{refreshInterval}
+    {
+        mbedtls_ssl_ticket_init(&tickets_);
+
+        ticketLifetime_ = clampTicketLifetime(refreshInterval_);
+
+        mbedtls::call(mbedtls_ssl_ticket_setup(
+            &tickets_,
+            PSA_ALG_GCM,
+            PSA_KEY_TYPE_AES,
+            8 * ticketKeyBytes,
+            ticketLifetime_
+        ));
+
+        if (refreshInterval_ > 0) {
+            rotateKey();
+            worker_ = Thread{[this]{ run(); }};
+            worker_.start();
+        }
+    }
+
+    ~State()
+    {
+        if (worker_) {
+            shutdown_.release();
+            worker_.wait();
+        }
+
+        mbedtls_ssl_ticket_free(&tickets_);
+    }
+
+    void run()
+    {
+        for (
+            double t = System::now() + refreshInterval_;
+            !shutdown_.acquireBefore(t);
+            t += refreshInterval_
+        ) {
+            rotateKey();
+        }
+    }
+
+    /** \brief Generate a fresh random key and rotate it into the ticket context
+      */
+    void rotateKey()
+    {
+        WriteGuard guard{lock_};
+
+        Bytes key = Bytes::allocate(ticketKeyBytes);
+        Bytes name = Bytes::allocate(ticketKeyNameBytes);
+
+        generateRandom(key);
+        generateRandom(name);
+
+        mbedtls::call(mbedtls_ssl_ticket_rotate(
+            &tickets_,
+            name.bytes(), static_cast<size_t>(ticketKeyNameBytes),
+            key.bytes(), static_cast<size_t>(ticketKeyBytes),
+            ticketLifetime_
+        ));
+    }
+
+    void prepareSessionResumption(mbedtls_ssl_config &conf)
+    {
+        ReadGuard guard{lock_};
+        mbedtls_ssl_conf_session_tickets_cb(
+            &conf,
+            mbedtls_ssl_ticket_write,
+            mbedtls_ssl_ticket_parse,
+            &tickets_
+        );
+    }
+
+    /** \brief Fill \a buffer with cryptographically secure random bytes
+      * \return 0 on success, a negative PSA error code otherwise
+      * \exception TlsError
+      */
+    static void generateRandom(Bytes &buffer)
+    {
+        psa_status_t status = psa_generate_random(buffer.bytes(), static_cast<size_t>(buffer.count()));
+        if (status != PSA_SUCCESS) throw TlsError{static_cast<int>(status)};
+    }
+
+    Thread worker_;
+    double refreshInterval_;
+    uint32_t ticketLifetime_;
+    ReadWriteLock lock_;
+    Semaphore<int> shutdown_;
+    mbedtls_ssl_ticket_context tickets_;
+};
+
+} // namespace cc

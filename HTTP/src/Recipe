@@ -1,5 +1,1 @@
-Library {
-    name: CoreComponentsHttp
-    use: [ Core, System, Syntax, Crypto ]
-    depends: gnutls >= 3.3.5
-}
+Recipe.gnutls

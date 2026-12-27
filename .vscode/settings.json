@@ -4,8 +4,14 @@
     },
     "editor.inlayHints.enabled": "off",
     "cSpell.words": [
+        "bugprone",
+        "Mbed",
         "Mertens",
-        "SPILLBACK"
+        "raii",
+        "Raspin",
+        "SPILLBACK",
+        "TestCase",
+        "Toki"
     ],
 
     "editor.tabSize": 4,

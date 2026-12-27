@@ -9,6 +9,7 @@
 #pragma once
 
 #include <cc/TlsError>
+#include <cc/Variant>
 #include <cc/Object>
 
 namespace cc {
@@ -28,7 +29,7 @@ public:
       */
     void setServerName(const String &serverName);
 
-    /** %Set client authentification credentials
+    /** %Set client authentication credentials
       * \param certPath %Certificate file path
       * \param keyPath %Private key file path
       */
@@ -38,11 +39,13 @@ public:
       */
     void setTrustFilePath(const String &filePath);
 
-    /** %Set allowed ciphers
+    /** %Set allowed ciphers (list of cipher IANA cipher suite names or IDs)
       */
-    void setCiphers(const String &ciphers);
+    void setCiphers(const List<Variant> &ciphers);
 
     /** Set key and key identifier for TLS PSK authentication
+      * \note A configured PSK negotiates over TLS 1.3 using the PSK_EPHEMERAL
+      * key exchange mode, so it keeps forward secrecy.
       */
     void setPsk(const Bytes &key, const Bytes &identifier = {});
 
@@ -50,21 +53,17 @@ public:
       */
     String serverName() const;
 
-    /** Certificate file path for client authentification
+    /** Certificate file path for client authentication
       */
     String certPath() const;
 
-    /** Private key for client authentification
+    /** Private key for client authentication
       */
     String keyPath() const;
 
     /** Custome trust file path
       */
     String trustFilePath() const;
-
-    /** Allowed ciphers
-      */
-    String ciphers() const;
 
     /** PSK key
       */

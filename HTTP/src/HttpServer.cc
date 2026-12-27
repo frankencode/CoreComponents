@@ -106,13 +106,9 @@ struct HttpServer::State final: public Object::State
         if (tlsRefreshInterval > 0) {
             CCNODE_NOTICE() << "TLS session resumption key refresh interval set to " << tlsRefreshInterval << "s" << nl;
         }
-        TlsSessionCache sessionCache{tlsRefreshInterval,
-            [this](const Bytes &key){
-                CCNODE_INFO() << "TLS session resumption key refreshed: key = 0x" << hex(key) << nl;
-            }
-        };
-
-
+        // NOTE: The ticket key bytes are deliberately not reported or logged.
+        // Mbed TLS owns the session ticket keys and rotates them itself.
+        TlsSessionCache sessionCache{tlsRefreshInterval};
         HttpConnectionManager connectionManager{nodeConfig_};
         PendingConnections pendingConnections;
         ClosedConnections closedConnections = connectionManager.closedConnections();

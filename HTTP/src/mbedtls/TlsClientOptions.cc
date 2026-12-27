@@ -1,12 +1,12 @@
 /*
- * Copyright (C) 2021 Frank Mertens.
+ * Copyright (C) 2021-2026 Frank Mertens.
  *
  * Distribution and use is allowed under the terms of the Apache License version 2.0
  * (see CoreComponents/LICENSE-Apache-2.0).
  *
  */
 
-#include <cc/TlsClientOptionsState>
+#include <cc/mbedtls/TlsClientOptionsState>
 
 namespace cc {
 
@@ -25,7 +25,7 @@ void TlsClientOptions::setTrustFilePath(const String &filePath)
     me().setTrustFilePath(filePath);
 }
 
-void TlsClientOptions::setCiphers(const String &ciphers)
+void TlsClientOptions::setCiphers(const List<Variant> &ciphers)
 {
     me().setCiphers(ciphers);
 }
@@ -37,37 +37,32 @@ void TlsClientOptions::setPsk(const Bytes &key, const Bytes &identifier)
 
 String TlsClientOptions::serverName() const
 {
-    return me().serverName_;
+    return (Object::me) ? me().serverName_ : String{};
 }
 
 String TlsClientOptions::certPath() const
 {
-    return me().certPath_;
+    return (Object::me) ? me().certPath_ : String{};
 }
 
 String TlsClientOptions::keyPath() const
 {
-    return me().keyPath_;
+    return (Object::me) ? me().keyPath_ : String{};
 }
 
 String TlsClientOptions::trustFilePath() const
 {
-    return me().trustFilePath_;
-}
-
-String TlsClientOptions::ciphers() const
-{
-    return me().ciphers_;
+    return (Object::me) ? me().trustFilePath_ : String{};
 }
 
 Bytes TlsClientOptions::pskKey() const
 {
-    return me().pskKey_;
+    return (Object::me) ? me().pskKey_ : Bytes{};
 }
 
 Bytes TlsClientOptions::pskIdentifier() const
 {
-    return me().pskIdentifier_;
+    return (Object::me) ? me().pskIdentifier_ : Bytes{};
 }
 
 const TlsClientOptions::State &TlsClientOptions::me() const

@@ -19,3 +19,10 @@ Key rules that always apply:
 - Never pass `-jN` to `make` — `ccbuild` parallelizes to all cores itself.
 - Without `-test`, tests are not built; when calling `ccbuild` directly,
   repeat the flags used for the build directory's `-setup`.
+- `./ccbuild -test-report` needs the **source directory** as an argument, and
+  its exit status is the number of failed tests. Run it from the build
+  directory as `./ccbuild -test-report -debug -test "$SRC"`; without the path
+  it looks for a `Recipe` in the build directory and dies.
+
+For debugging and verification technique, see
+`skills/debugging-verification/SKILL.md`.

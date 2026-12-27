@@ -40,7 +40,7 @@ sha1sums=(
 makedepends=(
     'gcc>=10.0.0'
     'readline'
-    'gnutls>=3.3.5'
+    'mbedtls>=4.1'
     'cairo'
     'freetype2'
     'libwebp'
@@ -144,7 +144,7 @@ package_corecomponents_network_tools() {
 
 package_corecomponents_http() {
     pkgdesc="$pkgdesc: http(s) client/server classes"
-    depends=('corecomponents_meta' 'corecomponents_glob' 'corecomponents_network' 'gnutls>=3.3.5')
+    depends=('corecomponents_meta' 'corecomponents_glob' 'corecomponents_network' 'mbedtls>=4.1')
     cd CoreComponents-$pkgver-build
     ./ccbuild -root="$pkgdir" -install -release ../CoreComponents/HTTP/src
 }

@@ -1,3 +1,11 @@
+/** \internal
+  * \namespace cc::mbedtls
+  * \brief Mbed TLS support helpers
+  *
+  * Free functions in namespace scope; they are not a class, because Mbed TLS
+  * is a C library and the helpers are needed from several internal headers.
+  */
+
 /** \defgroup http HTTP Protocol
   * Hyper-Text Transfer Protocol
   */

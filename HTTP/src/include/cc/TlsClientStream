@@ -11,8 +11,6 @@
 #include <cc/TlsClientOptions>
 #include <cc/TlsStream>
 #include <cc/TlsCertificateError>
-#include <cc/Function>
-
 namespace cc {
 
 /** \class TlsClientStream cc/TlsClientStream
@@ -35,10 +33,6 @@ public:
       * \note This constructor blocks until the stream becomes ready.
       */
     TlsClientStream(const Stream &stream, const TlsClientOptions &options = TlsClientOptions{});
-
-    /** %Set TLS warning callback to \a f
-      */
-    void onTlsWarning(Function<void(const char *errorName)> &&f);
 
 private:
     struct State;

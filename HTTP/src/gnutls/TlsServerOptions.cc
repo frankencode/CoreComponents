@@ -6,7 +6,7 @@
  *
  */
 
-#include <cc/TlsServerOptionsState>
+#include <cc/gnutls/TlsServerOptionsState>
 
 namespace cc {
 

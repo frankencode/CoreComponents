@@ -1,0 +1,140 @@
+/*
+ * Copyright (C) 2021-2026 Frank Mertens.
+ *
+ * Distribution and use is allowed under the terms of the Apache License version 2.0
+ * (see CoreComponents/LICENSE-Apache-2.0).
+ *
+ */
+
+#pragma once
+
+/** \internal
+  * \file
+  * \brief Private Mbed TLS support layer
+  *
+  * This header is the single place where Mbed TLS is touched. It centralises
+  * the Mbed TLS includes, the one-shot PSA crypto initialisation, the
+  * negotiated security policy (TLS 1.3 preferred, TLS 1.2 fallback), the
+  * ciphersuite/curve/signature-algorithm lists, the BIO callback contract
+  * against a blocking \ref cc::Stream, and RAII wrappers that pair every
+  * \c *_init with its \c *_free counterpart.
+  *
+  * It is an internal header, like the \c *State headers next to it, and is
+  * not part of the public API surface.
+  */
+
+#include <cc/TlsError>
+#include <cc/Bytes>
+#include <cc/String>
+#include <cc/Stream>
+#include <cc/SystemError>
+#include <cc/Variant>
+#include <mbedtls/ssl.h>
+#include <mbedtls/x509_crt.h>
+#include <mbedtls/pk.h>
+#include <mbedtls/error.h>
+#include <cstdlib>
+#include <cstring>
+
+namespace cc::mbedtls {
+
+/** \brief Throw \ref cc::TlsError if \a ret indicates an Mbed TLS failure
+  * \param ret Mbed TLS return code
+  * \param peerAddress %Peer address to report with the error
+  * \return \a ret if it is zero, so that the call can be wrapped inline
+  * \exception TlsError
+  */
+inline int call(int ret, const SocketAddress &peerAddress)
+{
+    if (ret != 0) throw TlsError{ret, peerAddress};
+    return ret;
+}
+
+/** \brief Throw \ref cc::TlsError if \a ret indicates an Mbed TLS failure
+  * \param ret Mbed TLS return code
+  * \return \a ret if it is zero, so that the call can be wrapped inline
+  * \exception TlsError
+  */
+inline int call(int ret)
+{
+    if (ret != 0) throw TlsError{ret};
+    return ret;
+}
+
+/** %Return a human-readable string for an Mbed TLS error code
+  */
+String errorString(int errorCode);
+
+/** \brief Read a configured cipher list into IANA cipher suite IDs
+  *
+  * The result is null-terminated and in the configured order of preference.
+  * An empty list yields only the terminator.
+  * \param ciphers %List of cipher suite names or IDs, possibly empty
+  * \return Null-terminated array of IANA cipher suite IDs
+  * \exception UsageError %On an item that resolves to no cipher suite ID
+  */
+Array<int> readCiphers(const List<Variant> &ciphers);
+
+/** \brief Apply the negotiated TLS policy to \a conf
+  * \param conf %Mbed TLS configuration
+  * \param pskConfigured %True if a pre-shared key is configured
+  * \param ciphers IANA cipher suite IDs in order of preference, null-
+  *   terminated; empty selects the default list
+  */
+void configureSecurityPolicy(mbedtls_ssl_config &conf, bool pskConfigured = false, Array<int> ciphers = {});
+
+/** \internal
+  * \brief BIO callbacks and I/O error forwarding
+  *
+  * Mbed TLS transport callbacks are expected to block; \c cc::Stream blocks
+  * too, so the two line up. The contract is:
+  *
+  * - a positive return value is the number of bytes actually transferred,
+  * - end of input in \ref onReceive is \c MBEDTLS_ERR_SSL_CONN_EOF,
+  * - a transport error is stored in \ref IoContext::ioErrorCode and signalled
+  *   by a negative return value, so that the caller can rethrow the original
+  *   \ref cc::SystemError instead of an opaque TLS error.
+  *
+  * \c MBEDTLS_ERR_SSL_WANT_READ / \c MBEDTLS_ERR_SSL_WANT_WRITE are treated
+  * as "retry" by the read/write loops; with a blocking stream they are rare.
+  */
+struct IoContext
+{
+    explicit IoContext(const Stream &stream):
+        stream_{stream}
+    {}
+
+    /** \brief %Check and rethrow a transport error recorded by a BIO callback
+      * \exception SystemError
+      */
+    void checkError()
+    {
+        if (errorCode_ != 0) {
+            int codeSaved = errorCode_;
+            errorCode_ = 0;
+            throw SystemError{codeSaved};
+        }
+    }
+
+    /** \brief %Return %True if \a ret means "call again" rather than a real failure
+      */
+    static bool isRetry(int ret)
+    {
+        return ret == MBEDTLS_ERR_SSL_WANT_READ || ret == MBEDTLS_ERR_SSL_WANT_WRITE;
+    }
+
+    /** \internal \brief Mbed TLS send callback: write \a len bytes to the stream
+    */
+    static int send(void *ctx, const unsigned char *buffer, size_t length);
+
+    /** \internal \brief Mbed TLS receive callback: read up to \a len bytes from the stream
+    */
+    static int recv(void *ctx, unsigned char *buffer, size_t length);
+
+    Stream stream_;
+    int errorCode_ { 0 };
+    Bytes scratch_;
+
+};
+
+} // namespace c::mbedtls

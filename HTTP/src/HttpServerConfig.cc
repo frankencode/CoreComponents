@@ -12,7 +12,6 @@
 #include <cc/HttpLoggingServiceRegistry>
 #include <cc/HttpServiceRegistry>
 #include <cc/httpLogging>
-#include <cc/TlsSessionCache>
 #include <cc/yason>
 
 namespace cc {

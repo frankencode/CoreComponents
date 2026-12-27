@@ -1,2 +1,5 @@
 Documentation:
   CommentFormat: Doxygen
+Diagnostics:
+  ClangTidy:
+    Remove: bugprone-unused-raii

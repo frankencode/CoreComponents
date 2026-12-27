@@ -19,14 +19,16 @@ namespace cc {
 class TlsCertificateError: public Exception
 {
 public:
-    explicit TlsCertificateError(unsigned status);
+    explicit TlsCertificateError(unsigned errorCode);
 
     String message() const override;
 
-    unsigned status() const { return status_; }
+    /** Certificate verification errorCode code
+      */
+    unsigned errorCode() const { return errorCode_; }
 
 private:
-    unsigned status_;
+    unsigned errorCode_;
 };
 
 } // namespace cc

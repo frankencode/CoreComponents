@@ -1,0 +1,81 @@
+/*
+ * Copyright (C) 2021-2026 Frank Mertens.
+ *
+ * Distribution and use is allowed under the terms of the Apache License version 2.0
+ * (see CoreComponents/LICENSE-Apache-2.0).
+ *
+ */
+
+#pragma once
+
+#include <cc/TlsServerOptions>
+#include <cc/IanaNames>
+#include <cc/TlsError>
+#include <cc/mbedtls/common>
+#include <cc/MetaObject>
+#include <cc/Format>
+#include <cc/exceptions>
+
+namespace cc {
+
+struct TlsServerOptions::State: public Object::State
+{
+    State(const MetaObject &config):
+        sessionResumptionKeyRefresh_{config("session-resumption-key-refresh").to<double>()}
+    {
+        mbedtls_x509_crt_init(&ownCert_);
+        mbedtls_pk_init(&ownKey_);
+
+        {
+            String certPath = config("certificate").to<String>();
+            String keyPath = config("private-key").to<String>();
+
+            if (certPath != "" && keyPath != "")
+            {
+                hasCredentials_ = true;
+                mbedtls::call(mbedtls_x509_crt_parse_file(&ownCert_, certPath.chars()));
+                mbedtls::call(mbedtls_pk_parse_keyfile(&ownKey_, keyPath.chars(), nullptr));
+            }
+        }
+
+        ciphers_ = mbedtls::readCiphers(config("ciphers").to<List<Variant>>());
+    }
+
+    ~State()
+    {
+        mbedtls_pk_free(&ownKey_);
+        mbedtls_x509_crt_free(&ownCert_);
+    }
+
+    /** \brief Apply the server credentials to \a conf
+      *
+      * GnuTLS applied credentials to the session; Mbed TLS applies them to
+      * the configuration before the handshake. The per-service certificate
+      * selected by SNI is applied by the SNI callback via
+      * \c mbedtls_ssl_set_hs_own_cert(), because that callback runs during
+      * the handshake.
+      * \param conf %Mbed TLS configuration
+      * \param peerAddress %Peer address used for error reporting
+      * \exception TlsError
+      */
+    void establish(mbedtls_ssl_config &conf, const SocketAddress &peerAddress = SocketAddress{})
+    {
+        if (hasCredentials_) {
+            mbedtls::call(
+                mbedtls_ssl_conf_own_cert(&conf, &ownCert_, &ownKey_),
+                peerAddress
+            );
+        }
+
+        mbedtls::configureSecurityPolicy(conf, false, ciphers_);
+    }
+
+    bool hasCredentials_ { false };
+    Array<int> ciphers_;
+    double sessionResumptionKeyRefresh_ { 0 };
+
+    mbedtls_pk_context ownKey_;
+    mbedtls_x509_crt ownCert_;
+};
+
+} // namespace cc

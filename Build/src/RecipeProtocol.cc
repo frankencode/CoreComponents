@@ -291,7 +291,7 @@ public:
         ApplicationPrototype{"Package"}
     {
         // insert("version", Version{});
-        insert("include", List<String>{}); // FIXME: confusing
+        insert("include", List<String>{});
     }
 };
 

@@ -7,6 +7,7 @@
  */
 
 #include <cc/TlsError>
+#include <cc/gnutls/common>
 #include <cc/Format>
 #include <gnutls/gnutls.h>
 
@@ -19,7 +20,7 @@ TlsError::TlsError(int errorCode, const SocketAddress &peerAddress):
 
 String TlsError::message() const
 {
-    const char *s = gnutls_strerror_name(errorCode_);
+    String s = gnutls::errorString(errorCode_);
     if (peerAddress_) return Format{} << peerAddress_ << ": " << s;
     return s;
 }

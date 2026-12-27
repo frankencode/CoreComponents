@@ -1,0 +1,6 @@
+Library {
+    name: CoreComponentsHttp
+    use: [ Core, System, Syntax, Crypto ]
+    depends: gnutls >= 3.3.5
+    source: [ *.cc, gnutls/*.cc ]
+}

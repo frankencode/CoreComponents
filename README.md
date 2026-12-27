@@ -84,9 +84,12 @@ Your should get an output like the following:
   compile-flags: -D_GNU_SOURCE
 
 /home/fme/src/CoreComponents/HTTP/src/Recipe:
-  gnutls.compile-flags: -I/usr/include/p11-kit-1
-  gnutls.link-flags: -lgnutls
-  gnutls.version: 3.8.5
+  mbedcrypto.link-flags: -ltfpsacrypto
+  mbedcrypto.version: 4.2.0
+  mbedtls.link-flags: -lmbedtls
+  mbedtls.version: 4.2.0
+  mbedx509.link-flags: -lmbedx509
+  mbedx509.version: 4.2.0
 
 /home/fme/src/CoreComponents/Crypto/tools/aes/Recipe:
   readline.compile-flags: -D_DEFAULT_SOURCE -D_XOPEN_SOURCE=600

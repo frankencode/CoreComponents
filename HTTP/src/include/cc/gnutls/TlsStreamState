@@ -1,0 +1,91 @@
+/*
+ * Copyright (C) 2021 Frank Mertens.
+ *
+ * Distribution and use is allowed under the terms of the Apache License version 2.0
+ * (see CoreComponents/LICENSE-Apache-2.0).
+ *
+ */
+
+#pragma once
+
+#include <cc/TlsStream>
+#include <cc/gnutls/common>
+#include <cc/SystemError>
+
+namespace cc {
+
+/** \internal
+  * \brief GnuTLS transport and record I/O
+  *
+  * Owns the GnuTLS session and the transport callbacks.
+  */
+struct TlsStream::State: public Stream::State
+{
+    State(const Stream &stream):
+        io_{stream}
+    {
+    }
+
+    ~State()
+    {
+        if (established_)
+        {
+            /* best-effort clean shutdown; ignore the outcome
+            */
+            gnutls_bye(session_, GNUTLS_SHUT_WR);
+        }
+
+        gnutls_deinit(session_);
+    }
+
+    void initTransport()
+    {
+        gnutls_transport_set_ptr(session_, &io_);
+        gnutls_transport_set_pull_function(session_, gnutls::IoContext::pull);
+        gnutls_transport_set_vec_push_function(session_, gnutls::IoContext::pushVector);
+    }
+
+    long read(Out<Bytes> buffer, long maxFill = -1) override
+    {
+        if (maxFill < 0) maxFill = buffer().count();
+        if (maxFill == 0) return 0;
+        io_.checkError();
+        ssize_t ret = 0;
+        do {
+            ret = gnutls_record_recv(session_, *buffer, maxFill);
+            io_.checkError();
+        } while (ret == GNUTLS_E_AGAIN || ret == GNUTLS_E_INTERRUPTED);
+        if (ret < 0) throw TlsError{static_cast<int>(ret)};
+        assert(ret >= 0);
+        return ret;
+    }
+
+    void write(const Bytes &buffer, long fill = -1) override
+    {
+        if (fill < 0) fill = buffer.count();
+        io_.checkError();
+        for (long offset = 0; fill > 0;) {
+            ssize_t ret = 0;
+            do {
+                ret = gnutls_record_send(session_, buffer.bytes() + offset, fill);
+                io_.checkError();
+            } while (ret == GNUTLS_E_AGAIN || ret == GNUTLS_E_INTERRUPTED);
+            if (ret < 0) throw TlsError{static_cast<int>(ret)};
+            assert(ret > 0);
+            fill -= ret;
+            offset += ret;
+        }
+    }
+
+    void write(const List<Bytes> &buffers) override
+    {
+        write(buffers.join());
+    }
+
+    gnutls::IoContext io_;
+    gnutls_session_t session_ { nullptr };
+    int timeout_ { -1 };
+    bool established_ { false };
+};
+
+} // namespace cc

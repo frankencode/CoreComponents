@@ -1,0 +1,108 @@
+/*
+ * Copyright (C) 2021-2026 Frank Mertens.
+ *
+ * Distribution and use is allowed under the terms of the Apache License version 2.0
+ * (see CoreComponents/LICENSE-Apache-2.0).
+ *
+ */
+
+#pragma once
+
+/** \internal
+  * \file
+  * \brief Private GnuTLS support layer
+  *
+  * The single place where GnuTLS is touched by this library. Internal header,
+  * not part of the public API surface.
+  */
+
+#include <cc/TlsError>
+#include <cc/Stream>
+#include <cc/SystemError>
+#include <cc/Variant>
+#include <gnutls/gnutls.h>
+#include <gnutls/x509.h>
+#include <sys/uio.h> // iovec
+
+namespace cc::gnutls {
+
+/** \brief Throw \ref cc::TlsError if \a ret indicates a GnuTLS failure
+  * \param ret GnuTLS return code
+  * \return \a ret, so that the call can be wrapped inline
+  * \exception TlsError
+  */
+inline int call(int ret)
+{
+    if (ret < 0) throw TlsError{ret};
+    return ret;
+}
+
+/** \brief Throw \ref cc::TlsError if \a ret indicates a GnuTLS failure
+  * \param ret GnuTLS return code
+  * \param peerAddress %Peer address to report with the error
+  * \return \a ret, so that the call can be wrapped inline
+  * \exception TlsError
+  */
+inline int call(int ret, const SocketAddress &peerAddress)
+{
+    if (ret < 0) throw TlsError{ret, peerAddress};
+    return ret;
+}
+
+/** %Return the GnuTLS error name for \a errorCode
+  */
+String errorString(int errorCode);
+
+/** \brief Read a configured cipher list into a GnuTLS priority string
+  * \param ciphers %List of cipher suite names or IDs, possibly empty
+  * \return A priority string; empty when \a ciphers is empty, meaning "use the
+  * library default"
+  * \exception UsageError %On an unknown or unmappable cipher suite
+  */
+String readCiphers(const List<Variant> &ciphers);
+
+/** \internal
+  * \brief Transport callbacks and I/O error forwarding
+  *
+  * The callbacks are expected to block, like a \ref cc::Stream. The contract
+  * with the caller is:
+  *
+  * - a non-negative return value is the number of bytes actually transferred,
+  *   and \c 0 means end of input,
+  * - a transport error is stored in \ref IoContext::errorCode and signalled by
+  *   \c -1, so that the caller can rethrow the original \ref cc::SystemError
+  *   instead of an opaque TLS error; the caller must therefore consult \ref
+  *   IoContext::checkError before it inspects a return value.
+  */
+struct IoContext
+{
+    explicit IoContext(const Stream &stream):
+        stream_{stream}
+    {}
+
+    /** \brief %Check and rethrow a transport error recorded by a callback
+      * \exception SystemError
+      */
+    void checkError()
+    {
+        if (errorCode_ != 0) {
+            int codeSaved = errorCode_;
+            errorCode_ = 0;
+            throw SystemError{codeSaved};
+        }
+    }
+
+    /** \internal \brief GnuTLS pull callback: read up to \a size bytes from the stream
+      */
+    static ssize_t pull(gnutls_transport_ptr_t context, void *data, size_t size);
+
+    /** \internal \brief GnuTLS vector push callback: write the \a iov vectors to the stream
+      */
+    static ssize_t pushVector(gnutls_transport_ptr_t context, const struct iovec *iov, int iovCount);
+
+    Stream stream_;
+    int errorCode_ { 0 };
+    Bytes scratch_;
+};
+
+} // namespace cc::gnutls

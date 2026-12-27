@@ -22,7 +22,7 @@ public:
     {
         establish("certificate", "");
         establish("private-key", "");
-        establish("ciphers", "");
+        establish("ciphers", List<Variant>{});
         establish("session-resumption-key-refresh", 3600.);
     }
 };

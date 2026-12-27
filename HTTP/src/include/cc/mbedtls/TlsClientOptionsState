@@ -1,0 +1,140 @@
+/*
+ * Copyright (C) 2021-2026 Frank Mertens.
+ *
+ * Distribution and use is allowed under the terms of the Apache License version 2.0
+ * (see CoreComponents/LICENSE-Apache-2.0).
+ *
+ */
+
+#pragma once
+
+#include <cc/TlsClientOptions>
+#include <cc/mbedtls/common>
+#include <cc/Dir>
+#include <cc/File>
+
+namespace cc {
+
+/** \internal
+  */
+struct TlsClientOptions::State: public Object::State
+{
+    State()
+    {
+        mbedtls_x509_crt_init(&ownCert_);
+        mbedtls_x509_crt_init(&trustChain_);
+        mbedtls_pk_init(&ownKey_);
+    }
+
+    ~State()
+    {
+        mbedtls_pk_free(&ownKey_);
+        mbedtls_x509_crt_free(&trustChain_);
+        mbedtls_x509_crt_free(&ownCert_);
+    }
+
+    void setCredentials(const String &certPath, const String &keyPath)
+    {
+        certPath_ = certPath;
+        keyPath_ = keyPath;
+        hasOwnCredentials_ = true;
+        mbedtls::call(mbedtls_x509_crt_parse_file(&ownCert_, certPath.chars()));
+        mbedtls::call(mbedtls_pk_parse_keyfile(&ownKey_, keyPath.chars(), nullptr));
+    }
+
+    void setTrustFilePath(const String &filePath)
+    {
+        trustFilePath_ = filePath;
+        hasTrust_ = true;
+        defaultTrust_ = false;
+        mbedtls::call(mbedtls_x509_crt_parse_file(&trustChain_, filePath.chars()));
+    }
+
+    void setSystemTrust()
+    {
+        constexpr const char *systemTrustDirectory = "/etc/ssl/certs";
+        constexpr const char *systemTrustBundle = "/etc/ssl/certs/ca-certificates.crt";
+
+        if (trustFilePath_ != "") trustFilePath_ = "";
+        hasTrust_ = true;
+        defaultTrust_ = false;
+
+        if (Dir::exists(systemTrustDirectory)) {
+            mbedtls::call(mbedtls_x509_crt_parse_path(&trustChain_, systemTrustDirectory));
+        }
+        else if (File::exists(systemTrustBundle)) {
+            mbedtls::call(mbedtls_x509_crt_parse_file(&trustChain_, systemTrustBundle));
+        }
+        else {
+            throw TlsError{MBEDTLS_ERR_X509_CERT_VERIFY_FAILED};
+        }
+    }
+
+    void setCiphers(const List<Variant> &ciphers)
+    {
+        ciphers_ = mbedtls::readCiphers(ciphers);
+    }
+
+    void setPsk(const Bytes &key, const Bytes &identifier)
+    {
+        pskKey_ = key;
+        pskIdentifier_ = identifier;
+        hasPsk_ = true;
+    }
+
+    /** \brief Apply the client credentials and connection parameters to \a conf
+      *
+      * GnuTLS applied credentials to the \c gnutls_session_t at establish()
+      * time; Mbed TLS applies them to the \c mbedtls_ssl_config before the
+      * handshake, which is why the signature of this method changed.
+      * \param conf %Mbed TLS configuration
+      * \param ssl %Mbed TLS session context
+      * \exception TlsError
+      */
+    void establish(mbedtls_ssl_config &conf, mbedtls_ssl_context &ssl)
+    {
+        if (defaultTrust_) setSystemTrust();
+
+        if (hasOwnCredentials_) {
+            mbedtls::call(mbedtls_ssl_conf_own_cert(&conf, &ownCert_, &ownKey_));
+        }
+
+        if (hasTrust_) {
+            mbedtls_ssl_conf_ca_chain(&conf, &trustChain_, nullptr); // returns void
+        }
+
+        if (hasPsk_) {
+            mbedtls::call(mbedtls_ssl_conf_psk(
+                &conf,
+                pskKey_.bytes(), static_cast<size_t>(pskKey_.count()),
+                pskIdentifier_.bytes(), static_cast<size_t>(pskIdentifier_.count())
+            ));
+        }
+
+        mbedtls_ssl_conf_authmode(&conf, MBEDTLS_SSL_VERIFY_REQUIRED);
+
+        mbedtls::configureSecurityPolicy(conf, hasPsk_, ciphers_);
+
+        if (serverName_ != "") {
+            mbedtls::call(mbedtls_ssl_set_hostname(&ssl, serverName_.chars()));
+        }
+    }
+
+    String serverName_;
+    String certPath_;
+    String keyPath_;
+    String trustFilePath_;
+    Array<int> ciphers_;
+    Bytes pskKey_;
+    Bytes pskIdentifier_;
+    bool hasPsk_ { false };
+    bool hasOwnCredentials_ { false };
+    bool hasTrust_ { false };
+    bool defaultTrust_ { true };
+
+    mbedtls_pk_context ownKey_;
+    mbedtls_x509_crt ownCert_;
+    mbedtls_x509_crt trustChain_;
+};
+
+} // namespace cc
