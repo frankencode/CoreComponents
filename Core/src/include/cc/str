@@ -111,7 +111,7 @@ inline String bin(T x, int n = -1) { return inum(x, 2, n); }
 
 /** Convert a floating-point number to string
   * \param x Floating-point value
-  * \param precision Number of significiant digits
+  * \param precision Number of significant digits
   * \param base Number base (2..62)
   * \param screen Maximum absolute exponent for choosing a non-exponential notation
   * \return Text representation of x
@@ -135,7 +135,7 @@ String fixed(double x, int ni, int nf);
 
 /** Convert a floating point number to a exponential notation string
   * \param x Integer value
-  * \param precision Number of significiant digits
+  * \param precision Number of significant digits
   * \return Text representation of x
   */
 inline String sci(float x, int precision = 8) { return fnum(x, precision, 10, 0); }
@@ -146,7 +146,7 @@ inline String sci(double x, int precision = 17) { return fnum(x, precision, 10, 
 
 /** Convert a floating point number to decimal string
   * \param x Floating point number
-  * \param precision Number of significiant digits
+  * \param precision Number of significant digits
   * \return Text representation of x
   */
 inline String dec(float x, int precision = 8) { return fnum(x, precision, 10, 6); }

@@ -6,6 +6,8 @@
  *
  */
 
+#pragma once
+
 #include <cc/Text>
 #include <cc/TextRun>
 #include <cc/FontMetrics>

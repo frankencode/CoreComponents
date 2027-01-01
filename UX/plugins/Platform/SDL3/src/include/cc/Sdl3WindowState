@@ -6,6 +6,8 @@
  *
  */
 
+#pragma once
+
 #include <cc/Sdl3Window>
 #include <cc/Sdl3PlatformError>
 #include <SDL3/SDL_video.h>

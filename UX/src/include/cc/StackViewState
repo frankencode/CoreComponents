@@ -6,6 +6,8 @@
  *
  */
 
+#pragma once
+
 #include <cc/StackView>
 #include <cc/RenderView>
 

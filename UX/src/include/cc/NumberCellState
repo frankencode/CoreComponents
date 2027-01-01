@@ -6,6 +6,8 @@
  *
  */
 
+#pragma once
+
 #include <cc/NumberCell>
 #include <cc/NumberInput>
 #include <cc/Box>

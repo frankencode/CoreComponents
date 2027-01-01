@@ -6,7 +6,10 @@
  *
  */
 
+#pragma once
+
 #include <cc/Bytes>
+#include <cc/exceptions>
 
 namespace cc {
 
@@ -39,7 +42,7 @@ public:
         }
     }
 
-    /** Write n bits of \a word, starting from the n-th more significiant bit to the least significiant bit of \a word
+    /** Write n bits of \a word, starting from the n-th more significant bit to the least significant bit of \a word
       */
     template<int n, class T>
     void writeBits(T word)

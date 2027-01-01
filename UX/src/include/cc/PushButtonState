@@ -6,6 +6,8 @@
  *
  */
 
+#pragma once
+
 #include <cc/PushButton>
 #include <cc/Label>
 #include <cc/Box>

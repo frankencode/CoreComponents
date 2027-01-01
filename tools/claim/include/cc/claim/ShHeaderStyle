@@ -6,6 +6,8 @@
  *
  */
 
+#pragma once
+
 #include <cc/claim/HeaderStyle>
 
 namespace cc::claim {

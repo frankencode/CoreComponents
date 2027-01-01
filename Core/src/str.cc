@@ -134,7 +134,7 @@ String fnum(double x, int precision, int base, int screen)
             m *= base;
         }
 
-        int ns = 0; // number of significiant digits
+        int ns = 0; // number of significant digits
         for (auto pos = digits.head(); pos; ++pos) {
             if (digits.at(pos) != 0) ns = +pos + 1;
         }
