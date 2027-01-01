@@ -51,9 +51,10 @@ struct CodyMessageSyntax::State final: public SyntaxDefinition::State
         }
     };
 
-    State():
-        SyntaxDefinition::State(&message)
-    {}
+    State()
+    {
+        entry(&message);
+    }
 
     List<String> read(const String &line) const
     {

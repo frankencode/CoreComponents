@@ -596,7 +596,7 @@ public:
 
     ///@}
 
-    /** \name Comparism Operators
+    /** \name Comparison Operators
       */
     ///@{
 

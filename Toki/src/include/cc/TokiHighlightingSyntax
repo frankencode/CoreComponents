@@ -32,10 +32,6 @@ public:
 protected:
     struct State: public SyntaxDefinition::State
     {
-        State(const SyntaxRule *entry):
-            SyntaxDefinition::State{entry}
-        {}
-
         void define(const String &name, SyntaxRule &rule)
         {
             rule.setName(name);

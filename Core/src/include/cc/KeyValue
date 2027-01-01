@@ -62,7 +62,7 @@ public:
       */
     void setValue(const Value &newValue) { value_ = newValue; }
 
-    /** Comparism operators
+    /** Comparison operators
       * @{
       */
 

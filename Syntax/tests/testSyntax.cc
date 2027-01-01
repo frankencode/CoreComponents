@@ -63,9 +63,10 @@ private:
             }
         };
 
-        State():
-            SyntaxDefinition::State{&sum}
-        {}
+        State()
+        {
+            entry(&sum);
+        }
 
         double eval(const String &text, const Token &token) const
         {

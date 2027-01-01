@@ -850,7 +850,7 @@ public:
 
     ///@}
 
-    /** \name Comparism Operators
+    /** \name Comparison Operators
       */
     ///@{
 
@@ -868,6 +868,7 @@ private:
     friend class String;
 
     class Allocate{};
+    class AllocateZeroTerminated{};
 
     explicit Array(long n, Allocate):
         me{
@@ -880,6 +881,18 @@ private:
         assert(n >= 0);
     }
 
+    explicit Array(long n, AllocateZeroTerminated):
+        me{
+            /*.count = */n,
+            /*.isMapped = */0u,
+            /*.isWrapped = */0u,
+            /*.items = */new T[n + 1]
+        }
+    {
+        assert(n >= 0);
+        me().items[n] = T{};
+    }
+
     template<class Part>
     void assignParts(const List<Part> &parts)
     {
@@ -889,7 +902,7 @@ private:
             offset += src.me().count;
         }
         --me().count;
-        me().items[me().count] = '\0';
+        me().items[me().count] = T{};
     }
 
     template<class Part>

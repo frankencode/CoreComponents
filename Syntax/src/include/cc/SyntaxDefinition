@@ -183,12 +183,13 @@ public:
         using Debug = syntax::DebugNode; ///< \copybrief cc::syntax::DebugNode
         ///@}
 
-        /** Initialize internal state
-          * \param entry Entry point for syntax production
+        /** Set the entry point for syntax production
           */
-        explicit State(const SyntaxRule *entry):
-            entry_{entry}
-        {}
+        void entry(const SyntaxRule *entry)
+        {
+            assert(!entry_ || entry_ == entry);
+            entry_ = entry;
+        }
 
         /** \copydoc SyntaxDefinition::match()
           */
@@ -249,8 +250,20 @@ public:
             return parts;
         }
 
+    protected:
+        /** Initialize null internal state
+          */
+        State() = default;
+
     private:
         friend class SyntaxDefinition;
+
+        /** Initialize internal state
+          * \param entry Entry point for syntax production
+          */
+        explicit State(const SyntaxRule *entry):
+            entry_{entry}
+        {}
 
         const SyntaxRule *entry_ { nullptr };
     };

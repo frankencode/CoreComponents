@@ -1047,7 +1047,7 @@ public:
 
     ///@}
 
-    /** \name Comparism operators
+    /** \name Comparison operators
       */
     ///@{
 
@@ -1145,20 +1145,16 @@ private:
     friend class File;
 
     explicit String(long n, char b, Allocate):
-        Bytes{n + 1, Allocate{}}
+        Bytes{n, AllocateZeroTerminated{}}
     {
         assert(n >= 0);
-        --me().count;
         fill(b);
-        me().items[me().count] = 0;
     }
 
     explicit String(long n, Allocate):
-        Bytes{n + 1, Allocate{}}
+        Bytes{n, AllocateZeroTerminated{}}
     {
         assert(n >= 0);
-        --me().count;
-        me().items[me().count] = 0;
     }
 
     explicit String(Shared<State> &parent, long i0, long i1):

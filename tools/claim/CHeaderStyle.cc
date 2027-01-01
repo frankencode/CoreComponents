@@ -39,9 +39,10 @@ private:
             }
         };
 
-        State():
-            SyntaxDefinition::State{&header_}
-        {}
+        State()
+        {
+            entry(&header_);
+        }
     };
 };
 

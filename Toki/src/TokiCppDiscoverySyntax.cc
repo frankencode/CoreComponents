@@ -28,9 +28,10 @@ struct TokiCppDiscoverySyntax::State final: public SyntaxDefinition::State
         }
     };
 
-    State():
-        SyntaxDefinition::State{&header_}
-    {}
+    State()
+    {
+        entry(&header_);
+    }
 };
 
 TokiCppDiscoverySyntax::TokiCppDiscoverySyntax()

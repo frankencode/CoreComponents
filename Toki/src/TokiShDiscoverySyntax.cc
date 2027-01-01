@@ -25,9 +25,10 @@ struct TokiShDiscoverySyntax::State final: public SyntaxDefinition::State
         }
     };
 
-    State():
-        SyntaxDefinition::State{&firstLine_}
-    {}
+    State()
+    {
+        entry(&firstLine_);
+    }
 };
 
 TokiShDiscoverySyntax::TokiShDiscoverySyntax()

@@ -65,9 +65,10 @@ struct IntegerSyntax::State final: public SyntaxDefinition::State
         }
     };
 
-    State():
-        SyntaxDefinition::State{&integer}
-    {}
+    State()
+    {
+        entry(&integer);
+    }
 
     void read(Out<uint64_t> value, Out<int> sign, const String &text, const Token &token) const
     {

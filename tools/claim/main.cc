@@ -85,7 +85,6 @@ int main(int argc, char *argv[])
             }
             else if (focus == "holder") {
                 auto coverageByHolder = report.coverageByHolder();
-                long i = 0;
                 for (const auto &item: coverageByHolder) {
                     auto coverage = item.value();
                     String holder = item.key();
@@ -106,7 +105,6 @@ int main(int argc, char *argv[])
                         line << ")" << nl << flush;
                     }
                     fout() << nl;
-                    ++i;
                 }
             }
         }

@@ -54,9 +54,10 @@ struct CsvSyntax::State: public SyntaxDefinition::State
         }
     };
 
-    State():
-        SyntaxDefinition::State{&record}
-    {}
+    State()
+    {
+        entry(&record);
+    }
 
     List<String> parse(const String &text, InOut<long> offset) const
     {

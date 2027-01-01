@@ -268,9 +268,10 @@ struct TokiCxxSyntax::State final: public TokiHighlightingSyntax::State
         }
     };
 
-    State():
-        TokiHighlightingSyntax::State{&source_}
+    State()
     {
+        entry(&source_);
+
         define("CommentLine", commentLine_);
         define("CommentText", commentText_);
         define("Preprocessing", preprocessing_);

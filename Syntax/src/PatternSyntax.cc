@@ -193,9 +193,10 @@ struct PatternSyntax::State: public SyntaxDefinition::State
         }
     };
 
-    State():
-        SyntaxDefinition::State{&pattern}
-    {}
+    State()
+    {
+        entry(&pattern);
+    }
 
     SyntaxNode compile(const String &text) const
     {

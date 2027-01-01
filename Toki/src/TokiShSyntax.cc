@@ -33,9 +33,10 @@ struct TokiShSyntax::State final: public TokiHighlightingSyntax::State
         }
     };
 
-    State():
-        TokiHighlightingSyntax::State{&source_}
-    {}
+    State()
+    {
+        entry(&source_);
+    }
 };
 
 TokiShSyntax::TokiShSyntax()

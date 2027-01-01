@@ -114,9 +114,10 @@ struct NoticeSyntax::State final: public SyntaxDefinition::State
         }
     };
 
-    State():
-        SyntaxDefinition::State{&notice_}
-    {}
+    State()
+    {
+        entry(&notice_);
+    }
 
     Notice readNotice(const Header &header) const
     {

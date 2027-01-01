@@ -313,9 +313,10 @@ struct YasonSyntax::State: public SyntaxDefinition::State
         }
     };
 
-    State():
-        SyntaxDefinition::State{&message}
-    {}
+    State()
+    {
+        entry(&message);
+    }
 
     Variant parse(const String &text, const MetaProtocol &protocol) const
     {

@@ -100,19 +100,7 @@ protected:
         insert("setup", false);
         insert("insight", false);
         insert("lump", false);
-#if 1
         insert("cody", false);
-#else
-        insert("cody",
-#ifndef __GNUC__
-            false
-#elif __GNUC__ > 13
-            true
-#else
-            false
-#endif
-        );
-#endif
 
         insert("configure", false);
         insert("configure-list", false);

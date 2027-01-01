@@ -5,6 +5,7 @@
     "editor.inlayHints.enabled": "off",
     "cSpell.words": [
         "bugprone",
+        "Flickable",
         "Mbed",
         "Mertens",
         "raii",

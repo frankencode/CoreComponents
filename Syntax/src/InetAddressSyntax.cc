@@ -65,9 +65,10 @@ struct InetAddressSyntax::State: public SyntaxDefinition::State
         }
     };
 
-    State():
-        SyntaxDefinition::State{&inetAddress_}
-    {}
+    State()
+    {
+        entry(&inetAddress_);
+    }
 };
 
 InetAddressSyntax::InetAddressSyntax()

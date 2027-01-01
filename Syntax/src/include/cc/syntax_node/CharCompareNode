@@ -48,7 +48,7 @@ struct CharCompareNodeName<Differ>
 
 /** \class CharCompareNode cc/syntax_node/CharCompareNode
   * \brief Match a single character literal
-  * \tparam Compare Comparism method
+  * \tparam Compare Comparison method
   */
 template<class Compare>
 class CharCompareNode: public SyntaxNode

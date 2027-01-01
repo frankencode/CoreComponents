@@ -61,9 +61,10 @@ struct TypeInfoSyntax::State final: public SyntaxDefinition::State
         }
     };
 
-    State():
-        SyntaxDefinition::State{&entry_}
-    {}
+    State()
+    {
+        entry(&entry_);
+    }
 };
 
 TypeInfoSyntax::TypeInfoSyntax()

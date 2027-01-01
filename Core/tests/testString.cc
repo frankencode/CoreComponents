@@ -29,7 +29,7 @@ int main(int argc, char *argv[])
     };
 
     TestCase {
-        "CasefreeComparisms",
+        "CasefreeComparisons",
         []{
             CC_CHECK(Casefree<String>{"Hello"} == Casefree<String>{"hello"});
             CC_CHECK(Casefree<String>{"abra"} < Casefree<String>{"Kadabra"});

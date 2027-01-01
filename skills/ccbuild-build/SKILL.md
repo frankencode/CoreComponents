@@ -164,7 +164,22 @@ collide with whole-tree builds or builds from other projects.
   `ccbuild -test-report` (exit status = number of failed tests).
 - Preview what would happen without compiling: add `-simulate`.
 - Verbose output: add `-verbose`.
+- Force a complete rebuild of every translation unit: add `-blindfold`
+  ("do not see any existing files").
 - See all options: `ccbuild -h`.
+
+**Do not conclude "no warnings" from an incremental build.** Plain `make`
+(and a plain `ccbuild` invocation) recompiles only what changed, so a run
+that prints nothing has merely recompiled little or nothing. To prove a tree
+compiles cleanly, force the full rebuild:
+
+```sh
+cd "$BUILD_BASE/CoreComponents_debug"
+ccbuild -debug -test -blindfold "$SRC"
+```
+
+Note that `-blindfold` verifies compilation only; it does not run tests. Run
+`-test-report` separately afterwards.
 
 ## Rules of thumb for agents
 
@@ -184,3 +199,8 @@ collide with whole-tree builds or builds from other projects.
    directory; no re-setup is required.
 8. When working on a single library or tool, prefer a single-component
    setup (section 6) over the whole tree for faster iteration.
+9. Never claim a build is warning-free or error-free based on an incremental
+   run — force a full rebuild with `-blindfold` first (section 7).
+10. Do not build in or modify a build directory that is not yours. Create a
+    dedicated one (e.g. `CoreComponentsAgent_debug`); rewriting another
+    build directory's `.setup/build` script breaks its owner's setup.

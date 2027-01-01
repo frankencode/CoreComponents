@@ -204,9 +204,10 @@ struct UriSyntax::State: public SyntaxDefinition::State
         }
     };
 
-    State():
-        SyntaxDefinition::State{&uri_}
-    {}
+    State()
+    {
+        entry(&uri_);
+    }
 };
 
 UriSyntax::UriSyntax()

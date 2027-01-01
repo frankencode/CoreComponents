@@ -97,9 +97,10 @@ struct FloatSyntax::State: public SyntaxDefinition::State
         }
     };
 
-    State():
-        SyntaxDefinition::State{&floatingPoint}
-    {}
+    State()
+    {
+        entry(&floatingPoint);
+    }
 
     void read(Out<double> value, const String &text, const Token &token) const
     {

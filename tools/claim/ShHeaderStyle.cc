@@ -52,9 +52,10 @@ private:
             }
         };
 
-        State():
-            SyntaxDefinition::State{&script_}
-        {}
+        State()
+        {
+            entry(&script_);
+        }
     };
 };
 
@@ -76,9 +77,10 @@ private:
             }
         };
 
-        State():
-            SyntaxDefinition::State{&magic_}
-        {}
+        State()
+        {
+            entry(&magic_);
+        }
     };
 };
 
