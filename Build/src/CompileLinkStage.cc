@@ -7,6 +7,7 @@
  */
 
 #include <cc/build/CompileLinkStage>
+#include <cc/build/GlobbingStage>
 #include <cc/build/JobScheduler>
 #include <cc/build/BuildStageGuard>
 #include <cc/build/BuildShell>
@@ -47,11 +48,13 @@ bool CompileLinkStage::run()
     if (codyServer) {
         CodyError error;
         codyServer.shutdown(&error);
-        if (error) ferr() << error << nl;
-        return success_ = !error;
+        if (error) {
+            ferr() << error << nl;
+            return success_ = false;
+        }
     }
 
-    return success_ = true;
+    return success_ = plan().globbingStage().removeLumps();
 }
 
 bool CompileLinkStage::scheduleJobs(JobScheduler &scheduler)

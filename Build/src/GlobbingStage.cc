@@ -80,7 +80,7 @@ bool GlobbingStage::gatherImports() const
     return true;
 }
 
-void GlobbingStage::gatherSources() const
+void GlobbingStage::gatherSources()
 {
     if (
         recipe().contains("source") &&
@@ -115,6 +115,7 @@ void GlobbingStage::gatherSources() const
                     File{path}.transferTo(lump);
                 }
             }
+            lumps_.append(lumpPath);
             sources.deplete();
             sources.append(lumpPath);
         }
@@ -197,6 +198,24 @@ void GlobbingStage::appendPath(const String &path, Out<List<String>> sources)
     if (!path.endsWith(".lump.cc") && !path.endsWith(".lump.c")) {
         sources->append(path);
     }
+}
+
+bool GlobbingStage::removeLumps()
+{
+    if (lumpsRemoved_) return success_;
+    lumpsRemoved_ = true;
+
+    for (BuildPlan &prerequisite: plan().prerequisites()) {
+        if (!prerequisite.globbingStage().removeLumps()) success_ = false;
+    }
+
+    for (const String &lumpPath: lumps_) {
+        if (!shell().unlink(lumpPath)) success_ = false;
+    }
+
+    lumps_.deplete();
+
+    return success_;
 }
 
 } // namespace cc::build

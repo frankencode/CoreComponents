@@ -20,11 +20,19 @@ class GlobbingStage: public BuildStage
 public:
     bool run();
 
+    /** Remove the lumped source files this stage has generated, together with those of its
+      * prerequisite plans. Call it once the target they belong to has been compiled and linked.
+      */
+    bool removeLumps();
+
 private:
     bool gatherImports() const;
-    void gatherSources() const;
+    void gatherSources();
     List<String> globSources(const List<String> &patternList) const;
     static void appendPath(const String &path, Out<List<String>> sources);
+
+    List<String> lumps_;
+    bool lumpsRemoved_ { false };
 };
 
 } // namespace cc::build
