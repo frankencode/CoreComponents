@@ -22,7 +22,7 @@ namespace cc {
   * in debugging CAN bus communication issues. They are not frames actually transmitted
   * on the CAN bus.
   *
-  * \see CanErrorAnnotator
+  * \see \ref CanErrorAnnotator
   */
 class CanError
 {

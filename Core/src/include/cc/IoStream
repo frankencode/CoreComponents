@@ -17,7 +17,7 @@ namespace cc {
 
 /** Shutdown mode for full-duplex communication channels
   * \ingroup streams
-  * \see IoStream::shutdown()
+  * \see \ref IoStream::shutdown()
   */
 enum class IoShutdown: int {
     Read  = 1, ///< Partially shutdown the communication channel for reading
@@ -68,7 +68,7 @@ public:
       * ~~~~~~~~~~~~~
       * File{"binary.dat"}.duplicateTo(stdIn());
       * ~~~~~~~~~~~~~
-      * \see duplicate()
+      * \see \ref duplicate()
       */
     void duplicateTo(IoStream &other);
 

@@ -31,7 +31,7 @@ public:
 
     /** Read a stringified CAN frame from \a line
       * \return True if \a line could be read as a stringified CAN frame
-      * \see toString()
+      * \see \ref toString()
       */
     static bool read(const String &line, Out<CanFrame> frame, Out<uint64_t> deltaTime = None{});
 

@@ -16,7 +16,7 @@ namespace cc {
 /** \class MetaError cc/MetaError
   * \ingroup meta
   * \brief Error thrown during object realization
-  * \see MetaObject::realize()
+  * \see \ref MetaObject::realize()
   */
 class MetaError: public UsageError
 {

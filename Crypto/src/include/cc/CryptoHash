@@ -85,8 +85,8 @@ public:
     /** Create a cryptographic hash by parsing \a text
       * \param text Text represenation of a cryptographic hash value, e.g. "MD5:B1946AC92492D2347C6235B4D2611184"
       * \return Cryptographic hash (will return CryptoHash{} when parsing fails)
-      * \see isValid()
-      * \see toString()
+      * \see \ref isValid()
+      * \see \ref toString()
       */
     static CryptoHash read(const String &text);
 
@@ -104,8 +104,8 @@ public:
 
     /** Create a cryptographic hash sum by parsing \a text
       * \param text Text represenation of a cryptographic hash value, e.g. "MD5:B1946AC92492D2347C6235B4D2611184"
-      * \see isValid()
-      * \see toString()
+      * \see \ref isValid()
+      * \see \ref toString()
       */
     CryptoHash(const String &text):
         CryptoHash{read(text)}

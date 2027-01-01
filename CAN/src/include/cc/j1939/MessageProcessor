@@ -22,7 +22,7 @@ namespace cc::j1939 {
   * Out of concurrently occuring multi-packet transmission request only the first one will be handled,
   * the others will be silently dropped. To receive messages concurrently several MessageProcessors
   * need to be instantiated.
-  * \see VirtualCanBus, MessageTap
+  * \see \ref VirtualCanBus \ref MessageTap
   */
 class MessageProcessor final: public Object
 {
@@ -37,7 +37,7 @@ public:
     explicit MessageProcessor(const CanMedia &media);
 
     /** Set address to receive messages for
-      * \see src(const Set<uint8_t> &)
+      * \see \ref src(const Set<uint8_t> &)
       */
     MessageProcessor &src(uint8_t address);
 

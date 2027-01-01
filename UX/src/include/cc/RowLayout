@@ -15,7 +15,7 @@ namespace cc {
 /** \class RowLayout cc/RowLayout
   * \ingroup ui_layout
   * \brief Layout children views in a row
-  * \see RowLayout
+  * \see \ref RowLayout
   */
 class RowLayout final: public View::Layout
 {

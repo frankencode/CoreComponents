@@ -108,7 +108,7 @@ public:
       *
       * The glyphs are by default rendered with the current pen color.
       * The foreground and backgrond color can be overwritten by the \a run's font.
-      * \see Font::ink(), Font::paper()
+      * \see \ref Font::ink() \ref Font::paper()
       */
     Painter &showGlyphRun(Point pos, const GlyphRun &run);
 

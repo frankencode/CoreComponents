@@ -618,7 +618,7 @@ protected:
         /** \brief Padding to apply when adding this view to a layout
           *
           * The padding also extends the views bounds in terms of event propagation.
-          * \see View::containsLocal(), View::containsGlobal()
+          * \see \ref View::containsLocal() \ref View::containsGlobal()
           */
         Property<Padding> padding;
 

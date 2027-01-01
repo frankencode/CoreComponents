@@ -35,7 +35,7 @@ public:
 
     /** Wait for a frame to be received before \a time
       * \return True if a frame has become available before \a time (in seconds since start of Epoch)
-      * \see System::now()
+      * \see \ref System::now()
       */
     bool waitUntil(double time);
 

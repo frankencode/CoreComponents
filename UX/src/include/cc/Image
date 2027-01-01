@@ -52,7 +52,7 @@ public:
     Image(const String &path, const Bytes &data = Bytes{});
 
     /** Convenience method to load an image from \a path
-      * \see Image(const String &, const Bytes &)
+      * \see \ref Image(const String &, const Bytes &)
       */
     Image(const char *path): Image{String{path}} {}
 

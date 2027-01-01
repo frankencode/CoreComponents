@@ -139,7 +139,7 @@ private:
 /** \class DebugError cc/exceptions
   * \ingroup exceptions
   * \brief Debugging hint on internal system malfunction
-  * \see SystemError
+  * \see \ref SystemError
   */
 class DebugError: public Exception
 {

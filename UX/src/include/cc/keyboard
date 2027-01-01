@@ -19,7 +19,7 @@ namespace cc {
   * Keyboard scan codes reflect the physical location of individual keys on a keyboard.
   * The keys may be labelled differently depending on the currently active keyboard layout.
   * These keyboard scan codes are based on the <a href="http://www.usb.org/developers/docs/">USB specification</a>.
-  * \see KeyCode
+  * \see \ref KeyCode
   * \internal
   * The list of scan codes is based on SDL2/SDL_scancode.h.
   */

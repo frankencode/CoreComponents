@@ -81,7 +81,7 @@ inline T endianGate(T x, const ByteOrder channelByteOrder = ByteOrder::BigEndian
   * \tparam T Unsigned integer type
   * \tparam j High bit position
   * \tparam i Low bit position
-  * \see bit
+  * \see \ref bit
   */
 template<class T, unsigned j, unsigned i = j>
 class Bit
@@ -155,7 +155,7 @@ private:
 /** \internal
   * \class Bit cc/binary
   * \brief Specialization of Bit for const words
-  * \see bit
+  * \see \ref bit
   */
 template<class T, unsigned j, unsigned i>
 class Bit<const T, j, i>

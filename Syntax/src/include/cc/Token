@@ -57,7 +57,7 @@ public:
     Children &children() { return me().children_; } ///< %Children list
 
     /** Get captured value by \a name
-      * \see cc::SyntaxDefinition::Capture
+      * \see \ref cc::SyntaxDefinition::State::Capture
       */
     String capturedValue(const String &name) const
     {

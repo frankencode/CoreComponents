@@ -20,7 +20,7 @@ namespace cc {
   *
   * A TextView shows a vertically scollable text.
   *
-  * \see FlickableIndicator
+  * \see \ref FlickableIndicator
   * \todo Add support for line spacing.
   */
 class TextView final: public ListView

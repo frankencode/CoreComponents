@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class ResourceGuard cc/ResourceGuard
   * \brief Resource context guard
-  * \see ResourceContext
+  * \see \ref ResourceContext
   */
 class ResourceGuard
 {

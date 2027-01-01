@@ -27,7 +27,7 @@ public:
       * \param serverName Host name of the server
       * \param serviceName Service name (e.g. "http")
       * \exception HostNameResolutionError
-      * \see waitForReady()
+      * \see \ref IoStream::wait()
       */
     ClientSocket(const String &serverName, const String &serviceName);
 
@@ -35,13 +35,13 @@ public:
       * \param serverName Host name of the server
       * \param servicePort Service port number
       * \exception HostNameResolutionError
-      * \see waitForReady()
+      * \see \ref IoStream::wait()
       */
     ClientSocket(const String &serverName, int servicePort);
 
     /** Initiate connection to a TCP server
       * \param address Network address of the server
-      * \see waitForReady()
+      * \see \ref IoStream::wait()
       */
     explicit ClientSocket(const SocketAddress &address);
 

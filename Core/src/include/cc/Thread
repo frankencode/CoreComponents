@@ -32,7 +32,7 @@ inline int operator+(SchedulingPolicy policy) { return static_cast<int>(policy);
 /** \class Thread cc/Thread
   * \ingroup threads
   * \brief Single thread of execution
-  * \see System::concurrency()
+  * \see \ref System::concurrency()
   * \todo simplify to autostart and remove start()/started()
   */
 class Thread final: public Object
@@ -86,7 +86,7 @@ public:
     static void sleep(double duration);
 
     /** Suspend execution of the current thread until \a time
-      * \see System::now()
+      * \see \ref System::now()
       */
     static void sleepUntil(double time);
 

@@ -16,7 +16,7 @@ namespace cc {
 /** \class Picture cc/Picture
   * \ingroup ui
   * \brief Glyph visual or other user-defined image optionally toned to specifc foreground color
-  * \see GlyphVisual, Icon, Image
+  * \see \ref GlyphVisual \ref Icon \ref Image
   */
 class Picture: public View
 {

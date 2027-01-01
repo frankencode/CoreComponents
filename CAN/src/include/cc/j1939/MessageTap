@@ -25,7 +25,7 @@ inline bool pgnIsDirected(uint32_t pgn)
 
 /** \class MessageTap cc/j1939/MessageTap
   * \brief Background thread for passively listening into J1939 CAN bus communication
-  * \see MessageProcessor, VirtualCanBus
+  * \see \ref MessageProcessor \ref VirtualCanBus
   */
 class MessageTap final: public Object
 {

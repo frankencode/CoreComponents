@@ -16,7 +16,7 @@ namespace cc {
 /** \class ReadWriteLock cc/ReadWriteLock
   * \brief Read-write lock
   * \ingroup threads
-  * \see ReadGuard, WriteGuard
+  * \see \ref ReadGuard \ref WriteGuard
   */
 class ReadWriteLock final
 {
@@ -31,7 +31,7 @@ public:
     ~ReadWriteLock();
 
     /** Acquire the read-write lock for reading
-      * \see ReadGuard
+      * \see \ref ReadGuard
       */
     void readAcquire();
 

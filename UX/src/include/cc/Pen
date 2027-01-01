@@ -60,7 +60,7 @@ inline String str(LineJoin style)
 
 /** \class Pen cc/Pen
   * \brief Source color and line style
-  * \see Painter
+  * \see \ref Painter
   */
 class Pen final: public Object
 {

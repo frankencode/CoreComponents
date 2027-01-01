@@ -16,7 +16,7 @@ namespace cc {
 /** \class Path cc/Path
   * \ingroup ui
   * \brief A painter path
-  * \see Painter
+  * \see \ref Painter
   * \todo Test/debug Path::arcAround()
   * \todo API doc strings for the Segment classes
   */

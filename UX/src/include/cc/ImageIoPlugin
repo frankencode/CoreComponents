@@ -15,7 +15,7 @@ namespace cc {
 /** \class ImageIoPlugin cc/ImageIoPlugin
   * \ingroup ui
   * \brief Description of an image file format
-  * \see ImageIoPluginManager
+  * \see \ref ImageIoPluginManager
   */
 class ImageIoPlugin: public Object
 {

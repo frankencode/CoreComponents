@@ -14,7 +14,7 @@ namespace cc::j1939 {
 
 /** \class MessageTypeInfo cc/j1939/MessageTypeInfo
   * \brief Message type information
-  * \see MessageDictionary
+  * \see \ref MessageDictionary
   */
 class MessageTypeInfo: public Object
 {

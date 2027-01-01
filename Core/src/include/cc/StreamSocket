@@ -15,7 +15,7 @@ namespace cc {
 /** \class StreamSocket cc/StreamSocket
   * \ingroup net
   * \brief Byte-sequential connection oriented network communication
-  * \see LocalChannel
+  * \see \ref LocalChannel
   */
 class StreamSocket: public Socket
 {

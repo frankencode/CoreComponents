@@ -16,7 +16,7 @@ namespace cc {
 /** \class RadioButtonControl cc/RadioButtonControl
   * \ingroup ui
   * \brief Radio button control
-  * \see RadioButton
+  * \see \ref RadioButton
   */
 class RadioButtonControl final: public InputControl
 {

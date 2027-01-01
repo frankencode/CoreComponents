@@ -16,7 +16,7 @@ namespace cc {
 /** \class CanPeriodicEmission cc/CanPeriodicEmission
   * \ingroup can
   * \brief Periodic emission of a CAN frame
-  * \see CanPeriodicEmitter
+  * \see \ref CanPeriodicEmitter
   */
 class CanPeriodicEmission: public Object
 {

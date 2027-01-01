@@ -15,7 +15,7 @@ namespace cc::can_open {
 /** \class Annotator cc/can_open/Annotator
   * \ingroup can_open
   * \brief CANopen frame annotator
-  * \see CanLogger
+  * \see \ref CanLogger
   */
 class Annotator final: public CanAnnotator
 {

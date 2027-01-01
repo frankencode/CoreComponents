@@ -20,7 +20,7 @@ namespace cc {
 /** \class Timezone cc/Timezone
   * \ingroup sysinfo
   * \brief Timezone information
-  * \see Date
+  * \see \ref Date
   */
 class Timezone final: public Object
 {

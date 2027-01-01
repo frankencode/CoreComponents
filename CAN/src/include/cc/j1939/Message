@@ -45,7 +45,7 @@ public:
     }
 
     /** Check if the message is directed at a particular host
-      * \see dst()
+      * \see \ref dst()
       */
     bool isDirected() const
     {

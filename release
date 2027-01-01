@@ -45,7 +45,7 @@ rm -rf .git || true
 rm -rf .vscode || true
 rm -rf $(find . -name 'compile_commands.json') || true
 rm -rf $(find . -name '.cache') || true
-rm -rf doc/doxygen-awesome-css/ || true
+rm -rf docs/doxygen-awesome-css/ || true
 popd
 ARCHIVE=$PACKAGE-$VERSION.tar.gz
 HASHES=$PACKAGE-$VERSION.hash

@@ -25,7 +25,7 @@ public:
 
     /** Create a new replay media
       * \param text Text comprising of stringified CAN frames separated by newlines
-      * \see CanFrame::toString()
+      * \see \ref CanFrame::toString()
       */
     explicit CanReplayMedia(const String &text);
 

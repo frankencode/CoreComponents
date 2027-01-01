@@ -15,6 +15,9 @@
 
 namespace cc {
 
+/** Transition curve: describes how time zero 0 to 1 translates to a value
+  * \see \ref Easing
+  */
 using EasingCurve = Function<double(double)>;
 
 /** \internal

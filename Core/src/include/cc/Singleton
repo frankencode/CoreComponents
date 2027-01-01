@@ -15,7 +15,7 @@ namespace cc {
 /** \class Singleton cc/Singleton
   * \ingroup objects
   * \brief Process-wide singletons
-  * \see ThreadLocalSingleton, Object::initOnce(), Object::initOncePerThread(), global()
+  * \see \ref ThreadLocalSingleton \ref Object::initOnce() \ref Object::initOncePerThread() \ref global()
   */
 class Singleton: public Object
 {

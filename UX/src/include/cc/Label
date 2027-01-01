@@ -16,7 +16,7 @@ namespace cc {
 /** \class Label cc/Label
   * \ingroup ui
   * \brief Single line text view for name tags and value displays
-  * \see Text
+  * \see \ref Text
   *
   * Labels show single line texts with minimum pixel coverage.
   * When maxWidth() is set the text will be automatically elided if necessary.

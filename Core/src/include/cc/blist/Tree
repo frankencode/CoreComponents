@@ -30,7 +30,7 @@ namespace cc::blist {
   * Keeping the logic in this class out of item type dependent template instantiations
   * reduces shared object size by a significant amount.
   *
-  * \see blist::Vector
+  * \see \ref blist::Vector
   */
 template<unsigned G = Granularity>
 class Tree

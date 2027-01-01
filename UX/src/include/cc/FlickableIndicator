@@ -15,7 +15,7 @@ namespace cc {
 /** \class FlickableIndicator cc/FlickableIndicator
   * \ingroup ui
   * \brief Positional indicator for a flickable pane
-  * \see FlickableIndicator
+  * \see \ref FlickableIndicator
   * \todo harmonize constructors
   */
 class FlickableIndicator final: public View

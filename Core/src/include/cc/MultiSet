@@ -237,7 +237,7 @@ public:
       * \param pattern Pattern to search for
       * \returns Locator position
       * \note \a pattern is included in the search range
-      * \see forEachInRange()
+      * \see \ref forEachInRange()
       */
     template<class Pattern>
     Locator lowerBound(const Pattern &pattern) const
@@ -252,7 +252,7 @@ public:
       * \param pattern Pattern to search for
       * \returns Locator position
       * \note \a pattern is included in the search range
-      * \see forEachInRange()
+      * \see \ref forEachInRange()
       */
     template<class Pattern>
     Locator upperBound(const Pattern &pattern) const

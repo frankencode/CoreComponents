@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class ResourceContext cc/ResourceContext
   * \brief Cascaded resource context for error reporting
-  * \see ResourceGuard
+  * \see \ref ResourceGuard
   */
 class ResourceContext: public Object
 {

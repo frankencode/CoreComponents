@@ -19,7 +19,7 @@ namespace cc {
 /** \class Semaphore cc/Semaphore
   * \ingroup threads
   * \brief Waiting for a limited resource
-  * \see Guard
+  * \see \ref Guard
   * \tparam T Value type
   */
 template<class T>
@@ -83,7 +83,7 @@ public:
     /** Try to acquire a certain amount of a limited resource for a limited time
       * \param time Seconds elapsed since the begin of Epoch
       * \param amount Number of items to acquire
-      * \see System::now()
+      * \see \ref System::now()
       */
     bool acquireBefore(double time, T amount = 1)
     {

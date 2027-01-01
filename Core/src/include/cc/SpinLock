@@ -16,7 +16,7 @@ namespace cc {
 /** \class SpinLock cc/SpinLock
   * \ingroup threads
   * \brief Spinning lock mutex
-  * \see Guard
+  * \see \ref Guard
   */
 class SpinLock
 {

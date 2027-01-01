@@ -43,7 +43,7 @@ protected:
         virtual void onMessageReceived(const String &message, WebSocketMessage::Type type);
 
         /** Callback invoked when the WebSocket connection did not receive a message for a certain time
-          * \see setIdleInterval()
+          * \see \ref setIdleInterval()
           */
         virtual void onIdle();
 
@@ -52,7 +52,7 @@ protected:
         WebSocketStream &webSocket() { return webSocket_; }
 
         /** Set the idle interval to \a duration (in seconds)
-          * \see onIdle()
+          * \see \ref onIdle()
           * \todo Implement the idle mechanism.
           */
         void setIdleInterval(double duration) {}

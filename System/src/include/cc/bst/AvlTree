@@ -18,7 +18,7 @@ namespace cc::bst {
   * Tree lookups are therefore faster in AVL trees compared to Red-Black trees.
   * For weight maintaining trees (Ordinal and Layout trees) the costs for updating the
   * weights is much reduced due to the shallower tree structure.
-  * \see OrdinalTree, LayoutTree
+  * \see \ref OrdinalTree \ref LayoutTree
   */
 template<class Node>
 class AvlTree: public BinaryTree<Node>

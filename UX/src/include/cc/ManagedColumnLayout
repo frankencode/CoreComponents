@@ -16,7 +16,7 @@ namespace cc {
   * \class ManagedColumnLayout cc/ManagedColumnLayout
   * \ingroup ui_layout
   * \brief Layout children views in a column and smartly adjust sizes as needed
-  * \see ColumnLayout
+  * \see \ref ColumnLayout
   * \todo rename to SmartColumnLayout
   * \todo add SmartColumn highlevel wrapper (and included it in <layout> header)
   */

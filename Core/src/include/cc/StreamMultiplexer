@@ -15,7 +15,7 @@ namespace cc {
 /** \class StreamMultiplexer cc/StreamMultiplexer
   * \ingroup streams
   * \brief Parallel output to several data sinks
-  * \see StreamTap
+  * \see \ref StreamTap
   */
 class StreamMultiplexer final: public Stream
 {

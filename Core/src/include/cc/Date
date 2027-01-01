@@ -45,7 +45,7 @@ inline constexpr double days(double n) { return n * SecondsPerDay; }
   * \ingroup sysinfo
   * \brief Calendar date and time
   * \todo toString(): fully enable ms resolution (ss.fraction in String output)
-  * \see Timezone
+  * \see \ref Timezone
   */
 class Date
 {
@@ -97,7 +97,7 @@ public:
     operator String() const { return toString(); }
 
     /** Time zone offset in seconds
-      * \see Timezone::offset()
+      * \see \ref Timezone::offset()
       */
     int offset() const { return me().offset; }
 

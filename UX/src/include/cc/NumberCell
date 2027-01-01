@@ -15,7 +15,7 @@ namespace cc {
 /** \class NumberCell cc/NumberCell
   * \ingroup ui
   * \brief Fixed point number display and input cell
-  * \see Slider
+  * \see \ref Slider
   */
 class NumberCell final: public Control
 {

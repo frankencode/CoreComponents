@@ -144,7 +144,7 @@ class Socket;
 /** \class SocketAddress cc/SocketAddress
   * \ingroup net
   * \brief Socket address
-  * \see Uri
+  * \see \ref Uri
   */
 class SocketAddress: public Object
 {

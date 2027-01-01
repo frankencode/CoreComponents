@@ -37,7 +37,7 @@ public:
     /** Wait for a certain condition for a limited time
       * \param time Seconds elapsed since the begin of Epoch
       * \param mutex Mutex protecting the condition state
-      * \see System::now()
+      * \see \ref System::now()
       */
     bool waitUntil(double time, Mutex &mutex);
 

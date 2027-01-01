@@ -18,7 +18,6 @@ namespace cc {
   * \brief Pseudo random byte source
   *
   * The PseudoPad runs a given block cipher in counter mode to generate a random byte sequence.
-  * \see EntropySource
   */
 class PseudoPad: public Stream
 {

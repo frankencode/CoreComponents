@@ -16,7 +16,7 @@ namespace cc {
 /** \class FileLock cc/FileLock
   * \ingroup ipc
   * \brief Advisory file lock
-  * \see Guard
+  * \see \ref Guard
   * \exception SystemError
   */
 class FileLock

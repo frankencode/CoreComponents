@@ -18,7 +18,7 @@ namespace cc {
 /** \class MetaPrototype cc/MetaPrototype
   * \ingroup meta
   * \brief Member definitions, default values and child protocol
-  * \see MetaProtocol
+  * \see \ref MetaProtocol
   */
 class MetaPrototype: public MetaObject
 {

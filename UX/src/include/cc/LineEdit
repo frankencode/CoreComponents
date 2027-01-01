@@ -73,6 +73,7 @@ protected:
     /** Create a text field with a custom input control
       * \param input Custom input control
       * \param title Title of this text field
+      * \param self Return weak reference to the newly created object
       */
     explicit LineEdit(const TextInput &input, const String &title = String{}, Out<LineEdit> self = None{});
 

@@ -119,7 +119,7 @@ public:
       * \param path File path
       * \param flags File open flags
       * \param mode File permissions for new file (optional)
-      * \see tryOpen()
+      * \see \ref tryOpen()
       * \exception SystemError
       */
     explicit File(const String &path, FileOpen flags = FileOpen::ReadOnly, FileMode mode = FileMode::Default);

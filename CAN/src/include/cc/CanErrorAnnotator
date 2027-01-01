@@ -18,7 +18,7 @@ namespace cc {
   *
   * The CanErrorAnnotator convert CAN error frames into human-readable form.
   *
-  * \see CanError
+  * \see \ref CanError
   */
 class CanErrorAnnotator final: public CanAnnotator
 {

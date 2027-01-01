@@ -14,7 +14,8 @@
 
 namespace cc::blist {
 
-/** Helper methods for copying and shifting partially uninitialized arrays
+/** \internal
+  * Helper methods for copying and shifting partially uninitialized arrays
   */
 template<class T, bool trivial = std::is_trivially_copyable_v<T>>
 struct Array

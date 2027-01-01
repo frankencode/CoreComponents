@@ -20,7 +20,7 @@ namespace cc {
   * File{"test.dat"}.transferTo(HexDump{});
   * ~~~~~~~~~~~~~
   *
-  * \see StreamTap
+  * \see \ref StreamTap
   */
 class HexDump final: public Stream
 {
@@ -28,7 +28,7 @@ public:
     /** Read \a text as a hexdump
       * \return Parsed bytes
       * \todo Move to Bytes::readHex()
-      * \see hex(const Bytes &)
+      * \see \ref cc::hex(const Bytes &)
       */
     static Bytes read(const String &text);
 

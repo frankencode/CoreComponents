@@ -15,7 +15,7 @@ namespace cc {
 /** \class MemoryStream cc/MemoryStream
   * \ingroup streams
   * \brief Read from and write to an underlying memory buffer
-  * \see ReplaySource, CaptureSink
+  * \see \ref ReplaySource \ref CaptureSink
   */
 class MemoryStream final: public Stream
 {

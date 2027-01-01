@@ -16,7 +16,7 @@ namespace cc {
 /** \class LogView cc/LogView
   * \ingroup ui
   * \brief Text log view
-  * \see FlickableIndicator
+  * \see \ref FlickableIndicator
   * \todo Add support for line spacing.
   */
 class LogView final: public ListView

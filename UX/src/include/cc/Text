@@ -16,7 +16,7 @@ namespace cc {
 /** \class Text cc/Text
   * \ingroup ui
   * \brief Descriptive text displays
-  * \see HtmlText, Label, TextView
+  * \see \ref HtmlText \ref Label \ref TextView
   *
   * A Text shows descriptive texts, which might be wrapped into multiple lines.
   * When maxWidth() is set the text will be automatically wrapped if necessary.

@@ -36,7 +36,7 @@ public:
     Bit<uint64_t, 63> addressClaiming() { return data_; }
 
     /** Industry group
-      * \see IndustryGroup
+      * \see \ref IndustryGroup
       */
     Bit<uint64_t, 62, 60> industry() { return data_; }
 

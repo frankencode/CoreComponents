@@ -15,7 +15,7 @@ namespace cc {
 /** \class CsvSyntax cc/CsvSyntax
   * \ingroup csv
   * \brief CSV syntax definition
-  * \see CsvSource
+  * \see \ref CsvSource
   */
 class CsvSyntax final: public SyntaxDefinition
 {

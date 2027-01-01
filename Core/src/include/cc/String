@@ -1006,22 +1006,22 @@ public:
     String fileName() const;
 
     /** Return the file name of this path without the file type suffix
-      * \see longBaseName()
+      * \see \ref longBaseName()
       */
     String baseName() const;
 
     /** Return the file type suffix of this path
-      * \see shortFileSuffix()
+      * \see \ref shortFileSuffix()
       */
     String fileSuffix() const;
 
     /** Return the file name of this path up to the last '.' or end of string
-      * \see baseName()
+      * \see \ref baseName()
       */
     String longBaseName() const;
 
     /** Return the short file type suffix of this path
-      * \see fileSuffix
+      * \see \ref fileSuffix
       */
     String shortFileSuffix() const;
 

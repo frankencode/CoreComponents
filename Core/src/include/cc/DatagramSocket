@@ -15,7 +15,7 @@ namespace cc {
 /** \class HostUnreachable cc/DatagramSocket
   * \brief An earlier datagram could not be delivered
   *
-  * \see DatagramSocket::recvFrom()
+  * \see \ref DatagramSocket::receive()
   */
 class HostUnreachable: public Exception
 {
