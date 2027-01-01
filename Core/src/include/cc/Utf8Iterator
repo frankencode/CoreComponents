@@ -17,7 +17,7 @@ namespace cc {
 /** \class Utf8Iterator cc/Utf8Iterator
   * \brief Iterate code points of an UTF-8 encoded string
   *
-  * The Utf8Iterator allows iterating %Unicode characters of an UTF-8 byte sequence.
+  * The Utf8Iterator allows iterating Unicode characters of an UTF-8 byte sequence.
   * The iterator will always halt at the string boundaries. If stepping over the string boundary
   * the iterator will automatically switch to an invalid state delivering zero code points.
   *
@@ -62,7 +62,7 @@ public:
       */
     Utf8Iterator(const Utf8Iterator &b) = default;
 
-    /** %Prefix increment operator: step a single code point forward
+    /** Prefix increment operator: step a single code point forward
       */
     Utf8Iterator &operator++()
     {
@@ -78,7 +78,7 @@ public:
         return *this;
     }
 
-    /** %Prefix decrement operator: step a single code point backward
+    /** Prefix decrement operator: step a single code point backward
       */
     Utf8Iterator &operator--()
     {

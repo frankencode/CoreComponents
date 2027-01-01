@@ -20,7 +20,7 @@ namespace cc {
 /** \internal
   * \class Layout cc/Layout
   * \ingroup system
-  * \brief %Layout data container
+  * \brief Layout data container
   * \tparam T Item type
   * \tparam E Extent type
   * \todo add support for item spacing
@@ -74,7 +74,7 @@ public:
       */
     Extent extent() const { return me().extent(); }
 
-    /** \brief %Access item value and associated layout properties
+    /** \brief Access item value and associated layout properties
       */
     class Access
     {
@@ -95,7 +95,7 @@ public:
           */
         const Extent &extent() const { return node_->itemExtent_; }
 
-        /** %Set the current item's extent
+        /** Set the current item's extent
           */
         void setExtent(Extent newValue) { node_->setItemExtent(newValue); }
 
@@ -136,7 +136,7 @@ public:
 
     class Range;
 
-    /** \brief %Layout stop (item access with precomputed layout position)
+    /** \brief Layout stop (item access with precomputed layout position)
       */
     class Stop: public Access
     {
@@ -159,7 +159,7 @@ public:
         Extent pos_;
     };
 
-    /** \brief %Range for reading all layout stops within a given layout range
+    /** \brief Range for reading all layout stops within a given layout range
       */
     class Range
     {

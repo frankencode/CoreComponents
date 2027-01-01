@@ -28,7 +28,7 @@ public:
       * \param value Returns the value without sign
       * \param sign Returns the sign
       * \param text The text to read
-      * \param token %Production generated from this definition
+      * \param token Production generated from this definition
       */
     void read(Out<uint64_t> value, Out<int> sign, const String &text, const Token &token) const;
 
@@ -37,7 +37,7 @@ public:
       * \param sign Returns the sign
       * \param text The text to read
       * \param offset &Byte offset within the text
-      * \return %Syntax production
+      * \return Syntax production
       */
     Token read(Out<uint64_t> value, Out<int> sign, const String &text, long offset) const;
 

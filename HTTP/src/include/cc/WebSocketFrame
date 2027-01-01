@@ -35,7 +35,7 @@ public:
       */
     class Error{};
 
-    /** %Payload length exceeds limit
+    /** Payload length exceeds limit
       */
     class FrameToBig final: public Error{};
 
@@ -64,15 +64,15 @@ public:
       */
     bool fin() const { return me().fin_; }
 
-    /** %Frame type
+    /** Frame type
       */
     Type type() const { return static_cast<Type>(me().type_); }
 
-    /** %Reserved bits
+    /** Reserved bits
       */
     uint8_t rsv() const { return me().rsv_; }
 
-    /** %Payload data
+    /** Payload data
       */
     const String &payload() const { return me().payload_; }
 

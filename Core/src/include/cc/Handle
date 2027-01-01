@@ -32,7 +32,7 @@ struct Weak {};
   * \class Handle cc/Handle
   * \ingroup objects
   * \brief Reference to an object state
-  * \tparam T %Internal state type (needs to be inherited from Object::State)
+  * \tparam T Internal state type (needs to be inherited from Object::State)
   */
 template<class T>
 class Handle

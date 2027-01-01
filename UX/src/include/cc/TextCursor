@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class TextCursor cc/TextCursor
   * \ingroup ui
-  * \brief %Cursor position within a text run
+  * \brief Cursor position within a text run
   */
 class TextCursor: public Object
 {

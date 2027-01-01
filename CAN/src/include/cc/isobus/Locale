@@ -51,7 +51,7 @@ public:
         return isValid();
     }
 
-    /** %Language code according to ISO 639 (e.g. "en", "de")
+    /** Language code according to ISO 639 (e.g. "en", "de")
       */
     String languageCode() const
     {
@@ -77,7 +77,7 @@ public:
         return static_cast<DecimalSymbol>(bit<7, 6>(data_[2]));
     }
 
-    /** %Set decimal point
+    /** Set decimal point
       */
     Locale &decimalSymbol(DecimalSymbol newValue)
     {
@@ -92,7 +92,7 @@ public:
         return static_cast<TimeFormat>(bit<5, 4>(data_[2]));
     }
 
-    /** %Set time format to \a newValue
+    /** Set time format to \a newValue
       */
     Locale &timeFormat(TimeFormat newValue)
     {
@@ -107,7 +107,7 @@ public:
         return static_cast<DateFormat>(data_[3]);
     }
 
-    /** %Set date format
+    /** Set date format
       */
     Locale &dateFormat(DateFormat newValue)
     {
@@ -122,7 +122,7 @@ public:
         return static_cast<Units>(bit<7, 6>(data_[4]));
     }
 
-    /** %Set type of distance units
+    /** Set type of distance units
       */
     Locale &distanceUnits(Units newValue)
     {
@@ -137,7 +137,7 @@ public:
         return static_cast<Units>(bit<5, 4>(data_[4]));
     }
 
-    /** %Set type of area units
+    /** Set type of area units
       */
     Locale &areaUnits(Units newValue)
     {
@@ -152,7 +152,7 @@ public:
         return static_cast<Units>(bit<3, 2>(data_[4]));
     }
 
-    /** %Set type of volume units
+    /** Set type of volume units
       */
     Locale &volumeUnits(Units newValue)
     {
@@ -167,7 +167,7 @@ public:
         return static_cast<Units>(bit<1, 0>(data_[4]));
     }
 
-    /** %Set type of mass units
+    /** Set type of mass units
       */
     Locale &massUnits(Units newValue)
     {
@@ -182,7 +182,7 @@ public:
         return static_cast<Units>(bit<7, 6>(data_[5]));
     }
 
-    /** %Set type of temperature units
+    /** Set type of temperature units
       */
     Locale &temperatureUnits(Units newValue)
     {
@@ -197,7 +197,7 @@ public:
         return static_cast<Units>(bit<5, 4>(data_[5]));
     }
 
-    /** %Set type of pressure units
+    /** Set type of pressure units
       */
     Locale &pressureUnits(Units newValue)
     {
@@ -212,7 +212,7 @@ public:
         return static_cast<Units>(bit<3, 2>(data_[5]));
     }
 
-    /** %Set type of force units
+    /** Set type of force units
       */
     Locale &forceUnits(Units newValue)
     {
@@ -227,7 +227,7 @@ public:
         return static_cast<Units>(bit<1, 0>(data_[5]));
     }
 
-    /** %Set default units
+    /** Set default units
       */
     Locale &defaultUnits(Units newValue)
     {

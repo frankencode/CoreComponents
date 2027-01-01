@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class OutlineButton cc/OutlineButton
   * \ingroup ui_buttons
-  * \brief %Outlined button
+  * \brief Outlined button
   */
 class OutlineButton final: public TouchButton
 {

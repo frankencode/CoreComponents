@@ -14,7 +14,7 @@
 namespace cc::isobus::pd {
 
 /** \class LocalizationLabelReply cc/isobus/pd/LocalizationLabelReply
-  * \brief %Reply for the Localization Label
+  * \brief Reply for the Localization Label
   */
 class LocalizationLabelReply: public LabelMessage
 {

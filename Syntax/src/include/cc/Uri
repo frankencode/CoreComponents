@@ -55,7 +55,7 @@ public:
       */
     String scheme() const { return me().scheme_; }
 
-    /** %Set the URI scheme to \a newValue
+    /** Set the URI scheme to \a newValue
       */
     void setScheme(const String &newValue) { me().scheme_ = newValue.downcased(); }
 
@@ -63,7 +63,7 @@ public:
       */
     String userInfo() const { return me().userInfo_; }
 
-    /** %Set the user information to \a newValue
+    /** Set the user information to \a newValue
       */
     void setUserInfo(const String &newValue) { me().userInfo_ = newValue; }
 
@@ -71,7 +71,7 @@ public:
       */
     String host() const { return me().host_; }
 
-    /** %Set the host name to \a newValue
+    /** Set the host name to \a newValue
       */
     void setHost(const String &newValue) { me().host_ = newValue.downcased(); }
 
@@ -88,7 +88,7 @@ public:
       */
     int port() const { return me().port_; }
 
-    /** %Set the service port to \a newValue
+    /** Set the service port to \a newValue
       */
     void setPort(int newValue) { me().port_ = newValue; }
 
@@ -96,7 +96,7 @@ public:
       */
     String path() const { return me().path_; }
 
-    /** %Set the path component of the URI to \a newValue
+    /** Set the path component of the URI to \a newValue
       */
     void setPath(const String &newValue) { me().path_ = newValue; }
 
@@ -104,7 +104,7 @@ public:
       */
     String query() const { return me().query_; }
 
-    /** %Set the query component of the URI to \a newValue
+    /** Set the query component of the URI to \a newValue
       */
     void setQuery(const String &newValue) { me().query_ = newValue; }
 
@@ -112,7 +112,7 @@ public:
       */
     String fragment() const { return me().fragment_; }
 
-    /** %Set the fragment component of the URI to \a newValue
+    /** Set the fragment component of the URI to \a newValue
       */
     void setFragment(const String &newValue) { me().fragment_ = newValue; }
 
@@ -124,11 +124,11 @@ public:
       */
     String requestPath() const;
 
-    /** %Return the human readable textual representation of this URI
+    /** Return the human readable textual representation of this URI
       */
     String toString() const;
 
-    /** %Return an percent encoded textual representation of this URI
+    /** Return an percent encoded textual representation of this URI
       */
     String encoded() const;
 
@@ -153,7 +153,7 @@ public:
     static Map<String> decodeForm(const String &payload);
 
     /** Resolve internet address of this URI
-      * \param port %Port number to set (if this URI does not provide a port number)
+      * \param port Port number to set (if this URI does not provide a port number)
       * \exception HostNameResolutionError
       */
     SocketAddress resolve(int port = 0) const { return me().resolve(port); }

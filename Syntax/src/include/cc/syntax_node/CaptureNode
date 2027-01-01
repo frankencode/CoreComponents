@@ -13,7 +13,7 @@
 namespace cc::syntax {
 
 /** \class CaptureNode cc/syntax_node/CaptureNode
-  * \brief %Match a sub-expression and copy the matching sequence
+  * \brief Match a sub-expression and copy the matching sequence
   * \see cc::Token::capturedValue()
   */
 class CaptureNode final: public SyntaxNode

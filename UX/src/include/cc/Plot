@@ -44,8 +44,8 @@ public:
 
     Plot &points(const Array<Point> &newValue) { return points<Array>(newValue); } ///< %Set points of the plot
 
-    /** \brief %Set points of the plot
-      * \tparam Array %Custom point container type (e.g. std::vector)
+    /** \brief Set points of the plot
+      * \tparam Array Custom point container type (e.g. std::vector)
       */
     template<template<class> class Array>
     Plot &points(const Array<Point> &newValue) { me().retrieval(PointArrayRetrieval<Array>{newValue}); return *this; }

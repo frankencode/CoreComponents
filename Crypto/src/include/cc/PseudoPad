@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class PseudoPad cc/PseudoPad
   * \ingroup crypto
-  * \brief %Pseudo random byte source
+  * \brief Pseudo random byte source
   *
   * The PseudoPad runs a given block cipher in counter mode to generate a random byte sequence.
   * \see EntropySource

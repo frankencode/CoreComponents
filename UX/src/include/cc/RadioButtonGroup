@@ -16,7 +16,7 @@ class RadioButtonControl;
 
 /** \class RadioButtonGroup cc/RadioButtonGroup
   * \ingroup ui
-  * \brief %Radio button group
+  * \brief Radio button group
   * \see RadioButton
   */
 class RadioButtonGroup final: public Entity

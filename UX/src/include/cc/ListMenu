@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class ListMenu cc/ListMenu
   * \ingroup ui
-  * \brief %List menu
+  * \brief List menu
   * A ListMenu shows a vertically scrollable list of items which are all of the same size.
   * \todo Add support for item spacing.
   */

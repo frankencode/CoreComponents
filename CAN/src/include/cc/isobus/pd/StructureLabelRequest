@@ -13,7 +13,7 @@
 namespace cc::isobus::pd {
 
 /** \class StructureLabelRequest cc/isobus/pd/StructureLabelRequest
-  * \brief %Request for the Structure Label
+  * \brief Request for the Structure Label
   */
 class StructureLabelRequest: public LabelMessage
 {

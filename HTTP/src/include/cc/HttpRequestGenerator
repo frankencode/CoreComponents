@@ -23,19 +23,19 @@ public:
       */
     HttpRequestGenerator(const Stream &stream);
 
-    /** %Set the request method (either "GET", "HEAD", "PUT" or "POST")
+    /** Set the request method (either "GET", "HEAD", "PUT" or "POST")
       */
     void setMethod(const String &method);
 
-    /** %Set the relative resource file path
+    /** Set the relative resource file path
       */
     void setPath(const String &path);
 
-    /** %Set the protocol version (defaults to "HTTP/1.1")
+    /** Set the protocol version (defaults to "HTTP/1.1")
       */
     void setVersion(const String &version);
 
-    /** %Set the host header, equivalent to setHeader("Host", \a host)
+    /** Set the host header, equivalent to setHeader("Host", \a host)
       */
     void setHost(const String &host);
 

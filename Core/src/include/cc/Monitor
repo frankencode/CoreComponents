@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class Monitor cc/Monitor
   * \ingroup misc
-  * \brief %Object with a single void property definition
+  * \brief Object with a single void property definition
   * \see Property
   */
 class Monitor final: public Object

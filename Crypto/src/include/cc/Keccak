@@ -21,14 +21,14 @@ struct KeccakPadding {
     static constexpr int Length = 0;
 };
 
-/** %Padding policy for NIST SHA3
+/** Padding policy for NIST SHA3
   */
 struct Sha3Padding {
     static constexpr uint8_t Suffix = 0b10;
     static constexpr int Length = 2;
 };
 
-/** %Padding policy for NIST SHAKE128 and SHAKE256
+/** Padding policy for NIST SHAKE128 and SHAKE256
   */
 struct ShakePadding {
     static constexpr uint8_t Suffix = 0b1111;
@@ -112,12 +112,12 @@ private:
 
 /** \class Keccak cc/Keccak
   * \ingroup crypto
-  * \brief %Keccak sponge function
-  * \tparam Capacity %Capacity of the sponge function
+  * \brief Keccak sponge function
+  * \tparam Capacity Capacity of the sponge function
   * \tparam Padding Additional padding sequence to apply
-  * \tparam Source %Policy of reading input bytes and automatically applying padding bytes
+  * \tparam Source Policy of reading input bytes and automatically applying padding bytes
   *
-  * The %Keccak template class implements the Keccak[c] sponge function according to NIST.FIPS.202, chapter 5.2.
+  * The Keccak template class implements the Keccak[c] sponge function according to NIST.FIPS.202, chapter 5.2.
   */
 template<int Capacity = 1024, class Padding = KeccakPadding, class Source = KeccakSource<Capacity, Padding>, class Sink = KeccakSink >
 class Keccak
@@ -137,13 +137,13 @@ public:
     Keccak(const Bytes &key);
 
     /** Absorb a chunk of input data (FeedRate bytes at a time)
-      * \param source %Source to read a single chunk of data from
+      * \param source Source to read a single chunk of data from
       * \return true if more data can be absorbed
       */
     bool absorb(Source source);
 
     /** Generate output bytes out of the sponge (FeedRate bytes at a time)
-      * \param sink %Sink to write output bytes to
+      * \param sink Sink to write output bytes to
       */
     void squeeze(Sink sink);
 

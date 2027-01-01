@@ -22,12 +22,12 @@ class HttpServer final: public Object
 {
 public:
     /** Create a new HTTP server
-      * \param config %Node configuration
+      * \param config Node configuration
       */
     explicit HttpServer(const String &config);
 
     /** Create a new HTTP server
-      * \param config %Node configuration
+      * \param config Node configuration
       */
     explicit HttpServer(const HttpServerConfig &config);
 

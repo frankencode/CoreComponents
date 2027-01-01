@@ -29,7 +29,7 @@ private:
     struct State;
 };
 
-/** %Compute the SHA-256 sum of \a data
+/** Compute the SHA-256 sum of \a data
   */
 Bytes sha256(const Bytes &data);
 

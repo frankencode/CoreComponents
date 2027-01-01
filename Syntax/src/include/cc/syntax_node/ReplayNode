@@ -13,7 +13,7 @@
 namespace cc::syntax {
 
 /** \class ReplayNode cc/syntax_node/ReplayNode
-  * \brief %Match a previously captured text
+  * \brief Match a previously captured text
   */
 class ReplayNode final: public SyntaxNode
 {

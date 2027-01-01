@@ -17,7 +17,7 @@ using StdException = std::exception;
 
 /** \class Exception cc/Exception
   * \ingroup exceptions
-  * \brief %Abstract base class for exceptions
+  * \brief Abstract base class for exceptions
   */
 class Exception: public StdException
 {

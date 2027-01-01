@@ -119,12 +119,12 @@ int ilog(int n)
 ///@{
 /// \ingroup math
 
-/** %Return sign of \a x -1 if x < 0, +1 if x >= 0)
+/** Return sign of \a x -1 if x < 0, +1 if x >= 0)
   */
 template<class T>
 int sign(T x) { return 1 - 2 * (x < 0); }
 
-/** %Return signum of \a x (-1 if x < 0, +1 if x > 0, 0 if x == 0)
+/** Return signum of \a x (-1 if x < 0, +1 if x > 0, 0 if x == 0)
   */
 template<class T>
 int sgn(T x) { return (0 < x) - (x < 0); }

@@ -19,7 +19,7 @@ namespace cc::isobus::pd {
 class DeviceElement final
 {
 public:
-    /** %Object type name
+    /** Object type name
       */
     static constexpr const char *shortName() { return "isobus.device.object.element"; }
 
@@ -43,14 +43,14 @@ public:
         return isValid();
     }
 
-    /** %Object ID
+    /** Object ID
       */
     uint16_t objectId() const
     {
         return Binary{data_}.value<uint16_t, 3>();
     }
 
-    /** %Element type
+    /** Element type
       */
     enum class ElementType: uint8_t
     {
@@ -65,28 +65,28 @@ public:
         Max       = NavRef
     };
 
-    /** %Element type
+    /** Element type
       */
     ElementType elementType() const
     {
         return static_cast<ElementType>(data_.asBytes().at(5));
     }
 
-    /** %Device element designator
+    /** Device element designator
       */
     String designator() const
     {
         return data_.copy(7, 7 + n());
     }
 
-    /** %Element number
+    /** Element number
       */
     uint16_t elementNumber() const
     {
         return Binary{data_}.value<uint16_t>(7 + n());
     }
 
-    /** %Object ID of the parent object
+    /** Object ID of the parent object
       */
     uint16_t parentId() const
     {
@@ -100,14 +100,14 @@ public:
         return Binary{data_}.value<uint16_t>(11 + n());
     }
 
-    /** %Object ID of child at \a index
+    /** Object ID of child at \a index
       */
     uint16_t childIdAt(uint16_t index) const
     {
         return Binary{data_}.value<uint16_t>(13 + n() + 2 * index);
     }
 
-    /** %Size in bytes
+    /** Size in bytes
       */
     long byteSize() const
     {

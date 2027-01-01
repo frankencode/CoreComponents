@@ -25,7 +25,7 @@ public:
     HttpRequestParser() = default;
 
     /** Create a new HTTP request message parser
-      * \param stream %Stream to read requests from
+      * \param stream Stream to read requests from
       */
     explicit HttpRequestParser(const Stream &stream);
 

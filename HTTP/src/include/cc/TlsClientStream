@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class TlsClientStream cc/TlsClientStream
   * \ingroup tls
-  * \brief %Client-side TLS stream
+  * \brief Client-side TLS stream
   * \exception TlsError
   * \exception TlsCertificateError
   * \exception SystemError
@@ -29,7 +29,7 @@ public:
 
     /** Open a new client-side TLS stream
       * \param stream Underlying transport stream
-      * \param options %Client credentials and connection parameters (optional)
+      * \param options Client credentials and connection parameters (optional)
       * \note This constructor blocks until the stream becomes ready.
       */
     TlsClientStream(const Stream &stream, const TlsClientOptions &options = TlsClientOptions{});

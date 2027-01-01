@@ -16,7 +16,7 @@ namespace cc {
 
 /** \class TextEditor cc/TextEditor
   * \ingroup ui
-  * \brief %Abstract text editor
+  * \brief Abstract text editor
   */
 class TextEditor: public Object
 {

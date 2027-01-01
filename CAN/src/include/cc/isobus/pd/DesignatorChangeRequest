@@ -41,14 +41,14 @@ public:
         return isValid();
     }
 
-    /** %Object ID
+    /** Object ID
       */
     uint16_t objectId() const
     {
         return Binary{data()}.value<uint16_t, 1, 2>();
     }
 
-    /** %New object designator
+    /** New object designator
       */
     String designator() const
     {

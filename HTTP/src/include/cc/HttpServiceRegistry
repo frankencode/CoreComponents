@@ -14,13 +14,13 @@ namespace cc {
 
 /** \class HttpServiceRegistry cc/HttpServiceRegistry
   * \ingroup http_server
-  * \brief %Delivery service registry
+  * \brief Delivery service registry
   */
 class HttpServiceRegistry: public Object
 {
 public:
     /** \brief Announce a new service
-      * \tparam T %Service type
+      * \tparam T Service type
       */
     template<class T>
     class Announcer {
@@ -33,20 +33,20 @@ public:
         }
     };
 
-    /** %Create a shallow copy of the singleton instance
+    /** Create a shallow copy of the singleton instance
       */
     HttpServiceRegistry();
 
-    /** %Register a new service of type \a T
+    /** Register a new service of type \a T
       */
     template<class T>
     void registerService() { registerService(T{}); }
 
-    /** %Register a new service
+    /** Register a new service
       */
     void registerService(const HttpService &service);
 
-    /** %Lookup service by \a name
+    /** Lookup service by \a name
       */
     HttpService serviceByName(const String &name) const;
 

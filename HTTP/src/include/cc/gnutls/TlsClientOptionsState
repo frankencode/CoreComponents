@@ -105,7 +105,7 @@ struct TlsClientOptions::State: public Object::State
     }
 
     /** \brief Attach the client credentials and the priority string to \a session
-      * \param session %GnuTLS session
+      * \param session GnuTLS session
       * \exception TlsError
       */
     void establish(gnutls_session_t session)

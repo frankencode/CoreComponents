@@ -39,7 +39,7 @@ public:
       */
     bool read(Out<String> path);
 
-    /** %Return a textual representation of the compiled pattern expression
+    /** Return a textual representation of the compiled pattern expression
       */
     List<String> explain() const;
 

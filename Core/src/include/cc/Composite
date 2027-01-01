@@ -12,7 +12,7 @@ namespace cc {
 
 /** \class Composite cc/Composite
   * \ingroup basics
-  * \brief %Composite aggregate
+  * \brief Composite aggregate
   * \tparam T Value type
   */
 template<class T>
@@ -37,7 +37,7 @@ public:
       */
     const T &operator()() const { return value; }
 
-    /** %Return the usage count for this aggregate
+    /** Return the usage count for this aggregate
       */
     long useCount() const { return 1; }
 

@@ -29,17 +29,17 @@ public:
       */
     void setServerName(const String &serverName);
 
-    /** %Set client authentication credentials
-      * \param certPath %Certificate file path
-      * \param keyPath %Private key file path
+    /** Set client authentication credentials
+      * \param certPath Certificate file path
+      * \param keyPath Private key file path
       */
     void setCredentials(const String &certPath, const String &keyPath);
 
-    /** %Set custom trust file path
+    /** Set custom trust file path
       */
     void setTrustFilePath(const String &filePath);
 
-    /** %Set allowed ciphers (list of cipher IANA cipher suite names or IDs)
+    /** Set allowed ciphers (list of cipher IANA cipher suite names or IDs)
       */
     void setCiphers(const List<Variant> &ciphers);
 

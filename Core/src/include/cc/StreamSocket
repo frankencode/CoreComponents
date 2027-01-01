@@ -24,7 +24,7 @@ public:
       */
     StreamSocket() = default;
 
-    /** %Address associated with this socket
+    /** Address associated with this socket
       */
     SocketAddress address() const { return me().address_; }
 

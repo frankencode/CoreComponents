@@ -13,7 +13,7 @@
 
 namespace cc {
 
-/** %Text anti-aliasing strategy
+/** Text anti-aliasing strategy
   */
 enum class FontSmoothing: uint8_t {
     Default      = 0, ///< %Use platform default font anti-aliasing strategy
@@ -42,7 +42,7 @@ inline String str(FontSmoothing smoothing)
     return String{};
 }
 
-/** %Glyph outline hinting strategy
+/** Glyph outline hinting strategy
   */
 enum class OutlineHinting: uint8_t {
     Default = 0, ///< %Use platform default outline hinting strategy
@@ -67,7 +67,7 @@ inline String str(OutlineHinting outlineHinting)
     return String {};
 }
 
-/** %Font metrics hinting mode
+/** Font metrics hinting mode
   */
 enum class MetricsHinting: uint8_t {
     Default = 0, ///< %Use platform default metrics hinting mode
@@ -88,7 +88,7 @@ inline String str(MetricsHinting metricsHinting)
     return String{};
 };
 
-/** %Font slant
+/** Font slant
   */
 enum class Slant: uint8_t {
     Normal = 0, ///< Regular font slant
@@ -109,7 +109,7 @@ inline String str(Slant slant)
     return String{};
 }
 
-/** %Visual thickness of a font
+/** Visual thickness of a font
   */
 enum class Weight: uint8_t {
     Thin       = 1, ///< Thinnest thickness
@@ -142,7 +142,7 @@ inline String str(Weight weight)
     return String{};
 }
 
-/** %Font width to height ratio
+/** Font width to height ratio
   */
 enum class Stretch: uint8_t {
     UltraCondensed = 1, ///< Ultra-condensed stretch
@@ -175,7 +175,7 @@ inline String str(Stretch stretch)
     return String{};
 }
 
-/** %Font pitch
+/** Font pitch
   */
 enum class Pitch: uint8_t {
     Fixed    = 0, ///< All glyphs have same width
@@ -194,7 +194,7 @@ inline String str(Pitch pitch)
     return String{};
 }
 
-/** %Text alignment
+/** Text alignment
   */
 enum class TextAlign: uint8_t {
     Left,   ///< %Align left
@@ -217,7 +217,7 @@ inline String str(TextAlign align)
     return String{};
 }
 
-/** %Text decoration
+/** Text decoration
   */
 enum class Decoration: uint8_t {
     None      = 0, ///< No text decoration

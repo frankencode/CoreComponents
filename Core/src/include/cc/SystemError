@@ -20,7 +20,7 @@ String systemError(int errorCode);
 
 /** \class SystemError cc/SystemError
   * \ingroup exceptions
-  * \brief %System call failed
+  * \brief System call failed
   */
 class SystemError: public Exception
 {
@@ -41,7 +41,7 @@ protected:
 
 /** \class SystemResourceError cc/SystemError
   * \ingroup exceptions
-  * \brief %System call failed to perform an action on a named resource (e.g. a file)
+  * \brief System call failed to perform an action on a named resource (e.g. a file)
   * \see CC_SYSTEM_ERROR
   */
 class SystemResourceError: public SystemError
@@ -58,7 +58,7 @@ public:
       */
     String resource() const { return resource_; }
 
-    /** %File path to the source code which has thrown this exception
+    /** File path to the source code which has thrown this exception
       */
     const char *source() const { return source_; }
 
@@ -88,7 +88,7 @@ public:
         line_{line}
     {}
 
-    /** %File path to the source code which has thrown this exception
+    /** File path to the source code which has thrown this exception
       */
     const char *source() const { return source_; }
 

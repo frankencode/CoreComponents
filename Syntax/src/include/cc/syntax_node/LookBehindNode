@@ -14,7 +14,7 @@ namespace cc::syntax {
 
 /** \class LookBehindNode cc/syntax_node/LookBehindNode
   * \brief Match a given sub-expression behind the current text position.
-  * \tparam Invert %Invert the match (1) or keep it straight (0)
+  * \tparam Invert Invert the match (1) or keep it straight (0)
   */
 template<int Invert = 0>
 class LookBehindNode: public SyntaxNode

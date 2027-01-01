@@ -16,7 +16,7 @@ namespace cc {
 
 /** \class Channel cc/Channel
   * \ingroup threads
-  * \brief %Thread communication channel
+  * \brief Thread communication channel
   * \tparam T Item type
   */
 template<class T>
@@ -59,8 +59,8 @@ public:
     }
 
     /** Add a new item to the end
-      * \tparam Args %Construction argument types
-      * \param args %Construction arguments
+      * \tparam Args Construction argument types
+      * \param args Construction arguments
       * \return True if successful
       */
     template<class... Args>
@@ -76,8 +76,8 @@ public:
     }
 
     /** Add a new item to the front
-      * \tparam Args %Construction argument types
-      * \param args %Construction arguments
+      * \tparam Args Construction argument types
+      * \param args Construction arguments
       * \return True if successful
       */
     template<class... Args>
@@ -93,8 +93,8 @@ public:
     }
 
     /** Add a new item after replacing all existing items
-      * \tparam Args %Construction argument types
-      * \param args %Construction arguments
+      * \tparam Args Construction argument types
+      * \param args Construction arguments
       * \return True if successful
       */
     template<class... Args>

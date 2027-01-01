@@ -13,7 +13,7 @@
 namespace cc::syntax {
 
 /** \class OneOfNode cc/syntax_node/OneOfNode
-  * \brief %Match the next character against a set of characters
+  * \brief Match the next character against a set of characters
   */
 class OneOfNode final: public RangeExplicitNode<0>
 {

@@ -33,7 +33,7 @@ public:
       */
     void addPath(const String &dirPath, const String &namePrefix = "");
 
-    /** %Return set of all available font families
+    /** Return set of all available font families
       */
     Set<FontFamily> fontFamilies() const { return me().fontFamilies_; }
 
@@ -52,8 +52,8 @@ public:
     }
 
     /** Typeset a text and return the resulting glyph run
-      * \param text %Text to typeset
-      * \param font %Font to use
+      * \param text Text to typeset
+      * \param font Font to use
       * \param origin Starting position
       */
     GlyphRun typeset(const String &text, const Font &font, const Point &origin = Point{}) const
@@ -73,9 +73,9 @@ public:
     using FontRange = Function<void(const Font &font, long i0, long i1)> ;
 
     /** Select a proper font for each range of \a text
-      * \param text %Text to find covering fonts for
-      * \param font %Default font to use
-      * \param fontRange %Function to call for each font range
+      * \param text Text to find covering fonts for
+      * \param font Default font to use
+      * \param fontRange Function to call for each font range
       */
     void selectFontRanges(const String &text, const Font &font, const FontRange &fontRange) const
     {

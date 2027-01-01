@@ -17,7 +17,7 @@ namespace cc {
 
 /** \class MetaPrototype cc/MetaPrototype
   * \ingroup meta
-  * \brief %Member definitions, default values and child protocol
+  * \brief Member definitions, default values and child protocol
   * \see MetaProtocol
   */
 class MetaPrototype: public MetaObject
@@ -28,7 +28,7 @@ public:
     explicit MetaPrototype(const String &className);
 
     /** Create a meta-prototype
-      * \param className %Name of the object class
+      * \param className Name of the object class
       * \param protocol Allowed types for children
       */
     MetaPrototype(const String &className, const MetaProtocol &protocol);
@@ -37,7 +37,7 @@ public:
       */
     MetaPrototype() = default;
 
-    /** %Children protocol: allowed types for children
+    /** Children protocol: allowed types for children
       */
     const MetaProtocol &protocol() const;
 

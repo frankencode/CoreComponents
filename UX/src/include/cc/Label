@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class Label cc/Label
   * \ingroup ui
-  * \brief %Single line text view for name tags and value displays
+  * \brief Single line text view for name tags and value displays
   * \see Text
   *
   * Labels show single line texts with minimum pixel coverage.
@@ -31,14 +31,14 @@ public:
     Label();
 
     /** Create a new label
-      * \param text %Label text
-      * \param font %Label font
+      * \param text Label text
+      * \param font Label font
       */
     Label(const String &text, const Font &font = Font{});
 
     /** Create a new label
       * \param f Definition of the label text
-      * \param font %Label font
+      * \param font Label font
       */
     explicit Label(Definition<String> &&f, const Font &font = Font{});
 

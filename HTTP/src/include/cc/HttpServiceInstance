@@ -52,7 +52,7 @@ protected:
     friend class Object;
     friend class HttpServerConfig;
 
-    /** \brief %Internal state
+    /** \brief Internal state
       */
     struct State: public Object::State
     {

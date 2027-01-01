@@ -14,10 +14,10 @@
 
 namespace cc {
 
-/** \brief %Convenience function to parse a YASON message
+/** \brief Convenience function to parse a YASON message
   * \ingroup meta
   * \param message JSON message
-  * \param protocol %Message protocol
+  * \param protocol Message protocol
   * \return parsed value
   * \exception TextError
   */
@@ -25,7 +25,7 @@ Variant yasonParse(const String &message, const MetaProtocol &protocol = MetaPro
 
 /** Convenience function to stringify a variant value
   * \ingroup meta
-  * \param value %Variant value
+  * \param value Variant value
   * \return YASON message
   */
 String yasonStringify(const Variant &value);

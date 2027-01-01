@@ -46,8 +46,8 @@ public:
 
     /** Wrap this text run
       * \param maxWidth Maximum width of the wrapped text run
-      * \param textAlign %Alignment of the wrapped text
-      * \param lineHeight %Line height
+      * \param textAlign Alignment of the wrapped text
+      * \param lineHeight Line height
       * \param wrapBehind \copydoc TextWrapBehind
       * \return Wrapped text run
       */
@@ -56,7 +56,7 @@ public:
         return me().wrap(maxWidth, textAlign, lineHeight, wrapBehind);
     }
 
-    /** %Advance of this text run
+    /** Advance of this text run
       */
     Point advance() const { return me().advance_; }
 
@@ -64,7 +64,7 @@ public:
       */
     double firstLineHeight() const { return me().firstLineHeight_; }
 
-    /** %Size of this text run
+    /** Size of this text run
       */
     Size size() const { return me().size_; }
 
@@ -76,11 +76,11 @@ public:
       */
     double minDescender() const { return me().minDescender_; }
 
-    /** %Number of lines
+    /** Number of lines
       */
     int lineCount() const { return me().lineCount_; }
 
-    /** %Number of bytes
+    /** Number of bytes
       */
     int byteCount() const { return me().byteCount_; }
 

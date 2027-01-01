@@ -25,7 +25,7 @@ public:
     static bool detect(const Bytes &data, Out<int> width = None{}, Out<int> height = None{});
 
     /** Map bitmap image file into memory
-      * \param path %File path of the image to load
+      * \param path File path of the image to load
       * \exception BmpError
       * \exception SystemResourceError
       */

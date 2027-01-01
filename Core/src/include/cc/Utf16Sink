@@ -57,7 +57,7 @@ public:
         byteSink_.writeUInt16(0xFEFF);
     }
 
-    /** Write an %Unicode character \a ch
+    /** Write an Unicode character \a ch
       */
     void write(char32_t ch)
     {

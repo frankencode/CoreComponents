@@ -41,7 +41,7 @@ enum class TransferMode {
 
 String str(TransferMode mode);
 
-/** \brief %CanError register
+/** \brief CanError register
   */
 enum class ErrorRegister: uint8_t {
     None          = 0,
@@ -69,7 +69,7 @@ enum class SafetyError {
 
 String str(SafetyError error);
 
-/** \brief %Object dictionary data type
+/** \brief Object dictionary data type
   */
 enum class DataType: uint16_t {
     Undefined            = 0x0000U,
@@ -101,7 +101,7 @@ enum class DataType: uint16_t {
 
 String str(DataType type);
 
-/** \brief %Object code
+/** \brief Object code
   */
 enum class ObjectCode: uint8_t {
     Null      = 0,
@@ -115,7 +115,7 @@ enum class ObjectCode: uint8_t {
 
 String str(ObjectCode code);
 
-/** \brief %Access type
+/** \brief Access type
   */
 enum class AccessType {
     Undefined     = 0,

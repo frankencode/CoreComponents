@@ -21,7 +21,7 @@
   */
 namespace cc::can_open {}
 
-/** \brief Namespace of the CANopen %Service %Data %Object protocol sub-set
+/** \brief Namespace of the CANopen Service Data Object protocol sub-set
   */
 namespace cc::can_open::sdo {}
 

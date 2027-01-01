@@ -41,7 +41,7 @@ public:
         return isValid();
     }
 
-    /** %Error flags
+    /** Error flags
       */
     enum class Errors: uint8_t
     {

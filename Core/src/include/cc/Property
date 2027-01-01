@@ -14,8 +14,8 @@
 
 namespace cc {
 
-/** %Property definition function
-  * \tparam T %Property value type
+/** Property definition function
+  * \tparam T Property value type
   */
 template<class T>
 using Definition = Function<T()>;
@@ -25,7 +25,7 @@ class PropertyMutator;
 
 /** \class Property cc/Property
   * \ingroup misc
-  * \brief %Property bindings
+  * \brief Property bindings
   * \tparam T Value type
   */
 template<class T>
@@ -109,7 +109,7 @@ public:
         }
     }
 
-    /** %Set a new defining function \a f
+    /** Set a new defining function \a f
       */
     void define(Function<T()> &&f)
     {
@@ -216,11 +216,11 @@ public:
     template<class T2>
     Property &operator>>=(const T2 &b) { me().setValue(me().value() >> b); return *this; }
 
-    /** %Prefix increment operator: Add 1 to the current value and return the new value
+    /** Prefix increment operator: Add 1 to the current value and return the new value
       */
     Property &operator++() { return *this += 1; }
 
-    /** %Prefix decrement operator: Subtract 1 from the current value and return the new value
+    /** Prefix decrement operator: Subtract 1 from the current value and return the new value
       */
     Property &operator--() { return *this -= 1; }
 

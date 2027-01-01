@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class Prefix cc/Prefix
   * \ingroup strings
-  * \brief %String prefix
+  * \brief String prefix
   */
 class Prefix
 {

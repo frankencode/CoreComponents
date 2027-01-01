@@ -17,7 +17,7 @@ class ScaledFont;
 
 /** \class FontMetrics cc/FontMetrics
   * \ingroup ui
-  * \brief %Font metrics
+  * \brief Font metrics
   */
 class FontMetrics: public Object
 {

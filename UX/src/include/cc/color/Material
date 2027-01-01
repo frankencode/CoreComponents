@@ -14,7 +14,7 @@ namespace cc::color {
 
 /** \class Material cc/color/Material
   * \ingroup color
-  * \brief The %Material %Design color palette
+  * \brief The Material Design color palette
   */
 class Material {
 public:

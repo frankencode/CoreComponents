@@ -78,7 +78,7 @@ public:
         return bytes().at(0) >> 4;
     }
 
-    /** %Message type name
+    /** Message type name
       */
     const char *shortName() const;
 };

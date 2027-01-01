@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class TimeInfo cc/TimeInfo
   * \ingroup sysinfo
-  * \brief %Timezone information record
+  * \brief Timezone information record
   * \see Timezone
   */
 class TimeInfo final: public Object
@@ -28,7 +28,7 @@ public:
       */
     String timezone() const { return me().timezone_; }
 
-    /** %Time offset from UTC in seconds
+    /** Time offset from UTC in seconds
       */
     int offset() const { return me().offset_; }
 

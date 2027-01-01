@@ -13,7 +13,7 @@
 namespace cc::syntax {
 
 /** \class RangeExplicitNode cc/syntax_node/RangeExplicitNode
-  * \brief %Match the next character against a set of characters
+  * \brief Match the next character against a set of characters
   * \tparam Invert Invert the match (1) or keep it straight (0)
   */
 template<int Invert = 0>

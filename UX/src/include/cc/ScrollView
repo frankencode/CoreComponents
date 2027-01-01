@@ -55,7 +55,7 @@ public:
       */
     bool scrollBarAutoHide() const { return me().scrollBarAutoHide(); }
 
-    /** %Set scroll bar auto hide mode
+    /** Set scroll bar auto hide mode
       */
     ScrollView &scrollBarAutoHide(bool newValue) { me().scrollBarAutoHide(newValue); return *this; }
 

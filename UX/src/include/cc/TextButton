@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class TextButton cc/TextButton
   * \ingroup ui_buttons
-  * \brief %Text button
+  * \brief Text button
   */
 class TextButton final: public TouchButton
 {

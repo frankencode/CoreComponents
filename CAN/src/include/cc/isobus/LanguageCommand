@@ -34,8 +34,8 @@ public:
     {}
 
     /** Produce a new LanguageCommand message
-      * \param src %Address of sender
-      * \param locale %Locale information to include
+      * \param src Address of sender
+      * \param locale Locale information to include
       */
     static CanFrame produce(uint8_t src, Locale locale);
 

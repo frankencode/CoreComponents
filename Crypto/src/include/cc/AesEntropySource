@@ -20,7 +20,7 @@ class AesEntropySource final: public PseudoPad
 {
 public:
     /** Create a new AES entropy source
-      * \param salt %Difficult to predict bytes (ideally 16, 24 or 32 bytes)
+      * \param salt Difficult to predict bytes (ideally 16, 24 or 32 bytes)
       */
     explicit AesEntropySource(const Bytes &salt = Bytes{});
 };

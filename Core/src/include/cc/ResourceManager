@@ -32,7 +32,7 @@ public:
     ResourceManager &addDirectory(const String &realPrefix, const String &resourcePrefix = "");
 
     /** Map a resource path to the absolute file system path
-      * \param resourcePath %Resource path (e.g. ":/icons/app.webp")
+      * \param resourcePath Resource path (e.g. ":/icons/app.webp")
       * \param realPath Returns the absolute file system path
       * \return True if a matching resource directory was found.
       */

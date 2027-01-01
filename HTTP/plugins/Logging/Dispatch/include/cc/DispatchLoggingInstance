@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class DispatchLoggingInstance cc/DispatchLoggingInstance
   * \ingroup http_server
-  * \brief %An instance of the DispatchLoggingService
+  * \brief An instance of the DispatchLoggingService
   */
 class DispatchLoggingInstance final: public HttpLoggingServiceInstance
 {

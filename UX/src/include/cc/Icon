@@ -12,7 +12,7 @@
 
 namespace cc {
 
-/** \brief %Unicode code points of common ideographs
+/** \brief Unicode code points of common ideographs
   * \ingroup ui
   */
 enum class Icon: uint32_t
@@ -7468,7 +7468,7 @@ enum class Icon: uint32_t
     Last                                   = 0xF1D17
 };
 
-/** Static cast to underlying %Unicode code point
+/** Static cast to underlying Unicode code point
   */
 inline uint32_t operator+(Icon ch) { return static_cast<uint32_t>(ch); }
 

@@ -16,7 +16,7 @@ namespace cc {
 
 /** \class PulseServerInfo cc/PulseServerInfo
   * \ingroup pulse_audio
-  * \brief %Pulse %Audio server information
+  * \brief Pulse Audio server information
   */
 class PulseServerInfo final: public Object
 {

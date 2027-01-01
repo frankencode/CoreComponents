@@ -23,7 +23,7 @@ public:
     CsvSyntax();
 
     /** Parse the next record from the CSV encoded \a text starting and ending at \a offset
-      * \exception TextError %Text does not match this syntax definition at \a offset
+      * \exception TextError Text does not match this syntax definition at \a offset
       */
     List<String> parse(const String &text, InOut<long> offset) const;
 

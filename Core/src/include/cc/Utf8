@@ -16,7 +16,7 @@ namespace cc {
 
 /** \class Utf8 cc/Utf8
   * \ingroup unicode
-  * \brief Iterate %Unicode code points of an UTF-8 encoded string
+  * \brief Iterate Unicode code points of an UTF-8 encoded string
   */
 class Utf8 {
 public:

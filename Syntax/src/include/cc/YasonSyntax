@@ -16,7 +16,7 @@ namespace cc {
 
 /** \class YasonSyntax cc/YasonSyntax
   * \ingroup meta
-  * \brief %Yet another simple object notation
+  * \brief Yet another simple object notation
   */
 class YasonSyntax final: public SyntaxDefinition
 {

@@ -21,7 +21,7 @@ namespace cc::isobus::pd {
 class DeviceObject final
 {
 public:
-    /** %Object type name
+    /** Object type name
       */
     static constexpr const char *shortName() { return "isobus.device.object.device"; }
 
@@ -45,21 +45,21 @@ public:
         return isValid();
     }
 
-    /** %Object ID
+    /** Object ID
       */
     uint16_t objectId() const
     {
         return Binary{data_}.value<uint16_t, 3>();
     }
 
-    /** %Device designator
+    /** Device designator
       */
     String designator() const
     {
         return data_.copy(6, 6 + n());
     }
 
-    /** %Software version
+    /** Software version
       */
     String softwareVersion() const
     {
@@ -67,14 +67,14 @@ public:
         return data_.copy(offset, offset + m());
     }
 
-    /** %Function ID of the client
+    /** Function ID of the client
       */
     j1939::FunctionId functionId() const
     {
         return Binary{data_}.value<uint64_t>(7 + n() + m());
     }
 
-    /** %Device serial number
+    /** Device serial number
       */
     String serialNumber() const
     {
@@ -82,7 +82,7 @@ public:
         return data_.copy(offset, offset + o());
     }
 
-    /** %Device structure label
+    /** Device structure label
       */
     String structureLabel() const
     {
@@ -100,7 +100,7 @@ public:
         return label;
     }
 
-    /** %Localization information
+    /** Localization information
       */
     Locale locale() const
     {
@@ -108,7 +108,7 @@ public:
         return Locale{data_.copy(offset, offset + 7)};
     }
 
-    /** %Size in bytes
+    /** Size in bytes
       */
     long byteSize() const
     {

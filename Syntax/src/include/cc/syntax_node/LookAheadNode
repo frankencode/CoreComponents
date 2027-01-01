@@ -15,7 +15,7 @@ namespace cc::syntax {
 
 /** \class LookAheadNode cc/syntax_node/LookAheadNode
   * \brief Match a given sub-expression ahead of the current text position.
-  * \tparam Invert %Invert the match (1) or keep it straight (0)
+  * \tparam Invert Invert the match (1) or keep it straight (0)
   */
 template<int Invert = 0>
 class LookAheadNode: public SyntaxNode

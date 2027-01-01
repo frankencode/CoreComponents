@@ -55,7 +55,7 @@ public:
     PushButton &text(const String &newValue); ///< %Set text
     PushButton &text(Definition<String> &&f); ///< %Define text
 
-    /** %Setup callback to be called when the button is pressed
+    /** Setup callback to be called when the button is pressed
       */
     PushButton &onTriggered(Function<void()> &&f);
 

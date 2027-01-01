@@ -15,7 +15,7 @@ namespace cc {
 
 /** \internal
   * \brief Background worker thread of the TimeMaster
-  * The %TimeWorker runs in a background thread and generates the timeouts of all Timer instances.
+  * The TimeWorker runs in a background thread and generates the timeouts of all Timer instances.
   */
 class TimeWorker final: public Object
 {

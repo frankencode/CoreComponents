@@ -87,8 +87,8 @@ struct TlsClientOptions::State: public Object::State
       * GnuTLS applied credentials to the \c gnutls_session_t at establish()
       * time; Mbed TLS applies them to the \c mbedtls_ssl_config before the
       * handshake, which is why the signature of this method changed.
-      * \param conf %Mbed TLS configuration
-      * \param ssl %Mbed TLS session context
+      * \param conf Mbed TLS configuration
+      * \param ssl Mbed TLS session context
       * \exception TlsError
       */
     void establish(mbedtls_ssl_config &conf, mbedtls_ssl_context &ssl)

@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class Checkbox cc/Checkbox
   * \ingroup ui
-  * \brief %CheckboxControl with associated label
+  * \brief CheckboxControl with associated label
   */
 class Checkbox final: public Control
 {

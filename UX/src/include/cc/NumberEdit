@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class NumberEdit cc/NumberEdit
   * \ingroup ui
-  * \brief %Number input field
+  * \brief Number input field
   */
 class NumberEdit final: public LineEdit
 {

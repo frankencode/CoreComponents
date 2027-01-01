@@ -17,7 +17,7 @@ namespace cc
 
 /** \class Arguments cc/Arguments
   * \ingroup misc
-  * \brief %Command line arguments parser
+  * \brief Command line arguments parser
   */
 class Arguments {
 public:
@@ -30,7 +30,7 @@ public:
     Arguments(int argc, char *argv[]);
 
     /** Parse and validate command line options
-      * \return %Command line items
+      * \return Command line items
       * \exception UsageError if a non-existing option or an option of invalid type is encountered
       */
     List<String> read(Out<Map<String, Variant>> options = None{})
@@ -55,11 +55,11 @@ public:
       */
     void override(InOut<Map<String, Variant>> config) const;
 
-    /** %Command line options (e.g.: "x=1", "-x" or "--x")
+    /** Command line options (e.g.: "x=1", "-x" or "--x")
       */
     Map<String, Variant> options() const { return me().options; }
 
-    /** %Command line item arguments
+    /** Command line item arguments
       */
     List<String> items() const { return me().items; }
 

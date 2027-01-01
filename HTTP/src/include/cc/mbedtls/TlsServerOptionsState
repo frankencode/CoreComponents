@@ -54,8 +54,8 @@ struct TlsServerOptions::State: public Object::State
       * selected by SNI is applied by the SNI callback via
       * \c mbedtls_ssl_set_hs_own_cert(), because that callback runs during
       * the handshake.
-      * \param conf %Mbed TLS configuration
-      * \param peerAddress %Peer address used for error reporting
+      * \param conf Mbed TLS configuration
+      * \param peerAddress Peer address used for error reporting
       * \exception TlsError
       */
     void establish(mbedtls_ssl_config &conf, const SocketAddress &peerAddress = SocketAddress{})

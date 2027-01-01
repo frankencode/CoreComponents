@@ -16,7 +16,7 @@ namespace cc {
 
 /** \class FileInfo cc/FileInfo
   * \ingroup file_system
-  * \brief %File status information
+  * \brief File status information
   */
 class FileInfo final: public Object
 {
@@ -29,7 +29,7 @@ public:
       */
     explicit FileInfo(const String &path, bool followSymlink = true);
 
-    /** %File or directory path
+    /** File or directory path
       */
     String path() const;
 
@@ -41,19 +41,19 @@ public:
       */
     explicit operator bool() const { return isValid(); }
 
-    /** %File type
+    /** File type
       */
     FileType type() const;
 
-    /** %File access mask
+    /** File access mask
       */
     FileMode mode() const;
 
-    /** %File size in number of bytes
+    /** File size in number of bytes
       */
     long long size() const;
 
-    /** %File size in number of blocks
+    /** File size in number of blocks
       */
     long long blockCount() const;
 
@@ -61,11 +61,11 @@ public:
       */
     long blockSize() const;
 
-    /** %File owner user ID
+    /** File owner user ID
       */
     int ownerId() const;
 
-    /** %File owner group ID
+    /** File owner group ID
       */
     int groupId() const;
 

@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class CryptoHashSink cc/CryptoHashSink
   * \ingroup crypto
-  * \brief %Compute a cryptographic hashsum from written data
+  * \brief Compute a cryptographic hashsum from written data
   * \see StreamTap
   */
 class CryptoHashSink: public HashSink

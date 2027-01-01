@@ -19,7 +19,7 @@
 
 namespace cc {
 
-/** %Alignment within a RowLayout
+/** Alignment within a RowLayout
   */
 enum class RowAlign {
     Top,    ///< %Align top
@@ -38,7 +38,7 @@ inline String str(RowAlign align)
     return String{};
 }
 
-/** %Alignment within a ManagedColumn
+/** Alignment within a ManagedColumn
   */
 enum class ColumnAlign {
     Auto,  ///< %Align according to language preference
@@ -71,7 +71,7 @@ enum class UpdateReason {
     Faded
 };
 
-/** %Mouse button flags
+/** Mouse button flags
   */
 enum class MouseButton: unsigned int {
     None   = 0, ///< No mouse button
@@ -164,7 +164,7 @@ inline String str(PointerAction action)
     return String{};
 }
 
-/** %Keyboard key action
+/** Keyboard key action
   */
 enum class KeyAction {
     Pressed, ///< Key was pressed
@@ -220,7 +220,7 @@ inline String str(CursorShape shape)
     return String{};
 }
 
-/** %Orientation
+/** Orientation
   */
 enum class Orientation {
     Vertical,              ///< Portrait orientation
@@ -260,7 +260,7 @@ inline String str(PushButtonStyle style)
     return String{};
 }
 
-/** %Touch button style
+/** Touch button style
   */
 enum class TouchButtonStyle {
     Filled, ///< Filled with a prominent color

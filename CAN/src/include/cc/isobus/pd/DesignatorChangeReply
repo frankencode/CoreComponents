@@ -40,14 +40,14 @@ public:
         return isValid();
     }
 
-    /** %Object ID
+    /** Object ID
       */
     uint16_t objectId() const
     {
         return frame_.data<uint16_t>(1, 2);
     }
 
-    /** %Reply status
+    /** Reply status
       */
     bool success() const
     {

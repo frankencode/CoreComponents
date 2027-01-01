@@ -81,11 +81,11 @@ public:
         return *this;
     }
 
-    /** %Return constant reference to the referenced value
+    /** Return constant reference to the referenced value
       */
     const T &operator()() const { assert(data); return data->value; }
 
-    /** %Return reference to the referenced value
+    /** Return reference to the referenced value
       */
     T &operator()() { assert(data); return data->value; }
 

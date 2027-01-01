@@ -14,26 +14,26 @@
 namespace cc {
 
 /** \class ResourceContext cc/ResourceContext
-  * \brief %Cascaded resource context for error reporting
+  * \brief Cascaded resource context for error reporting
   * \see ResourceGuard
   */
 class ResourceContext: public Object
 {
 public:
-    /** %Get access to this thread's resource context
+    /** Get access to this thread's resource context
       */
     ResourceContext();
 
-    /** %Enter a new resource context
-      * \param resource %Resource name
+    /** Enter a new resource context
+      * \param resource Resource name
       */
     void push(const String &resource);
 
-    /** %Leave current resource context
+    /** Leave current resource context
       */
     String pop();
 
-    /** %Get name of current resource
+    /** Get name of current resource
       */
     String top() const;
 

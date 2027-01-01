@@ -51,7 +51,7 @@ public:
 
 /** \class UsageError cc/exceptions
   * \ingroup exceptions
-  * \brief %User input ambiguous, report back to user and provide guidance
+  * \brief User input ambiguous, report back to user and provide guidance
   */
 class UsageError: public Exception
 {
@@ -66,7 +66,7 @@ private:
 
 /** \class HelpRequest cc/exceptions
   * \ingroup exceptions
-  * \brief %User requested help
+  * \brief User requested help
   */
 class HelpRequest: public Exception
 {
@@ -76,7 +76,7 @@ public:
 
 /** \class VersionRequest cc/exceptions
   * \ingroup exceptions
-  * \brief %User requested the application version
+  * \brief User requested the application version
   */
 class VersionRequest: public Exception
 {
@@ -93,7 +93,7 @@ class EncodingError: public Exception
 
 /** \class UnicodeError cc/exceptions
   * \ingroup exceptions
-  * \brief Encoding/decoding of an %Unicode string failed
+  * \brief Encoding/decoding of an Unicode string failed
   */
 class UnicodeError: public EncodingError
 {};
@@ -107,7 +107,7 @@ class PropertyBindingError: public Exception
 
 /** \class PropertyBindingLoop cc/exceptions
   * \ingroup exceptions
-  * \brief %Property binding loop detected
+  * \brief Property binding loop detected
   */
 class PropertyBindingLoop: public PropertyBindingError
 {
@@ -117,7 +117,7 @@ public:
 
 /** \class CommandNotFound cc/exceptions
   * \ingroup exceptions
-  * \brief %Command not found
+  * \brief Command not found
   */
 class CommandNotFound: public UsageError
 {

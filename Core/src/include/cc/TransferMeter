@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class TransferMeter cc/TransferMeter
   * \ingroup streams
-  * \brief %Transfer measuring stream
+  * \brief Transfer measuring stream
   */
 class TransferMeter final: public Stream
 {

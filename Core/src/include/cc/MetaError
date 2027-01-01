@@ -15,24 +15,24 @@ namespace cc {
 
 /** \class MetaError cc/MetaError
   * \ingroup meta
-  * \brief %Error thrown during object realization
+  * \brief Error thrown during object realization
   * \see MetaObject::realize()
   */
 class MetaError: public UsageError
 {
 public:
     /** Create a new meta error
-      * \param message %Error message
+      * \param message Error message
       * \param offendingObject \copybrief offendingObject()
       * \param memberName \copybrief memberName()
       */
     MetaError(const String &message, const MetaObject &offendingObject = MetaObject{}, const String &memberName = "");
 
-    /** %Offending meta-object which couldn't be realized
+    /** Offending meta-object which couldn't be realized
       */
     MetaObject offendingObject() const;
 
-    /** %Offending member which was missing or out-of-range
+    /** Offending member which was missing or out-of-range
       */
     String memberName() const;
 

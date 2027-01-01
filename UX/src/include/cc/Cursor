@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class Cursor cc/Cursor
   * \ingroup ui
-  * \brief %Cursor of the pointing device
+  * \brief Cursor of the pointing device
   */
 class Cursor: public Object
 {

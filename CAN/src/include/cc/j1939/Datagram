@@ -23,10 +23,10 @@ public:
     Datagram() = default;
 
     /** Create a new datagram
-      * \param pgn %Message type
-      * \param src %Address of sender
-      * \param dst %Address of recipient
-      * \param data %Message to be transmitted
+      * \param pgn Message type
+      * \param src Address of sender
+      * \param dst Address of recipient
+      * \param data Message to be transmitted
       */
     Datagram(uint32_t pgn, uint8_t src, uint8_t dst, const String &data):
         pgn_{pgn},
@@ -49,23 +49,23 @@ public:
         return isValid();
     }
 
-    /** %Message type
+    /** Message type
       */
     uint32_t pgn() const { return pgn_; }
 
-    /** %Address of sender
+    /** Address of sender
       */
     uint8_t src() const { return src_; }
 
-    /** %Address of recipient
+    /** Address of recipient
       */
     uint8_t dst() const { return dst_; }
 
-    /** %Message data
+    /** Message data
       */
     const Bytes &bytes() const { return data_; }
 
-    /** %Message data
+    /** Message data
       */
     const String &data() const { return data_; }
 

@@ -26,7 +26,7 @@ class New{};
 
 /** \class Object cc/Object
   * \ingroup objects
-  * \brief %Object with value semantics
+  * \brief Object with value semantics
   */
 class Object
 {
@@ -186,7 +186,7 @@ protected:
     };
 
     /** Create an alias object for the given \a state
-      * \tparam T %Type of object
+      * \tparam T Type of object
       */
     template<class T>
     static T alias(const State *state)
@@ -211,7 +211,7 @@ protected:
     }
 
     /** Create the object state when called the first time
-      * \tparam T %Type of object state
+      * \tparam T Type of object state
       */
     template<class T>
     inline void initOnce() {
@@ -220,7 +220,7 @@ protected:
     }
 
     /** Create a distinct object state for each thread when called the first time in that thread
-      * \tparam T %Type of object state
+      * \tparam T Type of object state
       */
     template<class T>
     inline void initOncePerThread() {

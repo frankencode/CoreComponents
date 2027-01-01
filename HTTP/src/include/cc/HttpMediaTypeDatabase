@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class HttpMediaTypeDatabase cc/HttpMediaTypeDatabase
   * \ingroup http_server
-  * \brief %Media type database
+  * \brief Media type database
   */
 class HttpMediaTypeDatabase final: public Object
 {

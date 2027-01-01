@@ -16,7 +16,7 @@ namespace cc {
 
 /** \class Font cc/Font
   * \ingroup ui
-  * \brief %Font selector
+  * \brief Font selector
   * \todo rename color() to ink()
   */
 class Font

@@ -71,7 +71,7 @@ public:
     bool pointerIsDragged(const PointerEvent &event, Point dragStart) const; ///< %Check if this is a drag operation
 
     /** Push a custom event to the application's event loop
-      * \param doNext %Function which will be evaluated in the application's foreground thread
+      * \param doNext Function which will be evaluated in the application's foreground thread
       * \note This function is thread-safe.
       */
     void postEvent(Function<void()> &&doNext);

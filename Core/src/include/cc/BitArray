@@ -25,7 +25,7 @@ template<>
 class ArrayIteratorItemAccess<const BitArray>;
 
 /** \class BitArray cc/BitArray
-  * \brief %Array of bits
+  * \brief Array of bits
   * \ingroup container_lowlevel
   */
 class BitArray final
@@ -49,7 +49,7 @@ public:
     class Access
     {
     public:
-        /** %Set bit to \a on
+        /** Set bit to \a on
           */
         void operator=(bool on) const
         {
@@ -116,7 +116,7 @@ public:
         return me().bytes_[i >> 3] & (1u << (i & 7));
     }
 
-    /** %Access the bit at index \a i
+    /** Access the bit at index \a i
       */
     Access at(long i)
     {
@@ -147,7 +147,7 @@ public:
         return has(i) ? at(i) : fallback;
     }
 
-    /** %Set all bits to \a on
+    /** Set all bits to \a on
       */
     void fill(bool on)
     {

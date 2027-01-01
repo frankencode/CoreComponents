@@ -41,7 +41,7 @@ public:
       */
     const SyntaxRule &rule() const { return me().rule_; }
 
-    /** %Index range that is covered by this token
+    /** Index range that is covered by this token
       */
     const Range &range() const { return me().range_; }
 
@@ -64,14 +64,14 @@ public:
         return me().capturedValue(name);
     }
 
-    /** %Set captured value
+    /** Set captured value
       */
     void setCapturedValue(const String &name, const String &value)
     {
         me().setCapturedValue(name, value);
     }
 
-    /** %Project this token tree onto \a screen
+    /** Project this token tree onto \a screen
       */
     bool project(const TokenScreen &screen) const;
 

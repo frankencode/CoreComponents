@@ -201,7 +201,7 @@ public:
 
     /** Search for a key in the multi-map
       * \tparam Search search strategy (FindFirst, FindLast or FindAny)
-      * \param pattern %Key search pattern
+      * \param pattern Key search pattern
       * \param pos Returns the position of the item that was found
       * \return True if key was found
       */
@@ -212,8 +212,8 @@ public:
     }
 
     /** Convenience function to check if the map contains \a pattern
-      * \tparam Pattern %Pattern type (must be comparable with Key)
-      * \param pattern %Pattern to search for
+      * \tparam Pattern Pattern type (must be comparable with Key)
+      * \param pattern Pattern to search for
       * \return True if \a pattern was found
       */
     template<class Pattern>
@@ -223,9 +223,9 @@ public:
     }
 
     /** Convenience function to find the start of a search range
-      * \tparam Pattern %Pattern type (must be comparable with Key)
-      * \param pattern %Pattern to search for
-      * \returns %Locator position
+      * \tparam Pattern Pattern type (must be comparable with Key)
+      * \param pattern Pattern to search for
+      * \returns Locator position
       * \note \a pattern is included in the search range
       * \see forEachInRange()
       */
@@ -238,9 +238,9 @@ public:
     }
 
     /** Convenience function to find the end of a search range
-      * \tparam Pattern %Pattern type (must be comparable with Key)
-      * \param pattern %Pattern to search for
-      * \returns %Locator position
+      * \tparam Pattern Pattern type (must be comparable with Key)
+      * \param pattern Pattern to search for
+      * \returns Locator position
       * \note \a pattern is included in the search range
       * \see forEachInRange()
       */
@@ -253,8 +253,8 @@ public:
     }
 
     /** Insert a new key-value pair
-      * \param key %Search key
-      * \param value %New value
+      * \param key Search key
+      * \param value New value
       * \note The insertion order of ambiguous keys is maintained.
       */
     void insert(const Key &key, const Value &value)
@@ -263,7 +263,7 @@ public:
     }
 
     /** Remove all matching keys
-      * \param key %Search key
+      * \param key Search key
       * \return Number of items removed
       * \todo optimize performance
       */

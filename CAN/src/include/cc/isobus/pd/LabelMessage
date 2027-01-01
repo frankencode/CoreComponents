@@ -13,7 +13,7 @@
 namespace cc::isobus::pd {
 
 /** \class LabelMessage cc/isobus/pd/LabelMessage
-  * \brief %Request for a Structure or Localization Label
+  * \brief Request for a Structure or Localization Label
   */
 class LabelMessage: public DeviceDescriptionMessage
 {

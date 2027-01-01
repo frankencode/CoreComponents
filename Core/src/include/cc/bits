@@ -46,7 +46,7 @@ enum class ByteOrder {
     BigEndian    = 0  ///< High order byte precedes the low order byte
 };
 
-/** %Return the current system byte order
+/** Return the current system byte order
   */
 inline ByteOrder localEndian()
 {
@@ -78,9 +78,9 @@ inline T endianGate(T x, const ByteOrder channelByteOrder = ByteOrder::BigEndian
 
 /** \class Bit cc/bits
   * \brief Select the bits \a i to \a j from a word of type \a T.
-  * \tparam T %Unsigned integer type
-  * \tparam j %High bit position
-  * \tparam i %Low bit position
+  * \tparam T Unsigned integer type
+  * \tparam j High bit position
+  * \tparam i Low bit position
   * \see bit
   */
 template<class T, unsigned j, unsigned i = j>
@@ -90,7 +90,7 @@ class Bit
 
 public:
     /** Create a new bit selector
-      * \param word %Word to select bits from
+      * \param word Word to select bits from
       */
     Bit(T &word):
         word_{word}
@@ -107,7 +107,7 @@ public:
       */
     Bit &operator=(const Bit &) = delete;
 
-    /** %Return value of selection
+    /** Return value of selection
       */
     operator T() const { return (word_ >> i) & Mask; }
 
@@ -164,7 +164,7 @@ class Bit<const T, j, i>
 
 public:
     /** Create a new bit selector
-      * \param word %Word to select bits from
+      * \param word Word to select bits from
       */
     explicit Bit(const T &word):
         word_{word}

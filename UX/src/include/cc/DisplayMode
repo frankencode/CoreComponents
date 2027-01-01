@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class DisplayMode cc/DisplayMode
   * \ingroup ui
-  * \brief %Display mode
+  * \brief Display mode
   */
 class DisplayMode
 {
@@ -30,11 +30,11 @@ public:
         refreshRate_{refreshRate}
     {}
 
-    /** %Display resolution in pixel
+    /** Display resolution in pixel
       */
     Size resolution() const { return resolution_; }
 
-    /** %Display refresh rate in Hz
+    /** Display refresh rate in Hz
       */
     double refreshRate() const { return refreshRate_; }
 

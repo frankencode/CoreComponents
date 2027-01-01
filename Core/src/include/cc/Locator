@@ -35,7 +35,7 @@ public:
         egress_{0}
     {}
 
-    /** %Return the index value of the locator (unary plus operator)
+    /** Return the index value of the locator (unary plus operator)
       */
     long index() const { return index_; }
 

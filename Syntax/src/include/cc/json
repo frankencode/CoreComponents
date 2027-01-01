@@ -23,7 +23,7 @@ Variant jsonParse(const String &message);
 
 /** Convenience function to stringify a variant value
   * \ingroup meta
-  * \param value %Variant value
+  * \param value Variant value
   * \return JSON message
   */
 String jsonStringify(const Variant &value);

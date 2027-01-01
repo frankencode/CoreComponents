@@ -34,7 +34,7 @@ public:
       */
     explicit operator bool() const { return frame_.type() == WebSocketFrame::Type::Ping; }
 
-    /** %Payload data
+    /** Payload data
       */
     const String &payload() const { return frame_.payload(); }
 

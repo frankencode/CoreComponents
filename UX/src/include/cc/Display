@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class Display cc/Display
   * \ingroup ui
-  * \brief %Display geometry information
+  * \brief Display geometry information
   */
 class Display final: public Object
 {

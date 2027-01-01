@@ -194,7 +194,7 @@ public:
     }
 
     /** Convert to an array or list
-      * \tparam Item %Target item type
+      * \tparam Item Target item type
       */
     template<class Item>
     Array<Item> toArray() const

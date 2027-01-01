@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class PulseInputStream cc/PulseInputStream
   * \ingroup pulse_audio
-  * \brief %Pulse %Audio recording stream
+  * \brief Pulse Audio recording stream
   */
 class PulseInputStream: public Object
 {

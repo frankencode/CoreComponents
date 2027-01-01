@@ -10,8 +10,8 @@
 
 namespace cc {
 
-/** %Event filter
-  * \tparam T %Event type
+/** Event filter
+  * \tparam T Event type
   */
 template<class T>
 using Filter = Function<bool(const T &)>;
@@ -19,8 +19,8 @@ using Filter = Function<bool(const T &)>;
 /** \internal
   * \class Event cc/Event
   * \ingroup ui
-  * \brief %Event propagation mechanism
-  * \tparam T %Event value type
+  * \brief Event propagation mechanism
+  * \tparam T Event value type
   */
 template<class T>
 class Event

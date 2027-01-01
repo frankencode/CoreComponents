@@ -36,13 +36,13 @@ public:
       */
     Socket() = default;
 
-    /** %Set the timeout of accumulating incoming data
-      * \param interval %Timeout in seconds
+    /** Set the timeout of accumulating incoming data
+      * \param interval Timeout in seconds
       */
     void setIncomingTimeout(double interval);
 
-    /** %Set the timeout of accumulating outgoing data
-      * \param interval %Timeout in seconds
+    /** Set the timeout of accumulating outgoing data
+      * \param interval Timeout in seconds
       */
     void setOutgoingTimeout(double interval);
 

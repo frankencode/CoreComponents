@@ -15,7 +15,7 @@
 
 namespace cc {
 
-/** %Function used to select service after TLS client hello
+/** Function used to select service after TLS client hello
   */
 using TlsServiceSelector = Function<TlsServerOptions(const String &serverName, const SocketAddress &peerAddress)>;
 
@@ -31,17 +31,17 @@ public:
     TlsServerStream() = default;
 
     /** Open a new server-side TLS stream
-      * \param stream %Underlying transport stream
-      * \param peerAddress %Client address
-      * \param options %Server credentials and connection parameters
-      * \param sessionCache %TLS session key cache
+      * \param stream Underlying transport stream
+      * \param peerAddress Client address
+      * \param options Server credentials and connection parameters
+      * \param sessionCache TLS session key cache
       * \exception TlsError
       */
     TlsServerStream(const Stream &stream, const SocketAddress &peerAddress, const TlsServerOptions &options, const TlsSessionCache &sessionCache);
 
     /** Perform TLS handshake and select service
-      * \param serviceSelector %Function used to select service after TLS client hello
-      * \param timeout %Timeout in milliseconds
+      * \param serviceSelector Function used to select service after TLS client hello
+      * \param timeout Timeout in milliseconds
       * \todo allow to pass a debug function to receive errors/warnings
       * \exception TlsError
       * \exception SystemError

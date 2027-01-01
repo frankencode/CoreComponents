@@ -14,15 +14,15 @@ namespace cc {
 
 /** \class TextError cc/TextError
   * \ingroup strings
-  * \brief %Text error
+  * \brief Text error
   */
 class TextError: public Exception
 {
 public:
     /** Create a text error
-      * \param text %Text in which the error occured
-      * \param offset %Byte offset within the text
-      * \param hint %Error reason
+      * \param text Text in which the error occured
+      * \param offset Byte offset within the text
+      * \param hint Error reason
       */
     explicit TextError(const String &text, long offset = 0, const String &hint = String{});
 

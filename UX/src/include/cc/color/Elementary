@@ -14,7 +14,7 @@ namespace cc::color {
 
 /** \class Elementary cc/color/Elementary
   * \ingroup color
-  * \brief %Color palette of %Elementary OS
+  * \brief Color palette of Elementary OS
   */
 class Elementary {
 public:

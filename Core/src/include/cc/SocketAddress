@@ -25,7 +25,7 @@ enum class ProtocolFamily: int
     Local  = PF_LOCAL,  ///< %Unix %Domain %Protocol
 };
 
-/** %Prefix plus operator: shorthand to convert ProtocolFamily to int
+/** Prefix plus operator: shorthand to convert ProtocolFamily to int
   * \ingroup net
   */
 inline int operator+(ProtocolFamily family) { return static_cast<int>(family); }
@@ -45,7 +45,7 @@ enum class SocketType: int
     Datagram = SOCK_DGRAM   ///< Unrealiable message passing
 };
 
-/** %Prefix plus operator: shorthand to convert SocketType to int
+/** Prefix plus operator: shorthand to convert SocketType to int
   * \ingroup net
   */
 inline int operator+(SocketType type) { return static_cast<int>(type); }
@@ -65,7 +65,7 @@ enum class InternetProtocol: int
     Udp    = IPPROTO_UDP  ///< User Datagram Protocol (UDP)
 };
 
-/** %Prefix plus operator: shorthand to convert InternetProtocol to int
+/** Prefix plus operator: shorthand to convert InternetProtocol to int
   * \ingroup net
   */
 inline int operator+(InternetProtocol protocol) { return static_cast<int>(protocol); }
@@ -143,22 +143,22 @@ class Socket;
 
 /** \class SocketAddress cc/SocketAddress
   * \ingroup net
-  * \brief %Socket address
+  * \brief Socket address
   * \see Uri
   */
 class SocketAddress: public Object
 {
 public:
     /** Resolve Internet address of a host
-      * \param hostName %Host or domain name to resolve
-      * \param port %Port number to set
+      * \param hostName Host or domain name to resolve
+      * \param port Port number to set
       * \exception HostNameResolutionError
       */
     static SocketAddress resolveHostName(const String &hostName, int port = 0);
 
     /** Resolve Internet address of a host
-      * \param hostName %Host or domain name to resolve
-      * \param serviceName %Service name to resolve (e.g. "http")
+      * \param hostName Host or domain name to resolve
+      * \param serviceName Service name to resolve (e.g. "http")
       * \exception HostNameResolutionError
       */
     static SocketAddress resolveHostAndServiceName(const String &hostName, const String &serviceName);
@@ -173,9 +173,9 @@ public:
       * not available or protocol family is not supported by the host.
       *   The host name can be a short name relative to the local domain.
       * The fully qualified domain name (aka canonical name) can be optionally retrieved.
-      * \param hostName %Host or domain name to resolve
-      * \param serviceName %Service name (e.g. "http")
-      * \param family %Protocol family
+      * \param hostName Host or domain name to resolve
+      * \param serviceName Service name (e.g. "http")
+      * \param family Protocol family
       * \param socketType \copydoc SocketType
       * \param canonicalName Optionally return the fully qualified domain name
       * \exception HostNameResolutionError
@@ -197,16 +197,16 @@ public:
     explicit SocketAddress(New);
 
     /** \brief Create a socket address
-      * \param address %Numerical host address, wildcard ("*", "::") or file path
-      * \param port %Service port
+      * \param address Numerical host address, wildcard ("*", "::") or file path
+      * \param port Service port
       * \exception InvalidAddressSyntax
       */
     explicit SocketAddress(const String &address, int port = 0);
 
     /** \brief Create a socket address
-      * \param family %Protocol family
-      * \param address %Numerical host address, wildcard ("*", "::") or file path
-      * \param port %Service port
+      * \param family Protocol family
+      * \param address Numerical host address, wildcard ("*", "::") or file path
+      * \param port Service port
       * \exception InvalidAddressSyntax
       */
     explicit SocketAddress(ProtocolFamily family, const String &address = "", int port = 0);

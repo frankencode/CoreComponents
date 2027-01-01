@@ -16,7 +16,7 @@ namespace cc {
 
 /** \class HttpLoggingServiceInstance cc/HttpLoggingServiceInstance
   * \ingroup http_server
-  * \brief %Logging service instance
+  * \brief Logging service instance
   */
 class HttpLoggingServiceInstance: public Object
 {

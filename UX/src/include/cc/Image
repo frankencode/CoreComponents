@@ -45,7 +45,7 @@ public:
     {}
 
     /** Load image from \a path
-      * \param path %File system or resource path
+      * \param path File system or resource path
       * \param data Optionally pass already loaded image data
       * \note If loading of the image data fails a null image is created instead.
       */

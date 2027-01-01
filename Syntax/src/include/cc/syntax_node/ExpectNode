@@ -21,7 +21,7 @@ class ExpectNode: public SyntaxNode
 {
 public:
     /** \param entry Sub-expression to match
-      * \param error %Error message
+      * \param error Error message
       */
     ExpectNode(const SyntaxNode &entry, const String &error = String{});
 

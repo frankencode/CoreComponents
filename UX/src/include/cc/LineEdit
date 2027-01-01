@@ -17,7 +17,7 @@ enum class Icon: uint32_t;
 
 /** \class LineEdit cc/LineEdit
   * \ingroup ui
-  * \brief %Text input field
+  * \brief Text input field
   */
 class LineEdit: public Control
 {
@@ -71,8 +71,8 @@ protected:
     struct State;
 
     /** Create a text field with a custom input control
-      * \param input %Custom input control
-      * \param title %Title of this text field
+      * \param input Custom input control
+      * \param title Title of this text field
       */
     explicit LineEdit(const TextInput &input, const String &title = String{}, Out<LineEdit> self = None{});
 

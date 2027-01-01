@@ -15,24 +15,24 @@ namespace cc {
 
 /** \class HttpLoggingServiceRegistry cc/HttpLoggingServiceRegistry
   * \ingroup http_server
-  * \brief %Keep track of available logging services
+  * \brief Keep track of available logging services
   */
 class HttpLoggingServiceRegistry: public Object
 {
 public:
-    /** %Get access to the logging service registry
+    /** Get access to the logging service registry
       */
     HttpLoggingServiceRegistry();
 
-    /** %Register \a service
+    /** Register \a service
       */
     void registerService(const HttpLoggingService &service);
 
-    /** %Get registered service by \a name
+    /** Get registered service by \a name
       */
     HttpLoggingService serviceByName(const String &name) const;
 
-    /** %Combined logging configuration protocol for all registered logging services
+    /** Combined logging configuration protocol for all registered logging services
       */
     MetaProtocol loggingProtocol() const;
 

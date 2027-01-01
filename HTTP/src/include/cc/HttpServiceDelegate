@@ -24,7 +24,7 @@ class HttpLoggingServiceInstance;
 
 /** \class HttpServiceDelegate cc/HttpServiceDelegate
   * \ingroup http_server
-  * \brief %Delegate used by the worker threads to process HTTP requests
+  * \brief Delegate used by the worker threads to process HTTP requests
   */
 class HttpServiceDelegate: public Object
 {
@@ -33,14 +33,14 @@ public:
       */
     HttpServiceDelegate() = default;
 
-    /** %Process a HTTP request
+    /** Process a HTTP request
       */
     void process(const HttpRequest &request)
     {
         me().process(request);
     }
 
-    /** %Run custom protocol
+    /** Run custom protocol
       */
     void upgrade(Stream &stream)
     {

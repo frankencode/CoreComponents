@@ -39,7 +39,7 @@ inline int call(int ret)
 
 /** \brief Throw \ref cc::TlsError if \a ret indicates a GnuTLS failure
   * \param ret GnuTLS return code
-  * \param peerAddress %Peer address to report with the error
+  * \param peerAddress Peer address to report with the error
   * \return \a ret, so that the call can be wrapped inline
   * \exception TlsError
   */
@@ -49,15 +49,15 @@ inline int call(int ret, const SocketAddress &peerAddress)
     return ret;
 }
 
-/** %Return the GnuTLS error name for \a errorCode
+/** Return the GnuTLS error name for \a errorCode
   */
 String errorString(int errorCode);
 
 /** \brief Read a configured cipher list into a GnuTLS priority string
-  * \param ciphers %List of cipher suite names or IDs, possibly empty
+  * \param ciphers List of cipher suite names or IDs, possibly empty
   * \return A priority string; empty when \a ciphers is empty, meaning "use the
   * library default"
-  * \exception UsageError %On an unknown or unmappable cipher suite
+  * \exception UsageError On an unknown or unmappable cipher suite
   */
 String readCiphers(const List<Variant> &ciphers);
 
@@ -80,7 +80,7 @@ struct IoContext
         stream_{stream}
     {}
 
-    /** \brief %Check and rethrow a transport error recorded by a callback
+    /** \brief Check and rethrow a transport error recorded by a callback
       * \exception SystemError
       */
     void checkError()

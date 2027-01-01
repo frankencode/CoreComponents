@@ -44,14 +44,14 @@ public:
     /** Wait until the connection is fully established
       * \param timeout Maximum timeout to wait in milliseconds
       * \return True if connectio was established before timeout
-      * \exception SocketError %Connection request failed
+      * \exception SocketError Connection request failed
       */
     bool waitEstablished(int timeout = -1) { return me().waitEstablished(timeout); }
 
     /** Wait for an I/O event
       * \param event Combination of IoEvent flags
       * \param timeout Maximum timeout in milliseconds (or infinite if < 0)
-      * \return %True if one of the indicated events occured, false otherwise
+      * \return True if one of the indicated events occured, false otherwise
       */
     bool wait(IoEvent event, int timeout = -1) { return me().wait(event, timeout); }
 
@@ -80,7 +80,7 @@ public:
       */
     void write(const char *s) { write(String{s}); }
 
-    /** %Return true if this stream is discarding all writes
+    /** Return true if this stream is discarding all writes
       */
     bool isDiscarding() const { return me().isDiscarding(); }
 

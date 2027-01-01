@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class TlsCertificateError cc/TlsCertificateError
   * \ingroup tls
-  * \brief %Verification of the TLS server's certificate failed for some reason
+  * \brief Verification of the TLS server's certificate failed for some reason
   */
 class TlsCertificateError: public Exception
 {

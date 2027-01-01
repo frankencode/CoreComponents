@@ -41,8 +41,8 @@ public:
     {}
 
     /** Receive \a message from host \a address
-      * \param message %Message buffer
-      * \param address %Sender address
+      * \param message Message buffer
+      * \param address Sender address
       * \return Number of bytes received
       * \exception HostUnreachable An ICMP error from an earlier send() has been received
       */
@@ -52,8 +52,8 @@ public:
     }
 
     /** Send \a message to host \a address
-      * \param message %Message to send
-      * \param address %Destination address
+      * \param message Message to send
+      * \param address Destination address
       * \return Number of bytes send
       * \exception HostUnreachable An ICMP error from an earlier sendTo() has been received
       */

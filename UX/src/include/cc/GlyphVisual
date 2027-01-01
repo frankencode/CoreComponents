@@ -15,14 +15,14 @@ namespace cc {
 
 /** \class GlyphVisual cc/GlyphVisual
   * \ingroup ui
-  * \brief %Visual representation of a single glyph
+  * \brief Visual representation of a single glyph
   */
 class GlyphVisual final: public Visual
 {
 public:
     /** Create a new glyph visual
-      * \param ch %Unicode point
-      * \param font %Font to use
+      * \param ch Unicode point
+      * \param font Font to use
       */
     explicit GlyphVisual(uint32_t ch, const Font &font = Font{});
 

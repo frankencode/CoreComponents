@@ -13,8 +13,8 @@
 namespace cc {
 
 /** \class Guard cc/Guard
-  * \brief %Mutex guard
-  * \tparam T %Mutex type
+  * \brief Mutex guard
+  * \tparam T Mutex type
   */
 template<class T>
 class Guard final

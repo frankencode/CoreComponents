@@ -13,7 +13,7 @@
 namespace cc::syntax {
 
 /** \class CharNode cc/syntax_node/CharNode
-  * \brief %Match the next character by comparing for equality
+  * \brief Match the next character by comparing for equality
   */
 class CharNode final: public CharCompareNode<Equal>
 {

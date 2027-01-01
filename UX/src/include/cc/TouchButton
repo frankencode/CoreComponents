@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class TouchButton cc/TouchButton
   * \ingroup ui
-  * \brief %Touch button (a button that changes color when touched)
+  * \brief Touch button (a button that changes color when touched)
   * \todo Some onPressed() is needed to be triggered when the button is pressed by keyboard or mouse/pointer.
   */
 class TouchButton: public InputControl

@@ -27,7 +27,7 @@ public:
       */
     PlatformPlugin() = default;
 
-    /** %Plugin name
+    /** Plugin name
       */
     String name() const { return me().name_; }
 

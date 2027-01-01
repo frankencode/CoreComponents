@@ -40,7 +40,7 @@ namespace cc::mbedtls {
 
 /** \brief Throw \ref cc::TlsError if \a ret indicates an Mbed TLS failure
   * \param ret Mbed TLS return code
-  * \param peerAddress %Peer address to report with the error
+  * \param peerAddress Peer address to report with the error
   * \return \a ret if it is zero, so that the call can be wrapped inline
   * \exception TlsError
   */
@@ -61,7 +61,7 @@ inline int call(int ret)
     return ret;
 }
 
-/** %Return a human-readable string for an Mbed TLS error code
+/** Return a human-readable string for an Mbed TLS error code
   */
 String errorString(int errorCode);
 
@@ -69,15 +69,15 @@ String errorString(int errorCode);
   *
   * The result is null-terminated and in the configured order of preference.
   * An empty list yields only the terminator.
-  * \param ciphers %List of cipher suite names or IDs, possibly empty
+  * \param ciphers List of cipher suite names or IDs, possibly empty
   * \return Null-terminated array of IANA cipher suite IDs
-  * \exception UsageError %On an item that resolves to no cipher suite ID
+  * \exception UsageError On an item that resolves to no cipher suite ID
   */
 Array<int> readCiphers(const List<Variant> &ciphers);
 
 /** \brief Apply the negotiated TLS policy to \a conf
-  * \param conf %Mbed TLS configuration
-  * \param pskConfigured %True if a pre-shared key is configured
+  * \param conf Mbed TLS configuration
+  * \param pskConfigured True if a pre-shared key is configured
   * \param ciphers IANA cipher suite IDs in order of preference, null-
   *   terminated; empty selects the default list
   */
@@ -104,7 +104,7 @@ struct IoContext
         stream_{stream}
     {}
 
-    /** \brief %Check and rethrow a transport error recorded by a BIO callback
+    /** \brief Check and rethrow a transport error recorded by a BIO callback
       * \exception SystemError
       */
     void checkError()
@@ -116,7 +116,7 @@ struct IoContext
         }
     }
 
-    /** \brief %Return %True if \a ret means "call again" rather than a real failure
+    /** \brief Return True if \a ret means "call again" rather than a real failure
       */
     static bool isRetry(int ret)
     {

@@ -13,7 +13,7 @@
 namespace cc::syntax {
 
 /** \class LiteralNode cc/syntax_node/LiteralNode
-  * \brief %Match a case-sensitive multi-character literal
+  * \brief Match a case-sensitive multi-character literal
   */
 class LiteralNode final: public StringNode<0>
 {

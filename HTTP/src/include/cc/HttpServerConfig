@@ -51,11 +51,11 @@ public:
       */
     void addEchoInstance();
 
-    /** %List of socket addresses the server is listening on
+    /** List of socket addresses the server is listening on
       */
     List<SocketAddress> address() const;
 
-    /** %Transport layer security is required
+    /** Transport layer security is required
       */
     bool forceSecureTransport() const;
 
@@ -81,7 +81,7 @@ public:
 
     String daemonName() const;
 
-    /** %File path to use to store the process ID
+    /** File path to use to store the process ID
       */
     String pidPath() const;
 

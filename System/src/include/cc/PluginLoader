@@ -19,7 +19,7 @@ namespace cc {
 
 /** \class PluginLoader cc/PluginLoader
   * \ingroup plugins
-  * \brief %Plugin loading during library initialization
+  * \brief Plugin loading during library initialization
   */
 class PluginLoader
 {

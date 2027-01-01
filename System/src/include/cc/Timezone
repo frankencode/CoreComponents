@@ -19,7 +19,7 @@ namespace cc {
 
 /** \class Timezone cc/Timezone
   * \ingroup sysinfo
-  * \brief %Timezone information
+  * \brief Timezone information
   * \see Date
   */
 class Timezone final: public Object
@@ -46,7 +46,7 @@ public:
     static Date currentDate();
 
     /** Get the next time matching the given day time
-      * \param date %Date in the local timezone.
+      * \param date Date in the local timezone.
       * \param hour \copydoc Date::hour()
       * \param minutes \copydoc Date::minutes()
       * \param seconds \copydoc Date::seconds()
@@ -70,7 +70,7 @@ public:
       */
     explicit Timezone(const String &data);
 
-    /** %Number of time information entries
+    /** Number of time information entries
       */
     long count() const;
 

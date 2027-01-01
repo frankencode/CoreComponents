@@ -13,7 +13,7 @@
 namespace cc::isobus::pd {
 
 /** \class LocalizationLabelRequest cc/isobus/pd/LocalizationLabelRequest
-  * \brief %Request for the Localization Label
+  * \brief Request for the Localization Label
   */
 class LocalizationLabelRequest: public LabelMessage
 {

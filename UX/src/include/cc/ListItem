@@ -16,7 +16,7 @@ class ListMenu;
 
 /** \class ListItem cc/ListItem
   * \ingroup ui
-  * \brief %Item in a list menu
+  * \brief Item in a list menu
   */
 class ListItem: public Control
 {

@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class HttpService cc/HttpService
   * \ingroup http_server
-  * \brief %Web service
+  * \brief Web service
   */
 class HttpService: public Object
 {

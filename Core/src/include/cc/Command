@@ -32,19 +32,19 @@ public:
       */
     explicit Command(const String &command);
 
-    /** %Set command line arguments to \a args (args[0] provides the executable name)
+    /** Set command line arguments to \a args (args[0] provides the executable name)
       */
     Command &args(const List<String> &args);
 
-    /** %Set environment map to \a map
+    /** Set environment map to \a map
       */
     Command &env(const Map<String> &map);
 
-    /** %Set the process group to \a groupId (pass zero to start a new process group)
+    /** Set the process group to \a groupId (pass zero to start a new process group)
       */
     Command &group(int groupId = 0);
 
-    /** %Set the signal mask to \a mask
+    /** Set the signal mask to \a mask
       */
     Command &signalMask(const SignalSet &mask);
 
@@ -52,7 +52,7 @@ public:
       */
     Command &signalDefault(const SignalSet &set);
 
-    /** %Set initial working directory to \a path
+    /** Set initial working directory to \a path
       * \warning This method is not thread-safe on all platforms! This is especially true on glibc before v2.29.
       */
     Command &workDir(const String &path);

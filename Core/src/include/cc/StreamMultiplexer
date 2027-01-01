@@ -21,12 +21,12 @@ class StreamMultiplexer final: public Stream
 {
 public:
     /** Create a new stream multiplexer
-      * \param sinks %Data sinks
+      * \param sinks Data sinks
       */
     StreamMultiplexer(const List<Stream> &sinks);
 
     /** Create a new stream multiplexer
-      * \param sinks %Data sinks
+      * \param sinks Data sinks
       */
     StreamMultiplexer(std::initializer_list<Stream> sinks);
 

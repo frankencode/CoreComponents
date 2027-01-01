@@ -18,24 +18,24 @@ namespace cc {
 
 /** \class PulseMainLoop cc/PulseMainLoop
   * \ingroup pulse_audio
-  * \brief %The %Pulse %Audio event loop
+  * \brief The Pulse Audio event loop
   */
 class PulseMainLoop final: public Object
 {
 public:
-    /** %Create a new %Pulse %Audio event loop
+    /** Create a new Pulse Audio event loop
       */
     PulseMainLoop();
 
-    /** %Run the %Pulse %Audio event loop
+    /** Run the Pulse Audio event loop
       */
     int run();
 
-    /** %Quit the %Pulse %Audio event loop
+    /** Quit the Pulse Audio event loop
       */
     void quit(int status = 0);
 
-    /** %Get access to the event loop's API
+    /** Get access to the event loop's API
       */
     pa_mainloop_api *api();
 

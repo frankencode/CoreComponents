@@ -13,7 +13,7 @@
 namespace cc::syntax {
 
 /** \class CasefreeNode cc/syntax_node/CasefreeNode
-  * \brief %Match a case-insensitive multi-character literal
+  * \brief Match a case-insensitive multi-character literal
   */
 class CasefreeNode final: public StringNode<1>
 {

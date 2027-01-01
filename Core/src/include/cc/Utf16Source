@@ -52,8 +52,8 @@ public:
         endian_{endian}
     {}
 
-    /** Read the next %Unicode character
-      * \param ch Returns the %Unicode character read if any
+    /** Read the next Unicode character
+      * \param ch Returns the Unicode character read if any
       * \return True if not end of information, false otherwise
       */
     bool read(Out<char32_t> ch);

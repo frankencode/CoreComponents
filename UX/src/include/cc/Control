@@ -17,7 +17,7 @@ class Flickable;
 
 /** \class Control cc/Control
   * \ingroup ui
-  * \brief %User interaction control
+  * \brief User interaction control
   * \todo implement proper multi-touch control logic (e.g. Application::pressedControls() -> Set<Control>, Control::trackingId: int), needed for instance for music application
   */
 class Control: public View
@@ -53,7 +53,7 @@ public:
 
     Point pointerPos() const { return me().pointerPos(); } ///< %Pointer position when hovered, pressed or clicked
 
-    /** %Handle clicked event
+    /** Handle clicked event
       */
     Control &onClicked(Function<void()> &&f)
     {
@@ -61,15 +61,15 @@ public:
         return *this;
     }
 
-    /** %Handle pointer clicked event
+    /** Handle pointer clicked event
       */
     Control &onPointerClicked(Filter<PointerEvent> &&f) { me().onPointerClicked(move(f)); return *this; }
 
-    /** %Handle mouse clicked event
+    /** Handle mouse clicked event
       */
     Control &onMouseClicked(Filter<MouseEvent> &&f) { me().onMouseClicked(move(f)); return *this; }
 
-    /** %Handle finger clicked event
+    /** Handle finger clicked event
       */
     Control &onFingerClicked(Filter<FingerEvent> &&f) { me().onFingerClicked(move(f)); return *this; }
 

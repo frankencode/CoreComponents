@@ -43,7 +43,7 @@ public:
         byteSink_{buffer}
     {}
 
-    /** Write %Unicode character \a ch
+    /** Write Unicode character \a ch
       */
     void write(char32_t ch);
 

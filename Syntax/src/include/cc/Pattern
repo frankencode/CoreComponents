@@ -30,15 +30,15 @@ public:
       */
     Pattern(const String &text);
 
-    /** %Match \a text against this pattern
-      * \param text %Candidate input text
-      * \param captures Matching %Range for each matching grouped sub-expression (in brackets)
+    /** Match \a text against this pattern
+      * \param text Candidate input text
+      * \param captures Matching Range for each matching grouped sub-expression (in brackets)
       * \return True if \a text matches
       */
     bool match(const String &text, Out< List<Range> > captures = None{}) const;
 
     /** Find the next occurrence of this pattern
-      * \param text %Text to search in
+      * \param text Text to search in
       * \param offset Provide start offset and return final offset
       * \return Valid range if a match could be found in \a text
       */
@@ -52,7 +52,7 @@ public:
       */
     long matchLength() const;
 
-    /** %Return a textual representation of the compiled pattern expression
+    /** Return a textual representation of the compiled pattern expression
       */
     List<String> explain() const;
 

@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class ImageView cc/ImageView
   * \ingroup ui
-  * \brief %Show a raster image
+  * \brief Show a raster image
   */
 class ImageView final: public View
 {

@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class HttpLoggingServiceConfigPrototype cc/HttpLoggingServiceConfigPrototype
   * \ingroup http_server
-  * \brief %HTTP logging service configuration prototype
+  * \brief HTTP logging service configuration prototype
   */
 class HttpLoggingServiceConfigPrototype: public MetaPrototype
 {

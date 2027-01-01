@@ -285,7 +285,7 @@ public:
         return count() / sizeof(U);
     }
 
-    /** %Return a reference to an object of type \a U at object index \a j
+    /** Return a reference to an object of type \a U at object index \a j
       */
     template<class U>
     U &item(long j)
@@ -294,7 +294,7 @@ public:
         return reinterpret_cast<U *>(me().items)[j];
     }
 
-    /** %Return a constant reference to an object of type \a U at object index \a j
+    /** Return a constant reference to an object of type \a U at object index \a j
       */
     template<class U>
     const U &item(long j) const
@@ -333,7 +333,7 @@ public:
 
     /** Convenience function to deserialize a multi-byte word
       * \param word Returns the deserialized word
-      * \param offset %Byte offset to start deserialization
+      * \param offset Byte offset to start deserialization
       * \return Advanced byte offset
       */
     template<class Word, ByteOrder endian = ByteOrder::LittleEndian>
@@ -590,7 +590,7 @@ public:
         for (long i = 0; i < m; ++i) F::apply(dstItems[i], srcItems[i]);
     }
 
-    /** %Set all items to \a b
+    /** Set all items to \a b
       */
     void fill(const Item &b)
     {
@@ -629,7 +629,7 @@ public:
         *this = Array{};
     }
 
-    /** %Return a selection of range [\a i0, \a i1)
+    /** Return a selection of range [\a i0, \a i1)
       */
     Array select(long i0, long i1)
     {
@@ -638,7 +638,7 @@ public:
         return Array{me, i0, i1};
     }
 
-    /** %Return a selection of range [\a i0, \a i1) in \a target
+    /** Return a selection of range [\a i0, \a i1) in \a target
       * \return Reference to this array
       */
     Array &selectAs(long i0, long i1, Out<Array> target)

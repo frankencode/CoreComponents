@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class NetworkRoute cc/NetworkRoute
   * \ingroup sysinfo
-  * \brief %Network routing table access
+  * \brief Network routing table access
   */
 class NetworkRoute final: public Object
 {
@@ -27,15 +27,15 @@ public:
       */
     NetworkRoute() = default;
 
-    /** %Size of the source address in bits
+    /** Size of the source address in bits
       */
     int sourceMask() const { return me().sourceMask_; }
 
-    /** %Size of the destination address in bits
+    /** Size of the destination address in bits
       */
     int destinationMask() const { return me().destinationMask_; }
 
-    /** %Source network address
+    /** Source network address
       */
     SocketAddress source() const { return me().source_; }
 

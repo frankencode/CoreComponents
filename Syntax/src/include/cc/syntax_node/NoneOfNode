@@ -13,7 +13,7 @@
 namespace cc::syntax {
 
 /** \class NoneOfNode cc/syntax_node/NoneOfNode
-  * \brief %Match the next character if it is not member of a set of characters
+  * \brief Match the next character if it is not member of a set of characters
   */
 class NoneOfNode final: public RangeExplicitNode<1>
 {

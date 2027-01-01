@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class RadioButton cc/RadioButton
   * \ingroup ui
-  * \brief %RadioButtonControl with associated label
+  * \brief RadioButtonControl with associated label
   */
 class RadioButton final: public Control
 {
@@ -43,7 +43,7 @@ public:
     bool value() const; ///< Get value
     RadioButton &value(bool newValue); ///< %Set value
 
-    /** %Set callback to invoke if value() switches to true
+    /** Set callback to invoke if value() switches to true
       */
     RadioButton &onSelected(Function<void()> &&f);
 

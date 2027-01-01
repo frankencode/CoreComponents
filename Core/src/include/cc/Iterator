@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class Iterator cc/Iterator
   * \brief Value iterator
-  * \tparam Container %Container type
+  * \tparam Container Container type
   */
 template<class Container>
 class Iterator: public Locator
@@ -49,7 +49,7 @@ public:
       */
     Access &operator*() const { return Container::template value<Access>(*this); }
 
-    /** %Return the index value of the iterator (unary plus operator)
+    /** Return the index value of the iterator (unary plus operator)
       */
     long operator+() const { return +pos(); }
 
@@ -100,7 +100,7 @@ private:
 
 /** \class ReverseIterator cc/Iterator
   * \brief Reverse value iterator
-  * \tparam Container %Container type
+  * \tparam Container Container type
   */
 template<class Container>
 class ReverseIterator: public Locator
@@ -134,7 +134,7 @@ public:
       */
     Access &operator*() const { return Container::template value<Access>(pos()); }
 
-    /** %Return the index value of the iterator (unary plus operator)
+    /** Return the index value of the iterator (unary plus operator)
       */
     long operator+() const { return +pos(); }
 

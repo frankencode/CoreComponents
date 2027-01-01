@@ -68,7 +68,7 @@ public:
     class Segment: public Object
     {
     public:
-        /** %Type of a path segment
+        /** Type of a path segment
           */
         enum class Type {
             Line, ///< %Line segment
@@ -80,11 +80,11 @@ public:
           */
         Segment() = default;
 
-        /** %Type of a path segment
+        /** Type of a path segment
           */
         Type type() const { return me().type(); }
 
-        /** %Length of a path segment
+        /** Length of a path segment
           */
         double length() const { return me().length(); }
 

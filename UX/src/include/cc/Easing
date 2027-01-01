@@ -15,17 +15,17 @@ namespace cc {
 
 /** \class Easing cc/Easing
   * \ingroup ui
-  * \brief %Easing curves
+  * \brief Easing curves
   * \todo Visualize and tune the easing functions
   */
 struct Easing
 {
     /** Setup easing behavior for a property
-      * \param property %Property for which to ease value changes
-      * \param curve %Easing curve to apply
-      * \param duration %Duration of the transition in seconds
+      * \param property Property for which to ease value changes
+      * \param curve Easing curve to apply
+      * \param duration Duration of the transition in seconds
       * \param direct Pass a function to decide when to omit easing and go for direct property transition
-      * \tparam T %Property value type
+      * \tparam T Property value type
       */
     template<class T>
     Easing(Property<T> &property, const EasingCurve &curve, double duration, Function<bool()> &&direct = nullptr)
@@ -193,19 +193,19 @@ struct Easing
       */
     static double InOutBounce(double t);
 
-    /** Cubic %Bezier curve
+    /** Cubic Bezier curve
       */
     class Bezier
     {
     public:
-        /** Create a cubic %Bezier curve starting at {0, 0} and ending at {1, 1} with control points \a a and \a b
+        /** Create a cubic Bezier curve starting at {0, 0} and ending at {1, 1} with control points \a a and \a b
           */
         Bezier(const Point &a, const Point &b):
             p1_{a},
             p2_{b}
         {}
 
-        /** Create a cubic %Bezier curve starting at {0, 0} and ending at {1, 1} with control points (\a xa, \a ya) and (\a xb, \a yb)
+        /** Create a cubic Bezier curve starting at {0, 0} and ending at {1, 1} with control points (\a xa, \a ya) and (\a xb, \a yb)
           */
         Bezier(double xa, double ya, double xb, double yb):
             p1_{xa, ya},

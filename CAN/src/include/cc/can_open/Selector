@@ -16,7 +16,7 @@ namespace cc::can_open {
 
 /** \class Selector cc/can_open/Selector
   * \ingroup can_open
-  * \brief %Object dictionary address (index, sub-index)
+  * \brief Object dictionary address (index, sub-index)
   */
 class Selector
 {
@@ -52,11 +52,11 @@ public:
         key_{index << 8 | subIndex}
     {}
 
-    /** %Object index
+    /** Object index
       */
     uint32_t index() const { return key_ >> 8; }
 
-    /** %Objcet sub-index
+    /** Objcet sub-index
       */
     uint32_t subIndex() const { return key_ & 0xFF; }
 
@@ -64,7 +64,7 @@ public:
       */
     uint32_t key() const { return key_; }
 
-    /** %Syntax sugar for key()
+    /** Syntax sugar for key()
       */
     uint32_t operator+() const { return key_; }
 

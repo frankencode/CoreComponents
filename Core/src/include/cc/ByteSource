@@ -118,7 +118,7 @@ public:
       */
     ByteOrder endian() const { return me().endian; }
 
-    /** %Set byte-order
+    /** Set byte-order
       */
     void setEndian(ByteOrder endian) { me().endian = endian; }
 

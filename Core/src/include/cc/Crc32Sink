@@ -24,7 +24,7 @@ public:
       */
     static constexpr int HashSize = 4;
 
-    /** %Default CRC-32 seed
+    /** Default CRC-32 seed
       */
     static constexpr std::uint32_t DefaultSeed = ~std::uint32_t(0);
 
@@ -33,11 +33,11 @@ public:
     Crc32Sink() = default;
 
     /** Create a new CRC-32 sink
-      * \param seed %Initial checksum value
+      * \param seed Initial checksum value
       */
     explicit Crc32Sink(std::uint32_t seed = DefaultSeed);
 
-    /** %Current CRC-32 checksum value
+    /** Current CRC-32 checksum value
       */
     std::uint32_t sum() const;
 

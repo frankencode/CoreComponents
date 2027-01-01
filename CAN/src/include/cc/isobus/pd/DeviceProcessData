@@ -20,7 +20,7 @@ namespace cc::isobus::pd {
 class DeviceProcessData final
 {
 public:
-    /** %Object type name
+    /** Object type name
       */
     static constexpr const char *shortName() { return "isobus.device.object.process_data"; }
 
@@ -44,21 +44,21 @@ public:
         return isValid();
     }
 
-    /** %Object ID
+    /** Object ID
       */
     uint16_t objectId() const
     {
         return Binary{data_}.value<uint16_t, 3>();
     }
 
-    /** %Type of process variable (aka DDI)
+    /** Type of process variable (aka DDI)
       */
     uint16_t valueType() const
     {
         return Binary{data_}.value<uint16_t, 5>();
     }
 
-    /** %Process data properties
+    /** Process data properties
       */
     enum class Properties: uint8_t
     {
@@ -67,7 +67,7 @@ public:
         ControlSource      = 4
     };
 
-    /** %Process data properties
+    /** Process data properties
       */
     Properties properties() const
     {
@@ -92,21 +92,21 @@ public:
         return static_cast<TriggerMethods>(data_.asBytes().at(8));
     }
 
-    /** %Process data designator
+    /** Process data designator
       */
     String designator() const
     {
         return data_.copy(10, 10 + n());
     }
 
-    /** %Object ID of the value presentation object
+    /** Object ID of the value presentation object
       */
     uint16_t presentationId() const
     {
         return Binary{data_}.value<uint16_t>(10 + n());
     }
 
-    /** %Size in bytes
+    /** Size in bytes
       */
     long byteSize() const
     {

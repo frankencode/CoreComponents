@@ -74,7 +74,7 @@ public:
         Object{new State{entry}}
     {}
 
-    /** %Match this syntax definition against \a text starting at \a offset
+    /** Match this syntax definition against \a text starting at \a offset
       * \return Root node of the syntax production tree
       */
     Token match(const String &text, long offset = 0) const
@@ -83,7 +83,7 @@ public:
     }
 
     /** \copydoc match()
-      * \exception TextError %Text does not match this syntax definition
+      * \exception TextError Text does not match this syntax definition
       */
     Token parse(const String &text, long offset = 0) const
     {
@@ -184,7 +184,7 @@ public:
         ///@}
 
         /** Initialize internal state
-          * \param entry %Entry point for syntax production
+          * \param entry Entry point for syntax production
           */
         explicit State(const SyntaxRule *entry):
             entry_{entry}

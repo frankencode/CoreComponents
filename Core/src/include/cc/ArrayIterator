@@ -32,7 +32,7 @@ public:
 };
 
 /** \class ArrayIterator cc/ArrayIterator
-  * \brief %Array iterator
+  * \brief Array iterator
   * \tparam Container Container type
   * \tparam Dir Direction (1 for forward iterator, -1 for backward iterator)
   */

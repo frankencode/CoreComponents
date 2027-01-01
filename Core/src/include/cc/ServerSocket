@@ -25,15 +25,15 @@ public:
     ServerSocket() = default;
 
     /** Create a new server socket listening
-      * \param address %Local address to listen on
-      * \param backlog %Maximum number of connections to queue
+      * \param address Local address to listen on
+      * \param backlog Maximum number of connections to queue
       */
     explicit ServerSocket(const SocketAddress &address, int backlog = 1024):
         StreamSocket{new State{address, backlog}}
     {}
 
     /** Accept the next queued connection request
-      * \return %Connected socket
+      * \return Connected socket
       */
     StreamSocket accept() { return me().accept(); }
 

@@ -19,7 +19,7 @@ namespace cc::isobus::pd {
 class DeviceProperty final
 {
 public:
-    /** %Object type name
+    /** Object type name
       */
     static constexpr const char *shortName() { return "isobus.device.object.property"; }
 
@@ -43,42 +43,42 @@ public:
         return isValid();
     }
 
-    /** %Object ID
+    /** Object ID
       */
     uint16_t objectId() const
     {
         return Binary{data_}.value<uint16_t, 3>();
     }
 
-    /** %Type of process variable (aka DDI)
+    /** Type of process variable (aka DDI)
       */
     uint16_t valueType() const
     {
         return Binary{data_}.value<uint16_t, 5>();
     }
 
-    /** %Property value
+    /** Property value
       */
     int32_t value() const
     {
         return Binary{data_}.value<int32_t, 7>();
     }
 
-    /** %Property designator
+    /** Property designator
       */
     String designator() const
     {
         return data_.copy(12, 12 + n());
     }
 
-    /** %Device value presentation ID
+    /** Device value presentation ID
       */
     uint16_t presentationId() const
     {
         return Binary{data_}.value<uint16_t>(12 + n());
     }
 
-    /** %Size in bytes
+    /** Size in bytes
       */
     long byteSize() const
     {

@@ -32,9 +32,9 @@ public:
     explicit Picture(const Visual &visual, Color color = Color{});
 
     /** Create a new picture
-      * \param ch %Icon code
-      * \param size %Size in pixel
-      * \param color %Foreground color
+      * \param ch Icon code
+      * \param size Size in pixel
+      * \param color Foreground color
       */
     Picture(Icon ch, double size = 0, Color color = Color{});
 

@@ -30,7 +30,7 @@ public:
       */
     FontFace() = default;
 
-    /** %File path this face was loaded from
+    /** File path this face was loaded from
       */
     String path() const { return me().path_; }
 

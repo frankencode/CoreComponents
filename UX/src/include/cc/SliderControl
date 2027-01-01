@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class SliderControl cc/SliderControl
   * \ingroup ui
-  * \brief %Slider control
+  * \brief Slider control
   */
 class SliderControl final: public InputControl
 {

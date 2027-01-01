@@ -15,7 +15,7 @@ namespace cc {
 /** \internal
   * \class Shared cc/basics
   * \ingroup basics
-  * \brief %Shared aggregate
+  * \brief Shared aggregate
   * \tparam T Type of shared data structure
   */
 template<class T>
@@ -92,7 +92,7 @@ public:
       */
     const T &operator()() const { return Use<T>::value(data); }
 
-    /** %Return the usage count for this aggregate
+    /** Return the usage count for this aggregate
       */
     long useCount() const { return data->useCount(); }
 

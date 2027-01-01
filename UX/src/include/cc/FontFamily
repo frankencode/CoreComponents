@@ -16,7 +16,7 @@ class FontManager;
 
 /** \class FontFamily cc/FontFamily
   * \ingroup ui
-  * \brief %Font family
+  * \brief Font family
   */
 class FontFamily: public Object
 {
@@ -25,19 +25,19 @@ public:
       */
     FontFamily() = default;
 
-    /** %Font name
+    /** Font name
       */
     String name() const { return me().name_; }
 
-    /** %Font pitch
+    /** Font pitch
       */
     Pitch pitch() const { return me().pitch_; }
 
-    /** %List of font faces
+    /** List of font faces
       */
     List<FontFace> fontFaces() const { return me().fontFaces_; }
 
-    /** %Select font face based on \a weight, \a slant and \a stretch
+    /** Select font face based on \a weight, \a slant and \a stretch
       */
     FontFace selectFontFace(
         Weight weight = Weight::Normal,

@@ -20,7 +20,7 @@ namespace cc {
 class CryptoHash final
 {
 public:
-    /** %Type of algorithm used to compute the hash sum
+    /** Type of algorithm used to compute the hash sum
       */
     enum class Method: uint32_t {
         Invalid  = 0,        ///< Invalid hash sum
@@ -37,7 +37,7 @@ public:
         Default  = Sha3_512  ///< Default hash method to use
     };
 
-    /** %Size of the hash sum (in bytes)
+    /** Size of the hash sum (in bytes)
       */
     static int hashSize(Method method)
     {
@@ -126,7 +126,7 @@ public:
       */
     Method method() const { return method_; }
 
-    /** %Binary  representation of the cryptographic hash sum
+    /** Binary  representation of the cryptographic hash sum
       */
     Bytes sum() const { return sum_; }
 

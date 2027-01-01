@@ -18,7 +18,7 @@ namespace cc { class Token; }
 namespace cc::syntax {
 
 /** \class SyntaxNode cc/syntax_node/SyntaxNode
-  * \brief %Syntax definition node
+  * \brief Syntax definition node
   */
 class SyntaxNode: public Object
 {
@@ -50,7 +50,7 @@ public:
         return me().matchLength();
     }
 
-    /** %Hint for generating syntax error messages (Expect failed)
+    /** Hint for generating syntax error messages (Expect failed)
       */
     String hint() const { return me().hint(); }
 

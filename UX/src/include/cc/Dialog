@@ -55,7 +55,7 @@ protected:
           */
         void addAction(const Action &action);
 
-        /** %Button area at the bottom
+        /** Button area at the bottom
           */
         View buttonArea() const { return buttonArea_; }
 

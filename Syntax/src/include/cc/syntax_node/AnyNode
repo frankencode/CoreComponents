@@ -13,7 +13,7 @@
 namespace cc::syntax {
 
 /** \class AnyNode cc/syntax_node/AnyNode
-  * \brief %Match an arbitrary next character
+  * \brief Match an arbitrary next character
   */
 class AnyNode: public SyntaxNode
 {

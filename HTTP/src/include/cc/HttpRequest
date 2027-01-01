@@ -19,31 +19,31 @@ namespace cc {
 class HttpRequest final: public HttpMessage
 {
 public:
-    /** %Create a null HTTP request message
+    /** Create a null HTTP request message
       */
     HttpRequest() = default;
 
-    /** %HTTP request method ("GET", "HEAD", "PUT", "POST" or "DELETE")
+    /** HTTP request method ("GET", "HEAD", "PUT", "POST" or "DELETE")
       */
     String method() const { return me().method_; }
 
-    /** %Full request URI
+    /** Full request URI
       */
     String uri() const { return me().uri_; }
 
-    /** %Query part of the request URI
+    /** Query part of the request URI
       */
     String query() const { return me().query(); }
 
-    /** %Protocol version
+    /** Protocol version
       */
     String version() const { return me().version_; }
 
-    /** %Major protocol version
+    /** Major protocol version
       */
     int majorVersion() const { return me().majorVersion_; }
 
-    /** %Minor protocol version
+    /** Minor protocol version
       */
     int minorVersion() const { return me().minorVersion_; }
 
@@ -51,11 +51,11 @@ public:
       */
     String host() const { return me().host_; }
 
-    /** %The full request line
+    /** The full request line
       */
     String line() const { return me().line_; }
 
-    /** %The time the request was received
+    /** The time the request was received
       */
     double time() const { return me().time_; }
 

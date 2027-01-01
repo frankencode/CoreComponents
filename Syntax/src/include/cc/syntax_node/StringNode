@@ -13,7 +13,7 @@
 namespace cc::syntax {
 
 /** \class StringNode cc/syntax_node/StringNode
-  * \brief %Match a constant multi-character literal
+  * \brief Match a constant multi-character literal
   * \tparam Casefree Case-insensitive character matching
   */
 template<int Casefree = 0>

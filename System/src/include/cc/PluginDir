@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class PluginDir cc/PluginDir
   * \ingroup plugins
-  * \brief %Plugin directory
+  * \brief Plugin directory
   */
 class PluginDir final: public Object
 {
@@ -24,15 +24,15 @@ public:
       */
     explicit PluginDir(const String &path);
 
-    /** %Plugin directory path
+    /** Plugin directory path
       */
     String path() const { return me().path_; }
 
-    /** %List of all loaded plugins
+    /** List of all loaded plugins
       */
     MultiMap<String, Plugin> loadedPlugins() const { return me().loadedPlugins_; }
 
-    /** %List of all plugin directories
+    /** List of all plugin directories
       */
     static List<PluginDir> pluginDirs() { return getPluginDirs(); }
 

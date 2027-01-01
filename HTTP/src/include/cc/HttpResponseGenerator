@@ -29,19 +29,19 @@ public:
       */
     explicit HttpResponseGenerator(const Stream &stream);
 
-    /** %Set HTTP status code
+    /** Set HTTP status code
       */
     void setStatus(HttpStatus status, const String &reasonPhrase = "");
 
-    /** %Set node name/version
+    /** Set node name/version
       */
     void setNodeVersion(const String &nodeVersion);
 
-    /** %Total number of payload bytes written
+    /** Total number of payload bytes written
       */
     long long bytesWritten() const;
 
-    /** %Response has been delivered
+    /** Response has been delivered
       */
     bool delivered() const;
 

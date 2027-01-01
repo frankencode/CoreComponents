@@ -14,7 +14,7 @@
 
 namespace cc {
 
-/** %Line cap rendering style
+/** Line cap rendering style
   */
 enum class LineCap: short {
     Butt, ///< %Line ends exactly at end point
@@ -36,7 +36,7 @@ inline String str(LineCap style)
     return String{};
 }
 
-/** %Line join rendering style
+/** Line join rendering style
   */
 enum class LineJoin: short {
     Miter, ///< %Sharp angled corner
@@ -59,7 +59,7 @@ inline String str(LineJoin style)
 }
 
 /** \class Pen cc/Pen
-  * \brief %Source color and line style
+  * \brief Source color and line style
   * \see Painter
   */
 class Pen final: public Object

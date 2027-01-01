@@ -16,7 +16,7 @@ namespace cc {
 
 /** \class Flickable cc/Flickable
   * \ingroup ui
-  * \brief %Control with variable sized movable contents
+  * \brief Control with variable sized movable contents
   */
 class Flickable: public Control
 {
@@ -47,7 +47,7 @@ public:
       */
     Flickable &associate(Out<Flickable> self);
 
-    /** %Set option to automatically center the carrier when the flickable is larger than the carrier
+    /** Set option to automatically center the carrier when the flickable is larger than the carrier
       */
     Flickable &autoCenter(bool on) { me().autoCenter_ = on; return *this; }
 

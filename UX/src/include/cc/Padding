@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class Padding cc/Padding
   * \ingroup ui
-  * \brief %Padding to be applied to a view within a Layout
+  * \brief Padding to be applied to a view within a Layout
   * \see View::padding()
   */
 class Padding final: public Object

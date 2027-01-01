@@ -32,7 +32,7 @@ public:
     Point operator()(double t) const;
 
     /** Estimate the length of the curve
-      * \param steps %umber of line segments to use in the quadrature of the curve
+      * \param steps umber of line segments to use in the quadrature of the curve
       */
     double length(long steps = 20) const;
 

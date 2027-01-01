@@ -16,7 +16,7 @@ namespace cc {
 
 /** \class TextView cc/TextView
   * \ingroup ui
-  * \brief %Text view
+  * \brief Text view
   *
   * A TextView shows a vertically scollable text.
   *

@@ -19,7 +19,7 @@ namespace cc::isobus::pd {
 class ValuePresentation final
 {
 public:
-    /** %Object type name
+    /** Object type name
       */
     static constexpr const char *shortName() { return "isobus.device.object.value_presentation"; }
 
@@ -43,21 +43,21 @@ public:
         return isValid();
     }
 
-    /** %Object ID
+    /** Object ID
       */
     uint16_t objectId() const
     {
         return Binary{data_}.value<uint16_t, 3>();
     }
 
-    /** %Offset to be applied for value presentation
+    /** Offset to be applied for value presentation
       */
     int32_t offset() const
     {
         return Binary{data_}.value<int32_t, 5>();
     }
 
-    /** %Scale to be applied for value presentation
+    /** Scale to be applied for value presentation
       */
     float scale() const
     {
@@ -65,21 +65,21 @@ public:
         return union_cast<float>(Binary{data_}.value<uint32_t, 9>());
     }
 
-    /** %Number of decimal digits to display of the fractional part of the number
+    /** Number of decimal digits to display of the fractional part of the number
       */
     uint8_t fractionDecimals() const
     {
         return data_.asBytes().at(13);
     }
 
-    /** %Unit designator for value presentation
+    /** Unit designator for value presentation
       */
     String unitDesignator() const
     {
         return data_.copy(15, 15 + n());
     }
 
-    /** %Size in bytes
+    /** Size in bytes
       */
     long byteSize() const
     {

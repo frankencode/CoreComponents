@@ -33,12 +33,12 @@ class Flickable;
 
 /** \class View cc/View
   * \ingroup ui
-  * \brief %User interface building block
+  * \brief User interface building block
   */
 class View: public Surface
 {
 public:
-    /** %View identifier
+    /** View identifier
       */
     using Id = double;
 
@@ -318,19 +318,19 @@ public:
       */
     Rect childrenRect() const { return me().childrenRect(); }
 
-    /** %Map view coordinates \a l to window coordinates
+    /** Map view coordinates \a l to window coordinates
       */
     Point mapToGlobal(Point l) const { return me().mapToGlobal(l); }
 
-    /** %Map window coordinates \a g to view coordinates
+    /** Map window coordinates \a g to view coordinates
       */
     Point mapToLocal(Point g) const { return me().mapToLocal(g); }
 
-    /** %Map local coordinates \a l to \a child coordinates
+    /** Map local coordinates \a l to \a child coordinates
       */
     Point mapToChild(const View &child, Point l) const { return me().mapToChild(child, l); }
 
-    /** %Map local coordinates \a l to \a parent coordinates
+    /** Map local coordinates \a l to \a parent coordinates
       */
     Point mapToParent(const View &parent, Point l) const { return me().mapToParent(parent, l); }
 
@@ -384,7 +384,7 @@ protected:
     struct State;
 
 public:
-    /** \brief %Automatic geometry for children views
+    /** \brief Automatic geometry for children views
       * \ingroup ui
       */
     class Layout: public Object
@@ -444,7 +444,7 @@ public:
     auto layout(this auto &&self, const Layout &newValue) -> decltype(auto){ self.View::me().layout(newValue); return self; } ///< %Set layout
 
     /** Capture a rendered image of this view (including its children) as rendered on the screen
-      * \param image %Output image (needs to be allocated by the caller)
+      * \param image Output image (needs to be allocated by the caller)
       */
     void renderTo(Image &image) const;
 
@@ -498,75 +498,75 @@ public:
       */
     ///@{
 
-    /** %Handle window enter event
+    /** Handle window enter event
       */
     auto onWindowEntered(this auto &&self, Function<void()> &&f) -> decltype(auto) { self.View::me().onWindowEntered(move(f)); return self; }
 
-    /** %Handle window leave event
+    /** Handle window leave event
       */
     auto onWindowLeft(this auto &&self, Function<void()> &&f) -> decltype(auto) { self.View::me().onWindowLeft(move(f)); return self; }
 
-    /** %Handle pointer pressed event
+    /** Handle pointer pressed event
       */
     auto onPointerPressed(this auto &&self, Filter<PointerEvent> &&f) -> decltype(auto) { self.View::me().onPointerPressed(move(f)); return self; }
 
-    /** %Handle pointer release event
+    /** Handle pointer release event
       */
     auto onPointerReleased(this auto &&self, Filter<PointerEvent> &&f) -> decltype(auto) { self.View::me().onPointerReleased(move(f)); return self; }
 
-    /** %Handle pointer moved event
+    /** Handle pointer moved event
       */
     auto onPointerMoved(this auto &&self, Filter<PointerEvent> &&f) -> decltype(auto) { self.View::me().onPointerMoved(move(f)); return self; }
 
-    /** %Handle mouse pressed event
+    /** Handle mouse pressed event
       */
     auto onMousePressed(this auto &&self, Filter<MouseEvent> &&f) -> decltype(auto) { self.View::me().onMousePressed(move(f)); return self; }
 
-    /** %Handle mouse release event
+    /** Handle mouse release event
       */
     auto onMouseReleased(this auto &&self, Filter<MouseEvent> &&f) -> decltype(auto) { self.View::me().onMouseReleased(move(f)); return self; }
 
-    /** %Handle mouse moved event
+    /** Handle mouse moved event
       */
     auto onMouseMoved(this auto &&self, Filter<MouseEvent> &&f) -> decltype(auto) { self.View::me().onMouseMoved(move(f)); return self; }
 
-    /** %Handle finger pressed event
+    /** Handle finger pressed event
       */
     auto onFingerPressed(this auto &&self, Filter<FingerEvent> &&f) -> decltype(auto) { self.View::me().onFingerPressed(move(f)); return self; }
 
-    /** %Handle finger released event
+    /** Handle finger released event
       */
     auto onFingerReleased(this auto &&self, Filter<FingerEvent> &&f) -> decltype(auto) { self.View::me().onFingerReleased(move(f)); return self; }
 
-    /** %Handle finger moved event
+    /** Handle finger moved event
       */
     auto onFingerMoved(this auto &&self, Filter<FingerEvent> &&f) -> decltype(auto) { self.View::me().onFingerMoved(move(f)); return self; }
 
-    /** %Handle pen touched/moved event
+    /** Handle pen touched/moved event
       */
     auto onPenMoved(this auto &&self, Filter<PenEvent> &&f) -> decltype(auto) { self.View::me().onPenMoved(move(f)); return self; }
 
-    /** %Handle pen hovered event
+    /** Handle pen hovered event
       */
     auto onPenHovered(this auto &&self, Filter<PenEvent> &&f) -> decltype(auto) { self.View::me().onPenHovered(move(f)); return self; }
 
-    /** %Handle pen button pressed event
+    /** Handle pen button pressed event
       */
     auto onPenPressed(this auto &&self, Filter<PenEvent> &&f) -> decltype(auto) { self.View::me().onPenPressed(move(f)); return self; }
 
-    /** %Handle pen button released event
+    /** Handle pen button released event
       */
     auto onPenReleased(this auto &&self, Filter<PenEvent> &&f) -> decltype(auto) { self.View::me().onPenReleased(move(f)); return self; }
 
-    /** %Handle mouse wheel moved event
+    /** Handle mouse wheel moved event
       */
     auto onWheelMoved(this auto &&self, Filter<WheelEvent> &&f) -> decltype(auto) { self.View::me().onWheelMoved(move(f)); return self; }
 
-    /** %Handle key pressed event
+    /** Handle key pressed event
       */
     auto onKeyPressed(this auto &&self, Filter<KeyEvent> &&f) -> decltype(auto) { self.View::me().onKeyPressed(move(f)); return self; }
 
-    /** %Handle key released event
+    /** Handle key released event
       */
     auto onKeyReleased(this auto &&self, Filter<KeyEvent> &&f) -> decltype(auto) { self.View::me().onKeyReleased(move(f)); return self; }
 
@@ -615,7 +615,7 @@ protected:
         Property<Point> pos; ///< %Position within its parent
         Property<Size> size; ///< %Size of this view
 
-        /** \brief %Padding to apply when adding this view to a layout
+        /** \brief Padding to apply when adding this view to a layout
           *
           * The padding also extends the views bounds in terms of event propagation.
           * \see View::containsLocal(), View::containsGlobal()
@@ -743,7 +743,7 @@ protected:
           */
         void centerInParent();
 
-        /** %Set the layout
+        /** Set the layout
           */
         void layout(const Layout &newValue)
         {

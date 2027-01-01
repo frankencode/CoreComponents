@@ -15,7 +15,7 @@ namespace cc {
 /** \internal
   * \class HttpClientConnection cc/HttpClientConnection
   * \ingroup http_server
-  * \brief %Connection information needed for connection queueing
+  * \brief Connection information needed for connection queueing
   */
 class HttpClientConnection final: public Object
 {

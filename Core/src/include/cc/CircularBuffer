@@ -16,7 +16,7 @@ namespace cc {
 
 /** \class CircularBuffer cc/CircularBuffer
   * \ingroup container_lowlevel
-  * \brief %Fixed-size circular data buffer
+  * \brief Fixed-size circular data buffer
   * \tparam T Item type
   */
 template<class T>

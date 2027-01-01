@@ -26,7 +26,7 @@ class HttpClient final: public Object
 public:
     /** Create a new HTTP client (automatically start to establish a connection to \a uri)
       * \param uri Provides the host name and port of the HTTP server to connect to
-      * \param tlsOptions %TLS client credentials and connection parameters
+      * \param tlsOptions TLS client credentials and connection parameters
       * \note The client will automatically connect to port 443 (TLS) if not explicitly specifying the URI scheme "http".
       * \exception HostNameResolutionError
       */
@@ -34,16 +34,16 @@ public:
 
     /** Create a new HTTP client (automatically start to establish a connection to \a address)
       * \param address The host address and port number of the HTTP server to connect to
-      * \param tlsOptions %TLS client credentials and connection parameters
+      * \param tlsOptions TLS client credentials and connection parameters
       */
     explicit HttpClient(const SocketAddress &address, const TlsClientOptions &tlsOptions = TlsClientOptions{});
 
-    /** %Address of the HTTP server.
+    /** Address of the HTTP server.
       */
     SocketAddress address() const;
 
     /** Wait until the connection to the HTTP server has been established
-      * \param timeout %Timeout in milliseconds (-1 for indefinite)
+      * \param timeout Timeout in milliseconds (-1 for indefinite)
       * \return True if connection was successfully established before timeout
       */
     bool waitEstablished(int timeout = -1);
@@ -55,7 +55,7 @@ public:
     /** Send out HTTP request and wait for the response
       * \param method HTTP method ("GET", "HEAD", "PUT", "POST" or "DELETE")
       * \param path HTTP request path
-      * \param generate %Custom method which allows to add custom headers or payload
+      * \param generate Custom method which allows to add custom headers or payload
       * \return HTTP response
       * \exception IoExhaustion
       * \exception HttpCloseRequest

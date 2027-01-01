@@ -58,7 +58,7 @@ public:
       */
     Value &value() { return value_; }
 
-    /** %Set new value
+    /** Set new value
       */
     void setValue(const Value &newValue) { value_ = newValue; }
 

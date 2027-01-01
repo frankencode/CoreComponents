@@ -13,7 +13,7 @@
 namespace cc::syntax {
 
 /** \class OutOfRangeNode cc/syntax_node/OutOfRangeNode
-  * \brief %Match the next character for not lying in a given range
+  * \brief Match the next character for not lying in a given range
   */
 class OutOfRangeNode final: public RangeMinMaxNode<1>
 {

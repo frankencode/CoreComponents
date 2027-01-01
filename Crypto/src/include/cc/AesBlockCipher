@@ -19,7 +19,7 @@ namespace cc {
 class AesBlockCipher final: public BlockCipher
 {
 public:
-    /** %Block size of the cipher in bytes
+    /** Block size of the cipher in bytes
       */
     static constexpr int BlockSize = 16;
 

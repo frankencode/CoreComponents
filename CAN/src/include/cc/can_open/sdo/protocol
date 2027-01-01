@@ -122,7 +122,7 @@ public:
 };
 
 /** \class Unexpected cc/can_open/sdo/protocol
-  * \brief %Unexpected CAN frame received during data transfer
+  * \brief Unexpected CAN frame received during data transfer
   */
 class Unexpected: public Error
 {

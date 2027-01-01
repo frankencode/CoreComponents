@@ -21,8 +21,8 @@ class YasonWriter: public Object
 {
 public:
     /** Create a new YASON writer
-      * \param sink %Data stream to write the formatted output to
-      * \param indent %Whitespace to use for each indentation step
+      * \param sink Data stream to write the formatted output to
+      * \param indent Whitespace to use for each indentation step
       */
     explicit YasonWriter(const Stream &sink, const String &indent = "  ");
 
@@ -31,8 +31,8 @@ public:
     void write(const Variant &value);
 
     /** Write \a object
-      * \param object %Meta-object
-      * \param names %Selected members (and their order) to output
+      * \param object Meta-object
+      * \param names Selected members (and their order) to output
       */
     void writeObject(const MetaObject &object, const List<String> &names = List<String>{});
 

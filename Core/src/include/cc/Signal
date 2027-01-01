@@ -45,7 +45,7 @@ String str(Signal signal);
 
 /** \class Signaled cc/Signal
   * \ingroup process
-  * \brief %Process execution interrupted by system signal
+  * \brief Process execution interrupted by system signal
   */
 class Signaled: public Exception
 {
@@ -54,7 +54,7 @@ public:
       */
     explicit Signaled(Signal signal);
 
-    /** %Signal number
+    /** Signal number
       */
     Signal signal() const { return signal_; }
 

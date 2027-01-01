@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class ThreadLocalSingleton cc/ThreadLocalSingleton
   * \ingroup objects
-  * \brief %Thread-local singletons
+  * \brief Thread-local singletons
   */
 class ThreadLocalSingleton: public Object
 {

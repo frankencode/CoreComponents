@@ -69,7 +69,7 @@ public:
       */
     bool isRunning() const;
 
-    /** %Set the thread's name for debugging
+    /** Set the thread's name for debugging
       */
     void setName(const char *name);
 
@@ -110,7 +110,7 @@ public:
       */
     static int getMaxPriority(SchedulingPolicy policy);
 
-    /** %Set scheduling policy of the calling thread
+    /** Set scheduling policy of the calling thread
       */
     static void setSchedulingPolicy(SchedulingPolicy policy, int priority = 0);
 

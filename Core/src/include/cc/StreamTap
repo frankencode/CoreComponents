@@ -26,8 +26,8 @@ public:
 
     /** Create a new stream tap
       * \param stream Data stream to tap into
-      * \param inboundTap %Input tap: receives everything read from \a stream as a write (pass Stream{} to omit tapping into the reads)
-      * \param outboundTap %Output tap: receives everything written to \a stream as a write (pass Stream{} to omit tapping into the writes)
+      * \param inboundTap Input tap: receives everything read from \a stream as a write (pass Stream{} to omit tapping into the reads)
+      * \param outboundTap Output tap: receives everything written to \a stream as a write (pass Stream{} to omit tapping into the writes)
       */
     StreamTap(const Stream &stream, const Stream &inboundTap, const Stream &outboundTap);
 

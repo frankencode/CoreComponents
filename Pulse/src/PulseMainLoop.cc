@@ -35,14 +35,14 @@ int PulseMainLoop::run()
     return status;
 }
 
-/** %Quit the %Pulse %Audio event loop
+/** Quit the Pulse Audio event loop
   */
 void PulseMainLoop::quit(int status)
 {
     pa_mainloop_quit(me().mainLoop_, status);
 }
 
-/** %Get access to the event loop's API
+/** Get access to the event loop's API
   */
 pa_mainloop_api *PulseMainLoop::api()
 {

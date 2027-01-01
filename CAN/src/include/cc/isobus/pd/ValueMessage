@@ -42,21 +42,21 @@ public:
         return isValid();
     }
 
-    /** %Element number (identifies a specific controllable device element)
+    /** Element number (identifies a specific controllable device element)
       */
     uint16_t elementNumber() const
     {
         return frame_.data<uint16_t>(0, 1) >> 4;
     }
 
-    /** %Type of process variable (aka DDI)
+    /** Type of process variable (aka DDI)
       */
     uint16_t valueType() const
     {
         return frame_.data<uint16_t>(2, 3);
     }
 
-    /** %Value of process variable
+    /** Value of process variable
       */
     template<class T = int32_t>
     T value() const

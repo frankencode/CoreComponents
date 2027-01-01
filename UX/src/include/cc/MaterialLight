@@ -13,7 +13,7 @@
 namespace cc {
 
 /** \class MaterialLight cc/MaterialLight
-  * \brief %Material %Design daylight theme
+  * \brief Material Design daylight theme
   */
 class MaterialLight: public Theme
 {

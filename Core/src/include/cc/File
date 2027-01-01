@@ -16,7 +16,7 @@ namespace cc {
 
 /** \class File cc/File
   * \ingroup file_system
-  * \brief %File I/O streams
+  * \brief File I/O streams
   */
 class File: public IoStream
 {
@@ -44,13 +44,13 @@ public:
       * \param path File path pattern
       * \param mode Initial file permissions
       * \param placeHolder Place holder character in \a path to be replaced with random characters
-      * \return %File path to the newly created file
+      * \return File path to the newly created file
       */
     static String createUnique(const String &path, FileMode mode = FileMode::Default, char placeHolder = '#');
 
     /** Create a temporary file and return its path
       * \param mode Initial file permissions
-      * \return %File path of the newly created file
+      * \return File path of the newly created file
       */
     static String createTemp(FileMode mode = FileMode::Default);
 
@@ -102,7 +102,7 @@ public:
       */
     static void save(const String &path, const String &text);
 
-    /** %Set the file times
+    /** Set the file times
       * \param path File path
       * \param lastAccess Last time when file was accessed
       * \param lastModified Last time when file was modified
@@ -133,7 +133,7 @@ public:
       */
     bool tryOpen(const String &path, Out<File> file, FileOpen flags = FileOpen::ReadOnly, FileMode mode = FileMode::Default);
 
-    /** %File path this file was opened from
+    /** File path this file was opened from
       */
     String path() const { return me().path_; }
 
@@ -168,11 +168,11 @@ public:
       */
     String readAll();
 
-    /** %Map the file's entire contents into memory
+    /** Map the file's entire contents into memory
       */
     String map();
 
-    /** %Map the file's contents in range [\a i0, \a i1) into memory
+    /** Map the file's contents in range [\a i0, \a i1) into memory
       */
     String map(off_t i0, off_t i1);
 

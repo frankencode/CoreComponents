@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class Plugin cc/Plugin
   * \ingroup plugins
-  * \brief %Plugin library
+  * \brief Plugin library
   * \exception PluginError
   */
 class Plugin: public Object
@@ -29,11 +29,11 @@ public:
       */
     explicit Plugin(const String &path);
 
-    /** %Plugin library name
+    /** Plugin library name
       */
     String name() const { return me().name_; }
 
-    /** %Plugin library path
+    /** Plugin library path
       */
     String path() const { return me().path_; }
 

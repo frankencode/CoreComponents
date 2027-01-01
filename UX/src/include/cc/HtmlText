@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class HtmlText cc/HtmlText
   * \ingroup ui
-  * \brief %Descriptive text displays
+  * \brief Descriptive text displays
   * \see HtmlText, Label, TextView
   *
   * A HtmlText shows descriptive texts, which might be wrapped into multiple lines.

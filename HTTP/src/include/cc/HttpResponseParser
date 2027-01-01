@@ -25,7 +25,7 @@ public:
     HttpResponseParser() = default;
 
     /** Create a new HTTP response message parser
-      * \param stream %Stream to read responses from
+      * \param stream Stream to read responses from
       */
     explicit HttpResponseParser(const Stream &stream);
 

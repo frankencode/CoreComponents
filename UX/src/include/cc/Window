@@ -53,7 +53,7 @@ CC_BITMASK(WindowMode)
 
 /** \class Window cc/Window
   * \ingroup ui
-  * \brief %Display window
+  * \brief Display window
   */
 class Window: public Object
 {

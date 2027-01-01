@@ -14,7 +14,7 @@
 namespace cc::syntax {
 
 /** \class RangeMinMaxNode cc/syntax_node/RangeMinMaxNode
-  * \brief %Match the next character for a given range
+  * \brief Match the next character for a given range
   * \tparam Invert Invert the match (1) or keep it straight (0)
   */
 template<int Invert = 0>

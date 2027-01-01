@@ -40,19 +40,19 @@ public:
       */
     explicit WebSocketStream(const Stream &stream, Type type);
 
-    /** %Set the maximum frame payload size
+    /** Set the maximum frame payload size
       */
     WebSocketStream &maxOutgoingFramePayloadSize(long size);
 
-    /** %Set a limit for the maximum incoming message size
+    /** Set a limit for the maximum incoming message size
       */
     WebSocketStream &maxIncomingMessageSize(long size);
 
-    /** %Set a callback handler \a f to be invoked whenever a ping frame is received
+    /** Set a callback handler \a f to be invoked whenever a ping frame is received
       */
     WebSocketStream &onPingReceived(Function<void()> &&f);
 
-    /** %Set a callback handler \a f to be invoked whenever a pong frame is received
+    /** Set a callback handler \a f to be invoked whenever a pong frame is received
       */
     WebSocketStream &onPongReceived(Function<void()> &&f);
 
@@ -68,15 +68,15 @@ public:
       */
     bool write(const Bytes &message, WebSocketMessage::Type type = WebSocketMessage::Type::Binary, uint32_t mask = 0);
 
-    /** Tell if this %WebSocket connection is still open
+    /** Tell if this WebSocket connection is still open
       */
     bool isOpen() const;
 
-    /** Close this %WebSocket connection
+    /** Close this WebSocket connection
       */
     bool close(WebSocketStatus status);
 
-    /** %Status of this %WebSocket connection
+    /** Status of this WebSocket connection
       */
     WebSocketStatus status() const;
 

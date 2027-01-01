@@ -24,7 +24,7 @@ public:
     using Item = String; ///< Item type
 
     /** Open a ZIP archive
-      * \param path %File path of a ZIP archive
+      * \param path File path of a ZIP archive
       */
     explicit ZipFile(const String &path);
 

@@ -21,7 +21,7 @@ class Command;
 
 /** \class Process cc/Process
   * \ingroup process
-  * \brief %Process creation and current process state
+  * \brief Process creation and current process state
   * \exception SystemError
   */
 class Process final: public Object
@@ -47,7 +47,7 @@ public:
       */
     static int exec(const List<String> &args);
 
-    /** %Process ID of the sub-process
+    /** Process ID of the sub-process
       */
     int id() const;
 
@@ -111,7 +111,7 @@ public:
       */
     static String env(const String &name, const String &fallback);
 
-    /** %Set environment variable \a name to \a value
+    /** Set environment variable \a name to \a value
       */
     static void setEnv(const String &name, const String &value);
 
@@ -127,11 +127,11 @@ public:
       */
     static String cwd();
 
-    /** %Set the current working directory to \a path
+    /** Set the current working directory to \a path
       */
     static void cd(const String &path);
 
-    /** %Set the file mode creation mask to \a newMask and optionally return the old mask in \a oldMask
+    /** Set the file mode creation mask to \a newMask and optionally return the old mask in \a oldMask
       */
     static void setUserMask(FileMode newMask, Out<FileMode> oldMask = None{});
 
@@ -155,19 +155,19 @@ public:
       */
     static bool isSuperUser();
 
-    /** %Set user ID to \a uid
+    /** Set user ID to \a uid
       */
     static void setUserId(int uid);
 
-    /** %Set the group ID to \a gid
+    /** Set the group ID to \a gid
       */
     static void setGroupId(int gid);
 
-    /** %Set the effective user ID to \a uid
+    /** Set the effective user ID to \a uid
       */
     static void setEffectiveUserId(int uid);
 
-    /** %Set the effective group ID to \a gid
+    /** Set the effective group ID to \a gid
       */
     static void setEffectiveGroupId(int gid);
 

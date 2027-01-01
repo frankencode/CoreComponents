@@ -50,7 +50,7 @@ struct CipherComponents
 };
 
 /** \brief Look up the component tokens of IANA suite \a cipherId
-  * \return %Null when the suite is not known
+  * \return Null when the suite is not known
   */
 const CipherComponents *cipherComponentsOf(int cipherId)
 {

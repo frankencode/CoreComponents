@@ -107,7 +107,7 @@ public:
         return Use<T>::value(data);
     }
 
-    /** %Return the usage count for this aggregate
+    /** Return the usage count for this aggregate
       */
     long useCount() const { return data->useCount(); }
 

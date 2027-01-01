@@ -42,15 +42,15 @@ public:
     void setMinCount(long newValue); ///< %Set the minimum number of objects allowed by the protocol to \a newValue
     void setMaxCount(long newValue); ///< %Set the maximum number of objects allowed by the protocol to \a newValue
 
-    /** %Search for prototype by its class name within this protocol
+    /** Search for prototype by its class name within this protocol
       */
     bool lookup(const String &className, Out<MetaPrototype> prototype) const;
 
-    /** %Default meta-object
+    /** Default meta-object
       */
     MetaObject defaultObject() const;
 
-    /** %Set the default meta-object to \a object
+    /** Set the default meta-object to \a object
       */
     void setDefaultObject(const MetaObject &object);
 

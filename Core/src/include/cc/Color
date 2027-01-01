@@ -90,8 +90,8 @@ public:
     }
 
     /** Construct a color from color literal or name \a s
-      * \param s %Color specification to parse
-      * %Color literals can be either SVG color names (e.g. 'AliceBlue') or literal RGB tuples (\#RRGGBB, \#RRGGBBAA, \#RGB, \#RGBA).
+      * \param s Color specification to parse
+      * Color literals can be either SVG color names (e.g. 'AliceBlue') or literal RGB tuples (\#RRGGBB, \#RRGGBBAA, \#RGB, \#RGBA).
       */
     explicit Color(const String &s)
     {
@@ -146,19 +146,19 @@ public:
         return alpha() == 0xFF;
     }
 
-    /** %Return the alpha color component
+    /** Return the alpha color component
       */
     uint32_t alpha() const { return component<AlphaShift>(); }
 
-    /** %Return the red color component
+    /** Return the red color component
       */
     uint32_t red() const { return component<RedShift>(); }
 
-    /** %Return the green color component
+    /** Return the green color component
       */
     uint32_t green() const { return component<GreenShift>(); }
 
-    /** %Return the blue color component
+    /** Return the blue color component
       */
     uint32_t blue() const { return component<BlueShift>(); }
 
@@ -178,7 +178,7 @@ public:
       */
     void mixIn(Color b, int percent);
 
-    /** %Return this color mixed with \a b by \a percent
+    /** Return this color mixed with \a b by \a percent
       */
     Color mixedWith(Color b, int percent) const
     {
@@ -189,14 +189,14 @@ public:
         return c;
     }
 
-    /** %Return a lighter version of this color
+    /** Return a lighter version of this color
       */
     Color lighter(int percent) const
     {
         return mixedWith(Color::White, percent);
     }
 
-    /** %Return a darker version of this color
+    /** Return a darker version of this color
       */
     Color darker(int percent) const
     {

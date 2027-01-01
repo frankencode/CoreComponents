@@ -29,11 +29,11 @@ public:
       */
     const Map<String> &header() const { return me().header_; }
 
-    /** %Get message header value by \a name
+    /** Get message header value by \a name
       */
     String header(const String &name) const { return me().header_(name); }
 
-    /** %Payload stream
+    /** Payload stream
       */
     Stream payload() const { return me().payload_; }
 

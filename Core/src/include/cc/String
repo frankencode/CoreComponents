@@ -23,10 +23,10 @@
 
 namespace cc {
 
-/** %Scan a number literal
-  * \param text %Input text
+/** Scan a number literal
+  * \param text Input text
   * \param value Returns the value of the scanned number
-  * \param base %Number base to use
+  * \param base Number base to use
   * \param i0 Begin of range to scan (index of first character)
   * \param i1 End of range to scan (index behind the last charater)
   * \return Final scan position
@@ -118,7 +118,7 @@ public:
 
 /** \class String cc/String
   * \ingroup strings
-  * \brief %String of characters
+  * \brief String of characters
   */
 class String: public Bytes
 {
@@ -209,7 +209,7 @@ public:
     {}
 
     /** Join a list of strings using \a sep as interposing separator
-      * \tparam Part %Type of the parts to join together: either String or Bytes
+      * \tparam Part Type of the parts to join together: either String or Bytes
       */
     template<class Part>
     explicit String(const List<Part> &parts, const char *sep, long sepCount):
@@ -401,7 +401,7 @@ public:
         }
     }
 
-    /** %Return a selection of range [\a i0, \a i1)
+    /** Return a selection of range [\a i0, \a i1)
       */
     String select(long i0, long i1)
     {
@@ -409,7 +409,7 @@ public:
         return String{me, i0, i1};
     }
 
-    /** %Return a selection of \a range
+    /** Return a selection of \a range
       */
     String select(Range range)
     {
@@ -435,7 +435,7 @@ public:
         return select(count() - n, count());
     }
 
-    /** %Return a selection of range [\a i0, \a i1) in \a target
+    /** Return a selection of range [\a i0, \a i1) in \a target
       * \return Reference to this string
       */
     String &selectAs(long i0, long i1, Out<String> target)
@@ -453,7 +453,7 @@ public:
         return *target;
     }
 
-    /** %Return a selection of \a range in \a target
+    /** Return a selection of \a range in \a target
       * \return Reference to this string
       */
     String &selectAs(Range range, Out<String> target)
@@ -526,14 +526,14 @@ public:
         return find(b.chars(), b.count(), i0);
     }
 
-    /** %Check if this string contains character \a b
+    /** Check if this string contains character \a b
       */
     bool contains(char b) const
     {
         return find(b);
     }
 
-    /** %Check if this string contains sub-string \a b
+    /** Check if this string contains sub-string \a b
       */
     bool contains(const char *b) const
     {
@@ -646,7 +646,7 @@ public:
       */
     String &operator+=(const String &b);
 
-    /** %Return a string which comprises of \a n times this string concatenated together
+    /** Return a string which comprises of \a n times this string concatenated together
       */
     String times(long n) const;
 
@@ -682,7 +682,7 @@ public:
             a[i] = cc::toUpper(a[i]);
     }
 
-    /** %Return a copy of this string with all upper-case characters converted to the corresponding lower-case characters
+    /** Return a copy of this string with all upper-case characters converted to the corresponding lower-case characters
       */
     String downcased() const
     {
@@ -694,7 +694,7 @@ public:
         return b;
     }
 
-    /** %Return a copy of this string with all lower-case characters converted to the corresponding upper-case characters
+    /** Return a copy of this string with all lower-case characters converted to the corresponding upper-case characters
       */
     String upcased() const
     {
@@ -704,8 +704,8 @@ public:
     }
 
     /** Remove leading and trailing whitespace
-      * \param ls %Set of characters to detect as leading whitespace
-      * \param ts %Set of characters to detect as trailing whitespace
+      * \param ls Set of characters to detect as leading whitespace
+      * \param ts Set of characters to detect as trailing whitespace
       */
     void trim(const char *ls = " \t\n\r", const char *ts = nullptr);
 
@@ -731,8 +731,8 @@ public:
     }
 
     /** Obtain a copy of this string with leading and trailing whitespace removed
-      * \param ls %Set of characters to detect as leading whitespace
-      * \param ts %Set of characters to detect as trailing whitespace
+      * \param ls Set of characters to detect as leading whitespace
+      * \param ts Set of characters to detect as trailing whitespace
       * \return Trimmed string
       */
     String trimmed(const char *ls = " \t\n\r", const char *ts = nullptr) const
@@ -765,7 +765,7 @@ public:
     }
 
     /** Obtain a copy of this string with leading whitespace removed
-      * \param ws %Set of characters to detect as whitespace
+      * \param ws Set of characters to detect as whitespace
       * \return trimmed string
       */
     String leadingTrimmed(const char *ws = " \t\n\r") const
@@ -783,7 +783,7 @@ public:
     }
 
     /** Remove trailing whitespace
-      * \param ws %Set of characters to detect as whitespace
+      * \param ws Set of characters to detect as whitespace
       */
     void trimTrailing(const char *ws = " \t\n\r")
     {
@@ -798,7 +798,7 @@ public:
     }
 
     /** Obtain a copy of this string with trailing whitespace removed
-      * \param ws %Set of characters to detect as whitespace
+      * \param ws Set of characters to detect as whitespace
       * \return Trimmed string
       */
     String trailingTrimmed(const char *ws = " \t\n\r") const
@@ -816,7 +816,7 @@ public:
     }
 
     /** Replace multi-character whitespace sequences within this string by single space characters
-      * \param ws %et of characters to detect as whitespace
+      * \param ws et of characters to detect as whitespace
       */
     void simplify(const char *ws = " \t\n\r");
 
@@ -996,36 +996,36 @@ public:
     bool isHerePath() const;
 
     /** Convert to an absolute path
-      * \param currentDir %Absolute path to the current directory
-      * \return %Absolute path
+      * \param currentDir Absolute path to the current directory
+      * \return Absolute path
       */
     String absolutePathRelativeTo(const String &currentDir) const;
 
-    /** %Return the file name component of this path
+    /** Return the file name component of this path
       */
     String fileName() const;
 
-    /** %Return the file name of this path without the file type suffix
+    /** Return the file name of this path without the file type suffix
       * \see longBaseName()
       */
     String baseName() const;
 
-    /** %Return the file type suffix of this path
+    /** Return the file type suffix of this path
       * \see shortFileSuffix()
       */
     String fileSuffix() const;
 
-    /** %Return the file name of this path up to the last '.' or end of string
+    /** Return the file name of this path up to the last '.' or end of string
       * \see baseName()
       */
     String longBaseName() const;
 
-    /** %Return the short file type suffix of this path
+    /** Return the short file type suffix of this path
       * \see fileSuffix
       */
     String shortFileSuffix() const;
 
-    /** %Return the same file path without the file name's suffix
+    /** Return the same file path without the file name's suffix
       */
     String sansFileSuffix() const;
 
@@ -1095,14 +1095,14 @@ public:
         return !me().parent && !me().isMapped;
     }
 
-    /** %Return a zero-terminated version of this string
+    /** Return a zero-terminated version of this string
       */
     String cString() const
     {
         return isCString() ? *this : copy();
     }
 
-    /** %Return this string as byte array
+    /** Return this string as byte array
       */
     const Bytes &asBytes() const { return *this; }
 
@@ -1221,42 +1221,42 @@ inline bool operator==(const char *a, const String &b)
     return static_cast<long>(std::strlen(a)) == b.count() && std::strncmp(a, b.chars(), b.count()) == 0;
 }
 
-/** %String concatenation operator
+/** String concatenation operator
   */
 inline List<String> operator+(const String &a, const String &b)
 {
     return List<String>{} << a << b;
 }
 
-/** %String concatenation operator
+/** String concatenation operator
   */
 inline List<String> operator+(List<String> &a, const String &b)
 {
     return a << b;
 }
 
-/** %String concatenation operator
+/** String concatenation operator
   */
 inline List<String> operator+(const char *a, const String &b)
 {
     return String{a} + b;
 }
 
-/** %String concatenation operator
+/** String concatenation operator
   */
 inline List<String> operator+(const String &a, const char *b)
 {
     return a + String{b};
 }
 
-/** %String concatenation operator
+/** String concatenation operator
   */
 inline List<String> operator+(const String &a, char b)
 {
     return a + String::allocate(1, b);
 }
 
-/** %String concatenation operator
+/** String concatenation operator
   */
 inline List<String> operator+(char a, const String &b)
 {
@@ -1312,7 +1312,7 @@ T commonPrefix(const T &a, const T &b)
 /** Read \a text as a number literal
   * \param text Input text
   * \param fallback Fallback value if parsing of the number literal fails
-  * \param check %Return value which is incremented when the text could be completely interpreted as a number literal
+  * \param check Return value which is incremented when the text could be completely interpreted as a number literal
   * \return Parsed value
   */
 template<class T>
@@ -1325,7 +1325,7 @@ T readNumber(const String &text, T fallback = T{}, Out<int> check = None{})
 
 /** Read \a text as a number literal
   * \param text Input text
-  * \param check %Return value which is incremented when the text could be completely interpreted as a number literal
+  * \param check Return value which is incremented when the text could be completely interpreted as a number literal
   * \return Parsed value
   */
 template<class T>

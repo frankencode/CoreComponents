@@ -27,7 +27,7 @@ public:
     /** Read a floating point literal
       * \param value Returns the value
       * \param text The text to read
-      * \param token %Production generated from this definition
+      * \param token Production generated from this definition
       */
     void read(Out<double> value, const String &text, const Token &token) const;
 
@@ -35,7 +35,7 @@ public:
       * \param value Returns the value
       * \param text The text to read
       * \param offset &Byte offset within the text
-      * \return %Syntax production
+      * \return Syntax production
       */
     Token read(Out<double> value, const String &text, double offset) const;
 

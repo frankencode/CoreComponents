@@ -14,7 +14,7 @@
 namespace cc::syntax {
 
 /** \class SequenceNode cc/syntax_node/SequenceNode
-  * \brief %Match a series of sub-expressions in sequence.
+  * \brief Match a series of sub-expressions in sequence.
   */
 class SequenceNode final: public SyntaxNode
 {

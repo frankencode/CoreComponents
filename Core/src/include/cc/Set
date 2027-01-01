@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class Set cc/Set
   * \ingroup container
-  * \brief %Set data container
+  * \brief Set data container
   * \tparam T Item type
   * \tparam O Search order
   *
@@ -198,8 +198,8 @@ public:
     ///@{
 
     /** Search for a matching key in the set
-      * \tparam Pattern %Pattern type (must be comparable with Key)
-      * \param pattern %Pattern to search for
+      * \tparam Pattern Pattern type (must be comparable with Key)
+      * \param pattern Pattern to search for
       * \param pos Returns the position of the item that was found
       * \return True if \a a matching item was found
       */
@@ -210,8 +210,8 @@ public:
     }
 
     /** Search for \a key and return \a item
-      * \tparam Pattern %Pattern type (must be comparable with Key)
-      * \param pattern %Pattern to search for
+      * \tparam Pattern Pattern type (must be comparable with Key)
+      * \param pattern Pattern to search for
       * \param item Returns the item found (if any)
       * \return True if key was found
       */
@@ -225,8 +225,8 @@ public:
     }
 
     /** Convenience function to check if the set contains \a key
-      * \tparam Pattern %Pattern type (must be comparable with Key)
-      * \param pattern %Pattern to search for
+      * \tparam Pattern Pattern type (must be comparable with Key)
+      * \param pattern Pattern to search for
       * \return True if key was found
       */
     template<class Pattern = Item>
@@ -236,9 +236,9 @@ public:
     }
 
     /** Convenience function to find the start of a search range
-      * \tparam Pattern %Pattern type (must be comparable with Key)
-      * \param pattern %Pattern to search for
-      * \returns %Locator position
+      * \tparam Pattern Pattern type (must be comparable with Key)
+      * \param pattern Pattern to search for
+      * \returns Locator position
       * \note \a pattern is included in the search range
       * \see forEachInRange()
       */
@@ -251,9 +251,9 @@ public:
     }
 
     /** Convenience function to find the end of a search range
-      * \tparam Pattern %Pattern type (must be comparable with Key)
-      * \param pattern %Pattern to search for
-      * \returns %Locator position
+      * \tparam Pattern Pattern type (must be comparable with Key)
+      * \param pattern Pattern to search for
+      * \returns Locator position
       * \note \a pattern is included in the search range
       * \see forEachInRange()
       */
@@ -267,7 +267,7 @@ public:
 
     /** Insert a new item to the set
       * \param item Item to add
-      * \param pos %Returns a locator pointing to the existing or newly inserted item
+      * \param pos Returns a locator pointing to the existing or newly inserted item
       * \return True if \a item was not yet a member of the set
       */
     bool insert(const Item &item, Out<Locator> pos = None{})

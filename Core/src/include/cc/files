@@ -15,7 +15,7 @@
 
 namespace cc {
 
-/** %File access testing flags
+/** File access testing flags
   * \ingroup streams
   */
 enum class FileAccess: int {
@@ -28,7 +28,7 @@ enum class FileAccess: int {
 
 CC_BITMASK(FileAccess)
 
-/** %File open flags
+/** File open flags
   * \ingroup streams
   */
 enum class FileOpen: int {
@@ -47,7 +47,7 @@ enum class FileOpen: int {
 
 CC_BITMASK(FileOpen)
 
-/** %File permission flags
+/** File permission flags
   * \ingroup streams
   */
 enum class FileMode: mode_t {
@@ -82,7 +82,7 @@ enum class Seek: int {
 
 CC_BITMASK(Seek)
 
-/** %File type
+/** File type
   * \ingroup streams
   */
 enum class FileType: int {

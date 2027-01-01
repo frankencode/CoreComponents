@@ -46,7 +46,7 @@ CC_BITMASK(NetworkInterfaceFlags)
 
 /** \class NetworkLabel cc/NetworkInterface
   * \ingroup sysinfo
-  * \brief %Network interface address information
+  * \brief Network interface address information
   */
 class NetworkLabel: public Object
 {
@@ -55,19 +55,19 @@ public:
       */
     NetworkLabel() = default;
 
-    /** %Assigned network address
+    /** Assigned network address
       */
     SocketAddress address() const { return me().address_; }
 
-    /** %Size of the subnet mask (IPv4 only)
+    /** Size of the subnet mask (IPv4 only)
       */
     int networkMask() const { return me().networkMask_; }
 
-    /** %Local address (IPv4 only)
+    /** Local address (IPv4 only)
       */
     SocketAddress localAddress() const { return me().localAddress_; }
 
-    /** %Broadcast address (IPv4 only)
+    /** Broadcast address (IPv4 only)
       */
     SocketAddress broadcastAddress() const { return me().broadcastAddress_; }
 
@@ -121,7 +121,7 @@ public:
     static NetworkInterface query(const String &name, ProtocolFamily family = ProtocolFamily::Unspec);
 
     /** Query information about all available network interfaces
-      * \param family %Limit the addressList() to a certain protocol family (e.g. AF_INET)
+      * \param family Limit the addressList() to a certain protocol family (e.g. AF_INET)
       * \return
       */
     static List<NetworkInterface> queryAll(ProtocolFamily family = ProtocolFamily::Unspec);
@@ -130,11 +130,11 @@ public:
       */
     NetworkInterface() = default;
 
-    /** %System name of the network interface
+    /** System name of the network interface
       */
     String name() const { return me().name_; }
 
-    /** %System index of the network interface
+    /** System index of the network interface
       */
     int index() const { return me().index_; }
 

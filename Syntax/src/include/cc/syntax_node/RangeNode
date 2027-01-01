@@ -13,7 +13,7 @@
 namespace cc::syntax {
 
 /** \class RangeNode cc/syntax_node/RangeNode
-  * \brief %Match the next character for lying in a given range
+  * \brief Match the next character for lying in a given range
   */
 class RangeNode final: public RangeMinMaxNode<0>
 {

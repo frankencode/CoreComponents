@@ -29,7 +29,7 @@ private:
     struct State;
 };
 
-/** %Compute the MD5 sum of byte array \a data
+/** Compute the MD5 sum of byte array \a data
   */
 Bytes md5(const Bytes &data);
 

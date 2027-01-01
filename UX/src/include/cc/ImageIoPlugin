@@ -21,8 +21,8 @@ class ImageIoPlugin: public Object
 {
 public:
     /** Detect image I/O plugin for loading an image
-      * \param path %File path
-      * \param data %File contents
+      * \param path File path
+      * \param data File contents
       * \param width Returns the image width
       * \param height Returns the image height
       * \return ImageIoPlugin needed to load the image

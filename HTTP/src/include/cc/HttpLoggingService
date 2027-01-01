@@ -20,15 +20,15 @@ namespace cc {
 class HttpLoggingService: public Object
 {
 public:
-    /** %Create a null logging service
+    /** Create a null logging service
       */
     HttpLoggingService() = default;
 
-    /** %Configuration prototype if this logging service
+    /** Configuration prototype if this logging service
       */
     HttpLoggingServiceConfigPrototype configPrototype() const { return me().configPrototype(); }
 
-    /** %Create a new instance of this logging service
+    /** Create a new instance of this logging service
       */
     HttpLoggingServiceInstance createInstance(const MetaObject &config) const { return me().createInstance(config); }
 

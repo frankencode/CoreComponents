@@ -20,8 +20,8 @@ class CbcBlockCipher final: public BlockCipher
 {
 public:
     /** Create a new CBC mode block cipher
-      * \param cipher %The underlying block cipher
-      * \param start %Initialization vector
+      * \param cipher The underlying block cipher
+      * \param start Initialization vector
       */
     explicit CbcBlockCipher(const BlockCipher &cipher, const Bytes &start = Bytes{});
 

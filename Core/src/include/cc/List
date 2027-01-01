@@ -23,7 +23,7 @@ namespace cc {
 
 /** \class List cc/List
   * \ingroup container
-  * \brief %List data container
+  * \brief List data container
   * \tparam T Item type
   * \todo List::allocate(long), List::resize(long)
   * \todo add second template parameter O=Cow,Shared,Composite (ownership) ?!
@@ -449,7 +449,7 @@ public:
     }
 
     /** Sorts the list and removes all doubles
-      * \tparam Order %Sorting order
+      * \tparam Order Sorting order
       *
       * Sorts the list of items according the given sorting order and
       * removes all doubles thereafter.
@@ -474,7 +474,7 @@ public:
         }
     }
 
-    /** %Return a sorted copy of this list
+    /** Return a sorted copy of this list
       * \return sorted copy of this list
       *
       * The order of equal elements is preserved.
@@ -489,7 +489,7 @@ public:
         return result;
     }
 
-    /** %Return a sorted copy of this list which does not contain repeated items
+    /** Return a sorted copy of this list which does not contain repeated items
       * \return sorted copy of this list
       *
       * For repeated items only the first occurance is added to the sorted list.
@@ -504,14 +504,14 @@ public:
         return result;
     }
 
-    /** %Reverse the order of items in the list
+    /** Reverse the order of items in the list
       */
     void reverse()
     {
         me().reverse();
     }
 
-    /** %Return a copy of the list in which the order of items is reversed
+    /** Return a copy of the list in which the order of items is reversed
       */
     List reversed() const
     {
@@ -523,7 +523,7 @@ public:
         return result;
     }
 
-    /** %Call function \a f for each item
+    /** Call function \a f for each item
       * \tparam F Function type (lambda or functor)
       * \param f Unary function which gets called for each item
       */
@@ -533,7 +533,7 @@ public:
         for (auto &x: *this) f(x);
     }
 
-    /** %Call function \a f for each item
+    /** Call function \a f for each item
       * \tparam F Function type (lambda or functor)
       * \param f Unary function which gets called for each item
       */

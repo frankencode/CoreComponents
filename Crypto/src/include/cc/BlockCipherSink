@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class BlockCipherSink cc/BlockCipherSink
   * \ingroup crypto
-  * \brief %Block cipher output stream
+  * \brief Block cipher output stream
   */
 class BlockCipherSink final: public Stream
 {
@@ -25,9 +25,9 @@ public:
     BlockCipherSink() = default;
 
     /** Create a new block cipher output stream
-      * \param sink %Output sink to write the ciphertext to
-      * \param cipher %Block cipher to use for encrypting the plaintext
-      * \param pad %Input stream to read the padding from (optional)
+      * \param sink Output sink to write the ciphertext to
+      * \param cipher Block cipher to use for encrypting the plaintext
+      * \param pad Input stream to read the padding from (optional)
       */
     BlockCipherSink(const Stream &sink, const BlockCipher &cipher, const Stream &pad = Stream{});
 

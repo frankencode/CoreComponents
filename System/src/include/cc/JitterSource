@@ -21,7 +21,7 @@ class JitterSource final: public Stream
 {
 public:
     /** Create a new jitter source
-      * \param rate %Data rate (in bytes/second)
+      * \param rate Data rate (in bytes/second)
       */
     explicit JitterSource(double rate = 1);
 

@@ -12,7 +12,7 @@ namespace cc::can_open {
 
 /** \class NetworkCommand cc/can_open/NetworkCommand
   * \ingroup can_open
-  * \brief %Node state transition request
+  * \brief Node state transition request
   */
 class NetworkCommand final
 {

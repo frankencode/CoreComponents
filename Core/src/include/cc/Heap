@@ -16,7 +16,7 @@ namespace cc {
 
 /** \class Heap cc/Heap
   * \ingroup container_lowlevel
-  * \brief %Fixed-size heap
+  * \brief Fixed-size heap
   * \tparam T Item type
   * \tparam Order Sorting order
   */

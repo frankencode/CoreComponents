@@ -51,11 +51,11 @@ public:
     const MetaObject &operator[](long index) const { return me().children_[index]; } ///< %Convenience method to get the child at \a index
     MetaObject &operator[](long index) { return me().children_[index]; } ///< %Convenience method to get the child at \a index
 
-    /** %Produce a meta-object using this meta-object as blueprint
+    /** Produce a meta-object using this meta-object as blueprint
       */
     MetaObject produce() const { return me().produce(); }
 
-    /** %Add all members of this meta-object to \a target, which are missing in \a target and
+    /** Add all members of this meta-object to \a target, which are missing in \a target and
       * also append all children of this meta-object to \a target
       */
     void autocomplete(InOut<MetaObject> target) const;

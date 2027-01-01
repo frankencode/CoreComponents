@@ -14,7 +14,7 @@ namespace cc {
 
 /** \class Visual cc/Visual
   * \ingroup ui
-  * \brief %Visual representation of something
+  * \brief Visual representation of something
   */
 class Visual: public Object
 {

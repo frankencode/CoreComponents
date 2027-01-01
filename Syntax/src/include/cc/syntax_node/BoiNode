@@ -13,7 +13,7 @@
 namespace cc::syntax {
 
 /** \class BoiNode cc/syntax_node/BoiNode
-  * \brief %Match the start of information (current text position equals 0).
+  * \brief Match the start of information (current text position equals 0).
   */
 class BoiNode final: public SyntaxNode
 {

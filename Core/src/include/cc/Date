@@ -141,7 +141,7 @@ public:
       */
     String dayName() const;
 
-    /** %Return textual representation of this date
+    /** Return textual representation of this date
       */
     String toString() const;
 

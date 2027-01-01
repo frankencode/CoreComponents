@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class Slider cc/Slider
   * \ingroup ui
-  * \brief %Slider with leading and trailing decoration
+  * \brief Slider with leading and trailing decoration
   * \see Picture
   */
 class Slider final: public View

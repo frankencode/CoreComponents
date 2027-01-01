@@ -15,7 +15,7 @@ namespace cc {
 
 /** \class Map cc/Map
   * \ingroup container
-  * \brief %Map data container
+  * \brief Map data container
   * \tparam K Key type
   * \tparam T Value type
   * \tparam O Search order
@@ -200,8 +200,8 @@ public:
     ///@{
 
     /** Search for a key in the map
-      * \tparam Pattern %Pattern type (must be comparable with Key)
-      * \param pattern %Pattern to search for
+      * \tparam Pattern Pattern type (must be comparable with Key)
+      * \param pattern Pattern to search for
       * \param pos Returns the position of the item that was found
       * \return True if \a pattern was found
       * \note The returned Locator \a pos will always point to the first element greater or equal \a pattern.
@@ -213,7 +213,7 @@ public:
     }
 
     /** Search for \a pattern and return \a value
-      * \tparam Pattern %Pattern type (must be comparable with Key)
+      * \tparam Pattern Pattern type (must be comparable with Key)
       * \return True if pattern was found
       */
     template<class Pattern>
@@ -226,8 +226,8 @@ public:
     }
 
     /** Convenience function to check if the map contains \a pattern
-      * \tparam Pattern %Pattern type (must be comparable with Key)
-      * \param pattern %Pattern to search for
+      * \tparam Pattern Pattern type (must be comparable with Key)
+      * \param pattern Pattern to search for
       * \return True if \a pattern was found
       */
     template<class Pattern>
@@ -237,9 +237,9 @@ public:
     }
 
     /** Convenience function to find the start of a search range
-      * \tparam Pattern %Pattern type (must be comparable with Key)
-      * \param pattern %Pattern to search for
-      * \returns %Locator position
+      * \tparam Pattern Pattern type (must be comparable with Key)
+      * \param pattern Pattern to search for
+      * \returns Locator position
       * \note \a pattern is included in the search range
       * \see forEachInRange()
       */
@@ -252,9 +252,9 @@ public:
     }
 
     /** Convenience function to find the end of a search range
-      * \tparam Pattern %Pattern type (must be comparable with Key)
-      * \param pattern %Pattern to search for
-      * \returns %Locator position
+      * \tparam Pattern Pattern type (must be comparable with Key)
+      * \param pattern Pattern to search for
+      * \returns Locator position
       * \note \a pattern is included in the search range
       * \see forEachInRange()
       */
@@ -269,7 +269,7 @@ public:
     /** Insert a new key-value pair if the map doesn't contain the key already
       * \param key Search key
       * \param value New value
-      * \param pos %Returns a locator pointing to the existing or newly inserted key-value pair
+      * \param pos Returns a locator pointing to the existing or newly inserted key-value pair
       * \return True if the new key-value pair was inserted successfully
       */
     bool insert(const Key &key, const Value &value, Out<Locator> pos = None{})
@@ -294,7 +294,7 @@ public:
         return me().template remove<Order>(key);
     }
 
-    /** %Map \a key to value (or return \a fallback value)
+    /** Map \a key to value (or return \a fallback value)
       */
     Value value(const Key &key, const Value &fallback) const
     {
@@ -302,7 +302,7 @@ public:
         return find(key, &pos) ? at(pos).value() : fallback;
     }
 
-    /** %Map \a key to value
+    /** Map \a key to value
       */
     Value value(const Key &key) const
     {
@@ -326,7 +326,7 @@ public:
         return value(key);
     }
 
-    /** %Make sure key exists and return a reference to its value
+    /** Make sure key exists and return a reference to its value
       */
     Value &operator()(const Key &key)
     {

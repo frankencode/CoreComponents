@@ -13,7 +13,7 @@
 namespace cc::syntax {
 
 /** \class EoiNode cc/syntax_node/EoiNode
-  * \brief %Match the end of the text (current text position equals length of text).
+  * \brief Match the end of the text (current text position equals length of text).
   */
 class EoiNode final: public SyntaxNode
 {

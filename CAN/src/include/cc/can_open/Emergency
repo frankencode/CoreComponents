@@ -15,12 +15,12 @@ namespace cc::can_open {
 
 /** \class Emergency cc/can_open/Emergency
   * \ingroup can_open
-  * \brief %Emergency messages
+  * \brief Emergency messages
   */
 class Emergency
 {
 public:
-    /** %Type of emergency
+    /** Type of emergency
       */
     enum class Type: uint16_t {
         None                = 0x0000, ///< No error or error reset

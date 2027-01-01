@@ -98,7 +98,7 @@ const uint16_t *signatureAlgorithms()
     return list;
 }
 
-/** \brief %Return the TLS 1.3 key exchange modes for \a pskConfigured
+/** \brief Return the TLS 1.3 key exchange modes for \a pskConfigured
   *
   * \c EPHEMERAL is always offered; \c PSK_EPHEMERAL is added whenever a
   * pre-shared key is configured, so that a PSK can negotiate TLS 1.3 with

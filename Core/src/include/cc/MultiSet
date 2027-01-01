@@ -118,10 +118,10 @@ public:
         return me().at(index);
     }
 
-    /** %Modify an item in place
-      * \tparam Modify %Function type (lambda or functor)
-      * \param pos %Position of item to modify
-      * \param modify %Function of type void(Item &)
+    /** Modify an item in place
+      * \tparam Modify Function type (lambda or functor)
+      * \param pos Position of item to modify
+      * \param modify Function of type void(Item &)
       */
     template<class Modify>
     void modifyAt(Locator pos, Modify modify)
@@ -135,10 +135,10 @@ public:
         assert(item == oldItem); // changing the value of an item results in undefined behavior
     }
 
-    /** %Modify an item in place
-      * \tparam Modify %Function type (lambda or functor)
-      * \param index %Index of item to modify
-      * \param modify %Function of type void(Item &)
+    /** Modify an item in place
+      * \tparam Modify Function type (lambda or functor)
+      * \param index Index of item to modify
+      * \param modify Function of type void(Item &)
       */
     template<class Modify>
     void modifyAt(long index, Modify modify)
@@ -209,9 +209,9 @@ public:
     ///@{
 
     /** Search for an item in the multi-set
-      * \tparam Search %Search strategy (FindFirst, FindLast or FindAny)
-      * \tparam Pattern %Pattern type (must be comparable with Key)
-      * \param pattern %Pattern to search for
+      * \tparam Search Search strategy (FindFirst, FindLast or FindAny)
+      * \tparam Pattern Pattern type (must be comparable with Key)
+      * \param pattern Pattern to search for
       * \param pos Returns the position of the item that was found
       * \return True if item is found
       */
@@ -222,8 +222,8 @@ public:
     }
 
     /** Convenience function to check if the set contains \a key
-      * \tparam Pattern %Pattern type (must be comparable with Key)
-      * \param pattern %Pattern to search for
+      * \tparam Pattern Pattern type (must be comparable with Key)
+      * \param pattern Pattern to search for
       * \return True if key was found
       */
     template<class Pattern = Item>
@@ -233,9 +233,9 @@ public:
     }
 
     /** Convenience function to find the lower bound of a search range
-      * \tparam Pattern %Pattern type (must be comparable with Key)
-      * \param pattern %Pattern to search for
-      * \returns %Locator position
+      * \tparam Pattern Pattern type (must be comparable with Key)
+      * \param pattern Pattern to search for
+      * \returns Locator position
       * \note \a pattern is included in the search range
       * \see forEachInRange()
       */
@@ -248,9 +248,9 @@ public:
     }
 
     /** Convenience function to find the upper bound of a search range
-      * \tparam Pattern %Pattern type (must be comparable with Key)
-      * \param pattern %Pattern to search for
-      * \returns %Locator position
+      * \tparam Pattern Pattern type (must be comparable with Key)
+      * \param pattern Pattern to search for
+      * \returns Locator position
       * \note \a pattern is included in the search range
       * \see forEachInRange()
       */
@@ -326,7 +326,7 @@ public:
 
     /** Call function \a f for each item in range [lower, upper]
       * \tparam F Function type (lambda or functor)
-      * \tparam Pattern %Pattern type (must be comparable with Key)
+      * \tparam Pattern Pattern type (must be comparable with Key)
       * \param lower Lower boundary
       * \param upper Upper boundary
       * \param f Unary function which gets called for each item

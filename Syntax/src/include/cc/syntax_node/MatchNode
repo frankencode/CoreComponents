@@ -13,7 +13,7 @@
 namespace cc::syntax {
 
 /** \class MatchNode cc/syntax_node/MatchNode
-  * \brief %Match the next character with a custom function
+  * \brief Match the next character with a custom function
   */
 class MatchNode final: public SyntaxNode
 {

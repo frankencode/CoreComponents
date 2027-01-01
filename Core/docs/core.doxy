@@ -1,5 +1,5 @@
 /** \namespace cc
-  * \brief %Root namespace of all %CoreComponents libraries
+  * \brief Root namespace of all CoreComponents libraries
   */
 
 /** \internal
@@ -77,7 +77,7 @@
 
 /** \defgroup meta Meta Types
   * \ingroup core
-  * %Object serialization, deserialization and validation
+  * Object serialization, deserialization and validation
   */
 
 /** \defgroup misc Miscellaneous
@@ -87,7 +87,7 @@
 
 /** \defgroup binary Bits and Bytes
   * \ingroup core
-  * %Bit coding and byte order
+  * Bit coding and byte order
   */
 
 /** \module cc.core

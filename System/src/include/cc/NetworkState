@@ -20,7 +20,7 @@ class NetworkState final: public Object
 {
 public:
     /** Get the current network configuration state
-      * \param interfaceName %Name of the primary network interface (optional)
+      * \param interfaceName Name of the primary network interface (optional)
       */
     explicit NetworkState(const String &interfaceName = "");
 

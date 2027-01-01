@@ -46,7 +46,7 @@ public:
       */
     explicit IoStream(int fd);
 
-    /** %File descriptor
+    /** File descriptor
       */
     int fd() const { return me().fd_; }
 
@@ -80,7 +80,7 @@ public:
       */
     bool isInteractive() const;
 
-    /** %Set echo mode of this I/O stream to \a on
+    /** Set echo mode of this I/O stream to \a on
       */
     void echo(bool on);
 
@@ -95,7 +95,7 @@ public:
       */
     long scatterLimit() const { return me().scatterLimit_; }
 
-    /** %Set the I/O scatter limit (in bytes)
+    /** Set the I/O scatter limit (in bytes)
       */
     void setScatterLimit(long newLimit) { me().scatterLimit_ = newLimit; }
 

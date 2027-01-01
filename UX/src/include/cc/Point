@@ -13,15 +13,15 @@
 
 namespace cc {
 
-/** %Raster point
+/** Raster point
   */
 using Point = Vector<double, 2>;
 
-/** %Raster dimensions
+/** Raster dimensions
   */
 using Size = Vector<double, 2>;
 
-/** %Point delta type
+/** Point delta type
   */
 using Step = Vector<double, 2>;
 
